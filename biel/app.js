@@ -84,11 +84,11 @@
     D.grupos.forEach((g) => grupoPorId.set(g.id, g));
     document.documentElement.style.setProperty('--ic-cols', D.icones.colunas);
     D.categorias.forEach((c) => { catPorId.set(c.id, c); locaisPorCat.set(c.id, []); });
-    D.locais.forEach((l) => { porId.set(l.id, l); locaisPorCat.get(l.c).push(l); l._busca = norm(l.t + (l.tg ? ' ' + l.tg : '')); });
+    D.locais.forEach((l) => { porId.set(l.id, l); locaisPorCat.get(l.c).push(l); l._busca = norm(l.t + (l.tg ? ' ' + l.tg : '') + (l.cod ? ' codigo ' + l.cod : '')); });
     const salvas = ler(CHAVE_OCULTAS, null);
     ocultas = new Set(salvas || D.categorias.filter((c) => OCULTAS_PADRAO.includes(c.en)).map((c) => c.id));
-    // limpa ids que não existem mais
-    feitos = new Set([...feitos].filter((id) => porId.has(id) && marcavel(porId.get(id))));
+    // id que não está nos dados (ponto tirado numa atualização) fica guardado: se ele voltar, volta marcado
+    feitos = new Set([...feitos].filter(guardar));
 
     montarMapa();
     if (so && !catPorId.has(so.c)) so = null;
@@ -112,6 +112,9 @@
   const PASTA = (location.pathname.replace(/[^/]*$/, '').split('/').filter(Boolean).pop() || 'raiz').replace(/[^\w-]/g, '');
   const CHAVE_UID = P + 'nuvem-uid'; // conta que já juntou o progresso deste aparelho
   let fbAuth = null, docNuvem = null, pararNuvem = null, tNuvem;
+
+  // marcação que vale guardar: de ponto marcável ou de ponto que não existe mais nos dados
+  function guardar(id) { return !porId.has(id) || marcavel(porId.get(id)); }
 
   function salvarFeitos() {
     gravar(CHAVE_FEITOS, [...feitos]);
@@ -181,7 +184,7 @@
         const snap = await ref.get();
         const daNuvem = (snap.exists && snap.data().feitos) || [];
         const antes = feitos.size;
-        daNuvem.forEach((id) => { if (porId.has(id) && marcavel(porId.get(id))) feitos.add(id); });
+        daNuvem.forEach((id) => { if (guardar(id)) feitos.add(id); });
         docNuvem = ref;
         gravar(CHAVE_UID, user.uid);
         await ref.set({ feitos: [...feitos], em: Date.now() });
@@ -198,7 +201,7 @@
     // depois disso a nuvem manda: o que mudar em outro aparelho (marcar ou desmarcar) chega aqui
     pararNuvem = ref.onSnapshot((snap) => {
       if (!snap.exists || snap.metadata.hasPendingWrites) return;
-      const lista = (snap.data().feitos || []).filter((id) => porId.has(id) && marcavel(porId.get(id)));
+      const lista = (snap.data().feitos || []).filter(guardar);
       const igual = lista.length === feitos.size && lista.every((id) => feitos.has(id));
       if (igual) return;
       feitos = new Set(lista);
@@ -510,6 +513,9 @@
     const reg = [l.r ? D.regioes[l.r] : '', l.tg ? 'Especialidade: ' + l.tg : ''].filter(Boolean).join(' · ');
     $('#cartao-regiao').textContent = reg;
     $('#cartao-regiao').hidden = !reg;
+    $('#cartao-cod').hidden = !l.cod;
+    $('#cartao-cod b').textContent = l.cod || '';
+    $('#cartao-cod b').style.fontSize = l.cod && l.cod.length > 14 ? '16px' : '';
     pintarFotos(l);
     $('#cartao-desc').innerHTML = descricao(l.d) || (c.info ? `<p>${esc(c.info)}</p>` : '');
     $('#btn-feito').hidden = !marcavel(l);
@@ -653,7 +659,7 @@
       const j = JSON.parse(await arquivo.text());
       const lista = Array.isArray(j) ? j : j.feitos;
       if (!Array.isArray(lista)) throw new Error();
-      const novos = lista.map(Number).filter((id) => porId.has(id) && marcavel(porId.get(id)));
+      const novos = lista.map(Number).filter(guardar);
       if (!confirm(`Trocar o progresso deste aparelho (${feitos.size} feitos) pelo do backup (${novos.length} feitos)?`)) return;
       feitos = new Set(novos);
       salvarFeitos();
@@ -678,7 +684,7 @@
     if (!m) return false;
     let ant = 0;
     const ids = m[1].split('.').filter(Boolean).map((s) => (ant += parseInt(s, 36)))
-      .filter((id) => porId.has(id) && marcavel(porId.get(id)));
+      .filter(guardar);
     if (location.hash.includes('p=')) history.replaceState(null, '', location.pathname);
     const antes = feitos.size;
     ids.forEach((id) => feitos.add(id));

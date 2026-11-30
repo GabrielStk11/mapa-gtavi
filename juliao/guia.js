@@ -14,6 +14,11 @@
   const corVar = (c) => (c ? ` style="--c:${esc(c)}"` : '');
 
   let dados = null, carregando = null, atual = null, voltarFoco = null;
+  // itens marcados no guia (desafios): ficam só neste aparelho, separados do progresso do mapa
+  const CHAVE_CHECK = 'gta6:' + location.pathname.replace(/[^/]*$/, '') + ':guia-feitos';
+  let marcados = new Set();
+  try { marcados = new Set(JSON.parse(localStorage.getItem(CHAVE_CHECK) || '[]')); } catch { /* sem armazenamento */ }
+  const salvarMarcados = () => { try { localStorage.setItem(CHAVE_CHECK, JSON.stringify([...marcados])); } catch { /* sem armazenamento */ } };
 
   function carregar() {
     if (dados) return Promise.resolve(dados);
@@ -78,6 +83,16 @@
 
     tabela: (b) => `<dl class="g-tabela">${b.itens.map(([k, v]) => `<div><dt>${fmt(k)}</dt><dd>${fmt(v)}</dd></div>`).join('')}</dl>`,
 
+    checks: (b) => {
+      const feitos = b.itens.filter((_, n) => marcados.has(`${b.id}:${n}`)).length;
+      return `<h3 class="g-secao">${fmt(b.titulo)} <span class="g-conta" data-conta="${esc(b.id)}">${feitos}/${b.itens.length}</span></h3>
+      <ul class="g-checks">${b.itens.map((i, n) => {
+        const k = `${b.id}:${n}`;
+        return `<li><label><input type="checkbox" data-k="${esc(k)}"${marcados.has(k) ? ' checked' : ''}>
+          <span><strong>${fmt(i.t)}</strong> ${fmt(i.txt)}</span></label></li>`;
+      }).join('')}</ul>${nota(b.nota)}`;
+    },
+
     passos: (b) => `<ol class="g-passos">${b.itens.map((i) => `
       <li>
         ${cab(i, i.nome)}
@@ -116,7 +131,7 @@
       <h2 class="g-titulo">${fmt(t.titulo)}</h2>
       <p class="g-resumo">${fmt(t.resumo)}</p>
       ${t.blocos.map((b) => (R[b.tipo] ? R[b.tipo](b) : '')).join('')}
-      <p class="g-credito">${fmt(dados.credito)} Botões do controle de Xbox.</p>`;
+      <p class="g-credito">${fmt(t.credito || dados.credito)} Botões do controle de Xbox.</p>`;
     corpo.scrollTop = 0;
   }
 
@@ -148,6 +163,18 @@
     $('#guia-abas').addEventListener('click', (e) => {
       const b = e.target.closest('.g-aba');
       if (b) mostrar(b.dataset.t);
+    });
+    $('#guia-corpo').addEventListener('change', (e) => {
+      const k = e.target.dataset && e.target.dataset.k;
+      if (!k) return;
+      if (e.target.checked) marcados.add(k); else marcados.delete(k);
+      salvarMarcados();
+      const id = k.slice(0, k.lastIndexOf(':'));
+      const conta = document.querySelector(`[data-conta="${id}"]`);
+      if (conta) {
+        const caixas = document.querySelectorAll(`input[data-k^="${id}:"]`);
+        conta.textContent = `${[...caixas].filter((c) => c.checked).length}/${caixas.length}`;
+      }
     });
     $('#guia-abas').addEventListener('keydown', (e) => {
       if (!dados || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
