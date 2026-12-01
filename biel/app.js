@@ -79,7 +79,7 @@
   // ---------- dados ----------
   async function iniciar() {
     const r = await fetch('dados.json');
-    D = await r.json();
+    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); D.categorias.push(...x.categorias); D.locais.push(...x.locais); } catch (e) { /* sem extras */ }
     D.secoes.forEach((s) => secaoPorId.set(s.id, s));
     D.grupos.forEach((g) => grupoPorId.set(g.id, g));
     document.documentElement.style.setProperty('--ic-cols', D.icones.colunas);
@@ -531,7 +531,7 @@
   }
 
   // fotos: fotos/<id>-<n>.webp na raiz do site, uma pasta só para os dois mapas
-  const fotosDe = (l) => Array.from({ length: l.f || 0 }, (_, i) => `../fotos/${l.id}-${i + 1}.webp`);
+  const fotosDe = (l) => l.fu ? l.fu : Array.from({ length: l.f || 0 }, (_, i) => `../fotos/${l.id}-${i + 1}.webp`);
 
   function pintarFotos(l) {
     const box = $('#cartao-fotos'), fs = fotosDe(l);
