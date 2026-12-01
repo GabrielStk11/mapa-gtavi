@@ -40,7 +40,7 @@
       const ctx = this._renderer._ctx, p = this._point, r = this._radius, o = this.options;
       const t = D.icones.mapa, n = D.icones.colunas;
       ctx.globalAlpha = o.feito ? .45 : 1;
-      ctx.drawImage(SPRITE, (o.ic % n) * t, Math.floor(o.ic / n) * t, t, t, p.x - r, p.y - r, r * 2, r * 2);
+      if (o.cor) { ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.25, 0, Math.PI * 2); ctx.fillStyle = o.cor; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); } ctx.drawImage(SPRITE, (o.ic % n) * t, Math.floor(o.ic / n) * t, t, t, p.x - r, p.y - r, r * 2, r * 2);
       ctx.globalAlpha = 1;
       if (o.feito) {
         const br = Math.max(4, r * .48), bx = p.x + r * .62, by = p.y + r * .62;
@@ -67,7 +67,7 @@
   }
 
   function estilo(l) {
-    return { radius: raio(), ic: catPorId.get(l.c).ic, feito: marcavel(l) && feitos.has(l.id), weight: 0, bubblingMouseEvents: false };
+    return { radius: raio(), ic: catPorId.get(l.c).ic, cor: l.cor, feito: marcavel(l) && feitos.has(l.id), weight: 0, bubblingMouseEvents: false };
   }
 
   // ícone da lista (folha icones/lista.png)
@@ -79,7 +79,7 @@
   // ---------- dados ----------
   async function iniciar() {
     const r = await fetch('dados.json');
-    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); if (x.remover) { const rm = new Set(x.remover); D.locais = D.locais.filter((l) => !rm.has(l.id)); } if (x.grupos) D.grupos.push(...x.grupos); D.categorias.push(...x.categorias); D.locais.push(...x.locais); if (x.grupoDe) D.categorias.forEach((c) => { if (x.grupoDe[c.id]) c.g = x.grupoDe[c.id]; }); } catch (e) { /* sem extras */ }
+    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); if (x.remover) { const rm = new Set(x.remover); D.locais = D.locais.filter((l) => !rm.has(l.id)); } if (x.grupos) D.grupos.push(...x.grupos); D.categorias.push(...x.categorias); D.locais.push(...x.locais); if (x.grupoDe) D.categorias.forEach((c) => { if (x.grupoDe[c.id]) c.g = x.grupoDe[c.id]; }); if (x.corDe) D.locais.forEach((l) => { if (x.corDe[l.id]) l.cor = x.corDe[l.id]; }); } catch (e) { /* sem extras */ }
     D.secoes.forEach((s) => secaoPorId.set(s.id, s));
     D.grupos.forEach((g) => grupoPorId.set(g.id, g));
     document.documentElement.style.setProperty('--ic-cols', D.icones.colunas);
