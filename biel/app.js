@@ -89,6 +89,16 @@
     ocultas = new Set(salvas || D.categorias.filter((c) => OCULTAS_PADRAO.includes(c.en)).map((c) => c.id));
     // id que não está nos dados (ponto tirado numa atualização) fica guardado: se ele voltar, volta marcado
     feitos = new Set([...feitos].filter(guardar));
+    // progresso que o Claude atualiza no repositório (progresso.json): entra uma vez por versão; depois dá para desmarcar no aparelho
+    try {
+      const pr = await (await fetch('progresso.json', { cache: 'no-cache' })).json();
+      if (pr && pr.versao > ler(P + 'progresso-versao', 0)) {
+        (pr.feitos || []).forEach((id) => feitos.add(id));
+        (pr.desfeitos || []).forEach((id) => feitos.delete(id));
+        gravar(CHAVE_FEITOS, [...feitos]);
+        gravar(P + 'progresso-versao', pr.versao);
+      }
+    } catch (e) { /* sem progresso.json */ }
 
     montarMapa();
     if (so && !catPorId.has(so.c)) so = null;
@@ -97,7 +107,7 @@
     atualizarProgresso();
     ligarEventos();
     if (!importarDeTexto(location.hash)) abrirDoHash();
-    iniciarNuvem();
+    // login com Google desligado: usava o Firebase de outra pessoa
   }
 
   // ---------- nuvem (Firebase): mesmo progresso em todos os aparelhos logados na mesma conta Google ----------
