@@ -25,7 +25,7 @@
   const locaisPorCat = new Map();
   let fechadas = new Set(ler(CHAVE_FECHADAS, []));
   const conta = (c) => secaoPorId.get(grupoPorId.get(c.g).s).conta; // categoria que vale progresso
-  const marcavel = (l) => conta(catPorId.get(l.c)); // só Coleções e Atividades dão para marcar (como no MapGenie)
+  const marcavel = () => true; // qualquer ponto dá para marcar; só Coleções e Atividades contam no progresso
   let feitos = new Set(ler(CHAVE_FEITOS, []));
   let ocultas = null; // Set de ids de categoria
   let esconderFeitos = ler(CHAVE_ESC_FEITOS, false);
@@ -338,7 +338,8 @@
         b.querySelector('small').textContent = `${f}/${ls.length}`;
         b.classList.toggle('completa', f === ls.length);
       } else {
-        b.querySelector('small').textContent = ls.length;
+        const f = ls.filter((l) => feitos.has(l.id)).length;
+        b.querySelector('small').textContent = f ? `${f}/${ls.length}` : ls.length;
       }
     });
     document.querySelectorAll('.grupo-alt').forEach((b) => {
@@ -475,7 +476,7 @@
   }
 
   function irParaBairro(r) {
-    const ls = D.locais.filter((l) => l.r === r && marcavel(l));
+    const ls = D.locais.filter((l) => l.r === r && conta(catPorId.get(l.c)));
     if (!ls.length) return;
     const falta = ls.filter((l) => !feitos.has(l.id)).length;
     mostrarArea(ls);
