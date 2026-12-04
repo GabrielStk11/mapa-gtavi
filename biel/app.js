@@ -79,7 +79,7 @@
   // ---------- dados ----------
   async function iniciar() {
     const r = await fetch('dados.json');
-    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); if (x.remover) { const rm = new Set(x.remover); D.locais = D.locais.filter((l) => !rm.has(l.id)); } if (x.grupos) D.grupos.push(...x.grupos); D.categorias.push(...x.categorias); D.locais.push(...x.locais); if (x.grupoDe) D.categorias.forEach((c) => { if (x.grupoDe[c.id]) c.g = x.grupoDe[c.id]; }); if (x.corDe) { D.locais.forEach((l) => { if (x.corDe[l.id]) l.cor = x.corDe[l.id]; }); D.locais.sort((a, b) => (a.cor ? 1 : 0) - (b.cor ? 1 : 0)); } } catch (e) { /* sem extras */ }
+    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); if (x.remover) { const rm = new Set(x.remover); D.locais = D.locais.filter((l) => !rm.has(l.id)); } if (x.grupos) D.grupos.push(...x.grupos); D.categorias.push(...x.categorias); D.locais.push(...x.locais); if (x.grupoDe) D.categorias.forEach((c) => { if (x.grupoDe[c.id]) c.g = x.grupoDe[c.id]; }); if (x.fuDe) D.locais.forEach((l) => { if (x.fuDe[l.id] && !l.f) l.fu = x.fuDe[l.id]; }); if (x.corDe) { D.locais.forEach((l) => { if (x.corDe[l.id]) l.cor = x.corDe[l.id]; }); D.locais.sort((a, b) => (a.cor ? 1 : 0) - (b.cor ? 1 : 0)); } } catch (e) { /* sem extras */ }
     D.secoes.forEach((s) => secaoPorId.set(s.id, s));
     D.grupos.forEach((g) => grupoPorId.set(g.id, g));
     document.documentElement.style.setProperty('--ic-cols', D.icones.colunas);
