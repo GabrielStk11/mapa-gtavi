@@ -549,12 +549,12 @@
     box.hidden = !fs.length;
     box.scrollLeft = 0;
     box.innerHTML = fs.map((src, i) => `<button data-foto="${i}" aria-label="Ver foto ${i + 1} de ${fs.length}">
-      <img src="${src}" alt="" loading="lazy" decoding="async" width="960" height="540"></button>`).join('');
+      <img src="${src}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="960" height="540"></button>`).join('');
   }
 
   function abrirVisor(i) {
     const fs = fotosDe(atual), v = $('#visor'), box = $('#visor-fotos');
-    box.innerHTML = fs.map((src) => `<img src="${src}" alt="Foto de ${esc(atual.t)}">`).join('');
+    box.innerHTML = fs.map((src) => `<img src="${src}" referrerpolicy="no-referrer" alt="Foto de ${esc(atual.t)}">`).join('');
     v.hidden = false;
     const conta = () => { $('#visor-conta').textContent = fs.length > 1 ? `${Math.round(box.scrollLeft / box.clientWidth) + 1} de ${fs.length}` : ''; };
     box.scrollLeft = i * box.clientWidth;
