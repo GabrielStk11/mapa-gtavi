@@ -548,15 +548,17 @@
     const box = $('#cartao-fotos'), fs = fotosDe(l);
     box.hidden = !fs.length;
     box.scrollLeft = 0;
-    box.innerHTML = fs.map((src, i) => `<button data-foto="${i}" aria-label="Ver foto ${i + 1} de ${fs.length}">
-      <img src="${src}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="960" height="540"></button>`).join('');
+    const fl = l.fl || [];
+    box.classList.toggle('com-rotulo', fl.length > 0);
+    box.innerHTML = fs.map((src, i) => `<button data-foto="${i}" aria-label="Ver foto ${i + 1} de ${fs.length}${fl[i] ? ': ' + esc(fl[i]) : ''}">
+      <img src="${src}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="960" height="540">${fl[i] ? `<span class="foto-rotulo">${esc(fl[i])}</span>` : ''}</button>`).join('');
   }
 
   function abrirVisor(i) {
     const fs = fotosDe(atual), v = $('#visor'), box = $('#visor-fotos');
     box.innerHTML = fs.map((src) => `<img src="${src}" referrerpolicy="no-referrer" alt="Foto de ${esc(atual.t)}">`).join('');
     v.hidden = false;
-    const conta = () => { $('#visor-conta').textContent = fs.length > 1 ? `${Math.round(box.scrollLeft / box.clientWidth) + 1} de ${fs.length}` : ''; };
+    const conta = () => { const k = Math.round(box.scrollLeft / box.clientWidth), r = (atual.fl || [])[k]; $('#visor-conta').textContent = (r ? r + ' — ' : '') + (fs.length > 1 ? `${k + 1} de ${fs.length}` : ''); };
     box.scrollLeft = i * box.clientWidth;
     box.onscroll = conta;
     conta();
