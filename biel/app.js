@@ -527,8 +527,8 @@
     $('#cartao-cod').hidden = !l.cod;
     $('#cartao-cod b').textContent = l.cod || '';
     $('#cartao-cod b').style.fontSize = l.cod && l.cod.length > 14 ? '16px' : '';
-    pintarFotos(l);
-    $('#cartao-desc').innerHTML = descricao(l.d) || (c.info ? `<p>${esc(c.info)}</p>` : '');
+    aba = 0;
+    pintarAbas(l);
     $('#btn-feito').hidden = !marcavel(l);
     pintarBotaoSo();
     pintarBotaoFeito();
@@ -542,23 +542,38 @@
   }
 
   // fotos: fotos/<id>-<n>.webp na raiz do site, uma pasta só para os dois mapas
-  const fotosDe = (l) => l.fu ? l.fu : Array.from({ length: l.f || 0 }, (_, i) => `../fotos/${l.id}-${i + 1}.webp`);
+  // salões: abas Lucia / Jason, cada uma com fotos (fu), rótulos (fl) e descrição (d) próprias
+  let aba = 0;
+  const vis = (l) => (l.abas ? l.abas[Math.min(aba, l.abas.length - 1)] : l);
+  const fotosDe = (l) => { const v = vis(l); return v.fu ? v.fu : Array.from({ length: l.f || 0 }, (_, i) => `../fotos/${l.id}-${i + 1}.webp`); };
+  const comFoto = (l) => { const fl = vis(l).fl || [], fs = [], rs = []; fotosDe(l).forEach((s, i) => { if (s) { fs.push(s); rs.push(fl[i]); } }); return { fs, rs }; };
+
+  function pintarAbas(l) {
+    const ab = $('#cartao-abas');
+    ab.hidden = !l.abas;
+    ab.innerHTML = l.abas ? `<p class="sal-titulo">Estilo e Beleza</p><div class="sal-abas" role="tablist">${l.abas.map((a, i) => `<button role="tab" class="sal-aba${i === aba ? ' ativa' : ''}" aria-selected="${i === aba}" data-aba="${i}">${esc(a.n)}</button>`).join('')}</div>` : '';
+    pintarFotos(l);
+    const c = catPorId.get(l.c);
+    $('#cartao-desc').innerHTML = descricao(vis(l).d) || (c && c.info ? `<p>${esc(c.info)}</p>` : '');
+  }
 
   function pintarFotos(l) {
-    const box = $('#cartao-fotos'), fs = fotosDe(l);
+    const box = $('#cartao-fotos'), fs = fotosDe(l), n = fs.filter(Boolean).length;
     box.hidden = !fs.length;
     box.scrollLeft = 0;
-    const fl = l.fl || [];
+    const fl = vis(l).fl || [];
     box.classList.toggle('com-rotulo', fl.length > 0);
-    box.innerHTML = fs.map((src, i) => `<button data-foto="${i}" aria-label="Ver foto ${i + 1} de ${fs.length}${fl[i] ? ': ' + esc(fl[i]) : ''}">
-      <img src="${src}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="960" height="540">${fl[i] ? `<span class="foto-rotulo">${esc(fl[i])}</span>` : ''}</button>`).join('');
+    let k = 0;
+    box.innerHTML = fs.map((src, i) => src ? `<button data-foto="${k}" aria-label="Ver foto ${++k} de ${n}${fl[i] ? ': ' + esc(fl[i]) : ''}">
+      <img src="${src}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="960" height="540">${fl[i] ? `<span class="foto-rotulo">${esc(fl[i])}</span>` : ''}</button>`
+      : `<div class="foto-vazia"><small>sem foto nos guias</small><span class="foto-rotulo">${esc(fl[i] || '')}</span></div>`).join('');
   }
 
   function abrirVisor(i) {
-    const fs = fotosDe(atual), v = $('#visor'), box = $('#visor-fotos');
+    const { fs, rs } = comFoto(atual), v = $('#visor'), box = $('#visor-fotos');
     box.innerHTML = fs.map((src) => `<img src="${src}" referrerpolicy="no-referrer" alt="Foto de ${esc(atual.t)}">`).join('');
     v.hidden = false;
-    const conta = () => { const k = Math.round(box.scrollLeft / box.clientWidth), r = (atual.fl || [])[k]; $('#visor-conta').textContent = (r ? r + ' — ' : '') + (fs.length > 1 ? `${k + 1} de ${fs.length}` : ''); };
+    const conta = () => { const k = Math.round(box.scrollLeft / box.clientWidth), r = rs[k]; $('#visor-conta').textContent = (r ? r + ' — ' : '') + (fs.length > 1 ? `${k + 1} de ${fs.length}` : ''); };
     box.scrollLeft = i * box.clientWidth;
     box.onscroll = conta;
     conta();
@@ -749,6 +764,7 @@
   // ---------- eventos ----------
   function ligarEventos() {
     $('#cartao-fotos').addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) abrirVisor(+b.dataset.foto); });
+    $('#cartao-abas').addEventListener('click', (e) => { const b = e.target.closest('[data-aba]'); if (b && atual) { aba = +b.dataset.aba; pintarAbas(atual); } });
     $('#visor-fechar').addEventListener('click', fecharVisor);
     $('#visor-fotos').addEventListener('click', (e) => { if (e.target === e.currentTarget) fecharVisor(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#visor').hidden) { e.stopImmediatePropagation(); fecharVisor(); } }, true);
