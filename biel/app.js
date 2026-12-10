@@ -886,11 +886,34 @@
     document.body.insertAdjacentHTML('beforeend', '<div class="aviso">Não deu para carregar os dados do mapa. Confira a internet e abra de novo.</div>');
   });
 
-  // botão "Instalar no celular" (Android/Chrome): aparece só quando o navegador deixa instalar
+  // botão "Instalar no celular": usa o pedido do Chrome quando existe; senão mostra o passo a passo
   let pedidoInstalar = null;
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalar = e; const b = document.getElementById('instalar'); if (b) b.hidden = false; });
-  window.addEventListener('appinstalled', () => { const b = document.getElementById('instalar'); if (b) b.hidden = true; });
-  document.getElementById('instalar')?.addEventListener('click', async () => { if (!pedidoInstalar) return; pedidoInstalar.prompt(); await pedidoInstalar.userChoice.catch(() => {}); pedidoInstalar = null; document.getElementById('instalar').hidden = true; });
+  const btnInst = document.getElementById('instalar');
+  const instalado = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (btnInst && !instalado()) btnInst.hidden = false;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalar = e; if (btnInst) btnInst.hidden = false; });
+  window.addEventListener('appinstalled', () => { if (btnInst) btnInst.hidden = true; });
+  function ajudaInstalar() {
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua);
+    const naoChrome = /SamsungBrowser|FBAN|FBAV|Instagram|wv\)|; wv/.test(ua);
+    let passos;
+    if (ios) passos = '<li>Abra este site no <b>Safari</b>.</li><li>Toque no botão de compartilhar (quadrado com seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li>';
+    else if (naoChrome) passos = '<li>Você está num navegador que não instala apps. Toque nos <b>3 pontinhos</b> e escolha <b>Abrir no Chrome</b> (ou copie o link e cole no Chrome).</li><li>No Chrome, toque nos <b>3 pontinhos ⋮</b> e escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>';
+    else passos = '<li>Toque nos <b>3 pontinhos ⋮</b> no canto de cima do Chrome.</li><li>Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b> &gt; <b>Instalar</b>).</li><li>Se não aparecer, recarregue a página e espere uns segundos.</li>';
+    let box = document.getElementById('ajuda-instalar');
+    if (!box) { box = document.createElement('div'); box.id = 'ajuda-instalar'; box.className = 'ajuda-instalar'; document.body.appendChild(box); }
+    box.innerHTML = `<div class="ajuda-card"><h3>Instalar o Mapa GTA 6</h3><ol>${passos}</ol><button type="button">Entendi</button></div>`;
+    box.hidden = false;
+    box.querySelector('button').onclick = () => { box.hidden = true; };
+  }
+  btnInst?.addEventListener('click', async () => {
+    if (pedidoInstalar) {
+      try { pedidoInstalar.prompt(); const r = await pedidoInstalar.userChoice; pedidoInstalar = null; if (r && r.outcome === 'accepted') { btnInst.hidden = true; return; } } catch (e) { pedidoInstalar = null; }
+      return;
+    }
+    ajudaInstalar();
+  });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
