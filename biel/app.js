@@ -886,6 +886,11 @@
     document.body.insertAdjacentHTML('beforeend', '<div class="aviso">Não deu para carregar os dados do mapa. Confira a internet e abra de novo.</div>');
   });
 
+  // botão "Instalar no celular" (Android/Chrome): aparece só quando o navegador deixa instalar
+  let pedidoInstalar = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); pedidoInstalar = e; const b = document.getElementById('instalar'); if (b) b.hidden = false; });
+  window.addEventListener('appinstalled', () => { const b = document.getElementById('instalar'); if (b) b.hidden = true; });
+  document.getElementById('instalar')?.addEventListener('click', async () => { if (!pedidoInstalar) return; pedidoInstalar.prompt(); await pedidoInstalar.userChoice.catch(() => {}); pedidoInstalar = null; document.getElementById('instalar').hidden = true; });
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
