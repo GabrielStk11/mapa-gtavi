@@ -523,8 +523,8 @@
     info.hidden = !naRota;
     if (naRota) info.textContent = `Rota ${rota.nome}: parada ${rotaIdx + 1} de ${rota._ids.length}`;
     const rs = rotasDe(l.c).filter((r) => !(rota && rota.id === r.id));
-    box.hidden = !rs.length;
-    box.innerHTML = rs.map((r) => `<button class="btn btn-2 btn-rota" data-rota="${esc(r.id)}">${r.todos ? `Rota de ${esc(r.nome.replace('Todos: ', 'todos os '))}` : `Fazer a rota de ${esc(r.nome)}`} <small>(${idsDaRota(r).length})</small></button>`).join('');
+    box.hidden = !rs.length && !naRota;
+    box.innerHTML = (naRota ? '<div class="rota-nav"><button class="btn btn-2" data-rota-passo="-1" aria-label="Parada anterior que falta">‹ Anterior</button><button class="btn" data-rota-passo="1">Próxima parada ›</button></div>' : '') + rs.map((r) => `<button class="btn btn-2 btn-rota" data-rota="${esc(r.id)}">${r.todos ? `Rota de ${esc(r.nome.replace('Todos: ', 'todos os '))}` : `Fazer a rota de ${esc(r.nome)}`} <small>(${idsDaRota(r).length})</small></button>`).join('');
   }
   function pintarListaRotas() {
     const box = $('#lista-rotas'); if (!box || !ROTAS) return;
@@ -907,6 +907,8 @@
     $('#rota-ant').addEventListener('click', () => irNaRota(-1));
     $('#rota-sair').addEventListener('click', () => { sairDaRota(); aviso('Saiu da rota.'); });
     document.addEventListener('click', (e) => {
+      const p = e.target.closest('[data-rota-passo]');
+      if (p) { irNaRota(+p.dataset.rotaPasso); return; }
       const b = e.target.closest('[data-rota]');
       if (!b || !ROTAS) return;
       const r = ROTAS.find((x) => x.id === b.dataset.rota);

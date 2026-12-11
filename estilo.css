@@ -355,3 +355,4 @@ body.com-rota .instalar{display:none}
 .cartao-rota{margin:2px 0 8px;font-size:13px;font-weight:700;color:var(--rosa)}
 .cartao-rotas{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .btn-rota small{font-weight:500;opacity:.75;margin-left:4px}
+.rota-nav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
