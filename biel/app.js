@@ -903,17 +903,19 @@
     else passos = '<li>Toque nos <b>3 pontinhos ⋮</b> no canto de cima do Chrome.</li><li>Escolha <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b> &gt; <b>Instalar</b>).</li><li>Se não aparecer, recarregue a página e espere uns segundos.</li>';
     let box = document.getElementById('ajuda-instalar');
     if (!box) { box = document.createElement('div'); box.id = 'ajuda-instalar'; box.className = 'ajuda-instalar'; document.body.appendChild(box); }
-    box.innerHTML = `<div class="ajuda-card"><h3>Instalar o Mapa GTA 6</h3><ol>${passos}</ol><button type="button">Entendi</button></div>`;
+    const direto = pedidoInstalar ? '<button type="button" class="ajuda-ja">Instalar agora</button><p class="ajuda-ou">Se não abrir nada, faça assim:</p>' : '';
+    box.innerHTML = `<div class="ajuda-card"><h3>Instalar o Mapa GTA 6</h3>${direto}<ol>${passos}</ol><button type="button" class="ajuda-ok">Entendi</button></div>`;
     box.hidden = false;
-    box.querySelector('button').onclick = () => { box.hidden = true; };
+    box.querySelector('.ajuda-ok').onclick = () => { box.hidden = true; };
+    box.onclick = (e) => { if (e.target === box) box.hidden = true; };
+    const ja = box.querySelector('.ajuda-ja');
+    if (ja) ja.onclick = async () => {
+      if (!pedidoInstalar) return;
+      try { pedidoInstalar.prompt(); const r = await pedidoInstalar.userChoice; pedidoInstalar = null; if (r && r.outcome === 'accepted') { box.hidden = true; btnInst.hidden = true; } else ja.remove(); } catch (e) { pedidoInstalar = null; ja.remove(); }
+    };
   }
-  btnInst?.addEventListener('click', async () => {
-    if (pedidoInstalar) {
-      try { pedidoInstalar.prompt(); const r = await pedidoInstalar.userChoice; pedidoInstalar = null; if (r && r.outcome === 'accepted') { btnInst.hidden = true; return; } } catch (e) { pedidoInstalar = null; }
-      return;
-    }
-    ajudaInstalar();
-  });
+  // o toque sempre mostra a janelinha (antes, quando o Chrome não abria o pedido, parecia que nada acontecia)
+  btnInst?.addEventListener('click', ajudaInstalar);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }

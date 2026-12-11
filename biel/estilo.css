@@ -321,3 +321,6 @@ button.prog-c:hover,button.prog-c:active{background:var(--superficie)}
 .ajuda-card h3{margin:0 0 10px;font-size:20px}
 .ajuda-card ol{margin:0 0 14px;padding-left:22px}.ajuda-card li{margin:6px 0}
 .ajuda-card button{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--rosa);color:#fff;font-weight:700;font-size:16px}
+
+.ajuda-card .ajuda-ja{width:100%;margin:4px 0 6px}
+.ajuda-ou{margin:8px 0 0;font-size:14px;opacity:.8}
