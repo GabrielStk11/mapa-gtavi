@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=46">
+<link rel="stylesheet" href="estilo.css?v=47">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa de Leonida"></div>
@@ -83,7 +83,8 @@
       <div id="lista-progresso"></div>
     </div>
     <div class="painel" data-painel="rotas" hidden>
-      <p class="texto">Rota = a ordem mais curta para passar por todos os pontos de um tipo. Toque numa linha para ver o caminho no mapa; a barra de baixo leva você de parada em parada (pula o que já fez). A linha liga um ponto ao outro em reta, não segue as ruas.</p>
+      <p class="texto">Rota = a ordem mais curta para passar por todos os pontos de um tipo. Toque numa linha para ver a rota no mapa; a barra de baixo leva você de parada em parada (pula o que já fez). A linha rosa liga as paradas em reta; ao tocar em "Próxima", a linha azul mostra o caminho pelas ruas até ela.</p>
+      <div class="acoes-linha"><label class="chip chip-check"><input type="checkbox" id="ver-ruas"> Caminho pelas ruas até a próxima parada</label></div>
       <div id="lista-rotas"><p class="texto">Carregando rotas…</p></div>
     </div>
     <div class="painel" data-painel="meus" hidden>
@@ -137,6 +138,7 @@
   <div class="cartao-meu">
     <button id="btn-fav" class="chip so-local" aria-pressed="false"></button>
     <button id="btn-nota" class="chip">✎ Nota</button>
+    <button id="btn-link" class="chip so-local">🔗 Link</button>
     <button id="btn-pino-nome" class="chip so-pino">Renomear</button>
     <button id="btn-pino-apagar" class="chip chip-perigo so-pino">Apagar marcador</button>
   </div>
@@ -171,8 +173,8 @@
 
 <script src="vendor/leaflet.js"></script>
 <button id="instalar" class="instalar" hidden>Instalar no celular</button>
-<script src="botoes.js?v=46"></script>
-<script src="app.js?v=46"></script>
-<script src="guia.js?v=46"></script>
+<script src="botoes.js?v=47"></script>
+<script src="app.js?v=47"></script>
+<script src="guia.js?v=47"></script>
 </body>
 </html>

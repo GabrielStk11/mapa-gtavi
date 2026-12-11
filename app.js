@@ -502,6 +502,7 @@
     if (!rota) return;
     rota = null; rotaIdx = -1;
     if (camadaRota) { camadaRota.remove(); camadaRota = null; }
+    if (camadaCaminho) { camadaCaminho.remove(); camadaCaminho = null; }
     gravar(CHAVE_ROTA, null);
     $('#rota-barra').hidden = true;
     document.body.classList.remove('com-rota');
@@ -534,7 +535,7 @@
     for (let k = 0; k < n; k++) {
       i += passo;
       if (i < 0 || i >= n) break;
-      if (!feitos.has(ids[i])) { abrir(ids[i]); return; }
+      if (!feitos.has(ids[i])) { const de = rotaIdx >= 0 ? porId.get(ids[rotaIdx]) : null; abrir(ids[i]); desenharCaminho(de, porId.get(ids[i])); return; }
     }
     aviso(passo > 0 ? (feitosDaRota(rota) === n ? 'Rota completa!' : 'Não falta nada daqui pra frente. Toque em ‹ para voltar.') : 'Não falta nada antes desta parada.');
   }
@@ -682,68 +683,139 @@
     pintarMeus();
   }
 
-  // ---------- bairros: contorno aproximado (envolve os pontos de cada bairro) ----------
+  // ---------- bairros: divisas dos bairros e condados (bairros.json, só carrega quando liga) ----------
   const COR_CONDADO = ['#FF3E8A', '#5AB8FF', '#FFB547', '#4BE3A4', '#B78CFF', '#FF8A5B'];
-  function calcularContornos() {
+  let divisasCondados = null;
+  async function carregarContornos() {
     if (contornos) return contornos;
-    const pts = new Map(), pad = .0035;
-    D.locais.forEach((l) => {
-      if (!l.r || !D.regioes[l.r]) return;
-      if (!pts.has(l.r)) pts.set(l.r, []);
-      const a = pts.get(l.r);
-      a.push([l.lng - pad, l.lat], [l.lng + pad, l.lat], [l.lng, l.lat - pad], [l.lng, l.lat + pad]);
-    });
+    const j = await (await fetch('bairros.json')).json();
     const conds = [...new Set(Object.values(D.condados || {}))];
-    contornos = [];
-    pts.forEach((a, r) => {
-      // casco convexo (monotone chain)
-      a.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-      const cruz = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
-      const lo = [], hi = [];
-      a.forEach((p) => { while (lo.length > 1 && cruz(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); });
-      for (let i = a.length - 1; i >= 0; i--) { const p = a[i]; while (hi.length > 1 && cruz(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
-      const casco = lo.slice(0, -1).concat(hi.slice(0, -1));
-      let area = 0, cx = 0, cy = 0;
-      casco.forEach((p, i) => { const q = casco[(i + 1) % casco.length], k = p[0] * q[1] - q[0] * p[1]; area += k; cx += (p[0] + q[0]) * k; cy += (p[1] + q[1]) * k; });
-      area /= 2;
-      const centro = area ? [cy / (6 * area), cx / (6 * area)] : [casco[0][1], casco[0][0]];
-      const cond = D.condados ? D.condados[r] : 0;
-      contornos.push({ r: +r, casco: casco.map((p) => [p[1], p[0]]), area: Math.abs(area), centro, cor: COR_CONDADO[Math.max(0, conds.indexOf(cond)) % COR_CONDADO.length] });
+    const medir = (anel) => { let a = 0, cx = 0, cy = 0; anel.forEach((p, i) => { const q = anel[(i + 1) % anel.length], k = p[1] * q[0] - q[1] * p[0]; a += k; cx += (p[1] + q[1]) * k; cy += (p[0] + q[0]) * k; }); a /= 2; return { area: Math.abs(a), centro: a ? [cy / (6 * a), cx / (6 * a)] : anel[0] }; };
+    contornos = Object.entries(j.bairros).filter(([r]) => D.regioes[r]).map(([r, aneis]) => {
+      const { area, centro } = medir(aneis[0]), cond = D.condados ? D.condados[r] : 0;
+      return { r: +r, aneis, area, centro, cor: COR_CONDADO[Math.max(0, conds.indexOf(cond)) % COR_CONDADO.length] };
     });
+    divisasCondados = Object.entries(j.condados).filter(([r]) => conds.includes(+r)).map(([, aneis]) => aneis);
     return contornos;
   }
   function progressoDoBairro(r) {
     const ls = D.locais.filter((l) => l.r === r && conta(catPorId.get(l.c)));
     return [ls.filter((l) => feitos.has(l.id)).length, ls.length];
   }
-  function desenharBairros() {
+  async function desenharBairros() {
     if (camadaBairros) { camadaBairros.remove(); camadaBairros = null; }
     if (rotulosBairros) { rotulosBairros.remove(); rotulosBairros = null; }
     if (!verBairros) return;
+    try { await carregarContornos(); } catch { aviso('Não deu para carregar os bairros.'); return; }
+    if (!verBairros || camadaBairros) return;
     if (!mapa.getPane('bairros')) { mapa.createPane('bairros').style.zIndex = 350; mapa.getPane('bairros').style.pointerEvents = 'none'; }
     const rend = L.canvas({ pane: 'bairros', padding: .3 });
-    camadaBairros = L.layerGroup(calcularContornos().map((c) => L.polygon(c.casco, {
-      renderer: rend, interactive: false, color: c.cor, weight: c.r === bairroSel ? 3.5 : 1.5, opacity: c.r === bairroSel ? 1 : .8,
-      fillColor: c.cor, fillOpacity: c.r === bairroSel ? .22 : .07, dashArray: c.r === bairroSel ? null : '5 4'
-    }))).addTo(mapa);
+    const camadas = contornos.map((c) => L.polygon(c.aneis, {
+      renderer: rend, interactive: false, color: c.cor, weight: c.r === bairroSel ? 3.5 : 1.2, opacity: c.r === bairroSel ? 1 : .75,
+      fillColor: c.cor, fillOpacity: c.r === bairroSel ? .22 : .05, dashArray: c.r === bairroSel ? null : '4 4'
+    }));
+    divisasCondados.forEach((aneis) => camadas.push(L.polygon(aneis, { renderer: rend, interactive: false, color: '#fff', weight: 2.5, opacity: .7, fill: false })));
+    camadaBairros = L.layerGroup(camadas).addTo(mapa);
     rotulosBairros = L.layerGroup(contornos.map((c) => L.marker(c.centro, { interactive: false, keyboard: false,
       icon: L.divIcon({ className: 'rot-bairro', html: `<span style="--c:${c.cor}">${esc(D.regioes[c.r])}</span>`, iconSize: null }) })));
     mostrarRotulos();
   }
   function mostrarRotulos() {
     if (!rotulosBairros) return;
-    const z = mapa.getZoom() >= 10.5;
+    const z = mapa.getZoom() >= 11;
     if (z && !mapa.hasLayer(rotulosBairros)) rotulosBairros.addTo(mapa);
     if (!z && mapa.hasLayer(rotulosBairros)) rotulosBairros.remove();
   }
   // toque no mapa com os bairros ligados: diz qual bairro é e quanto falta
   function bairroNoPonto(ll) {
+    if (!contornos) return null;
     const x = ll.lng, y = ll.lat;
-    const dentro = (casco) => { let d = false; for (let i = 0, j = casco.length - 1; i < casco.length; j = i++) { const [yi, xi] = casco[i], [yj, xj] = casco[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
-    const achou = calcularContornos().filter((c) => dentro(c.casco)).sort((a, b) => a.area - b.area)[0];
+    const dentro = (anel) => { let d = false; for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) { const [yi, xi] = anel[i], [yj, xj] = anel[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
+    const achou = contornos.filter((c) => dentro(c.aneis[0])).sort((a, b) => a.area - b.area)[0];
     return achou ? achou.r : null;
   }
-  function tocarBairro(ll) {
+
+  // ---------- caminho pelas ruas (ruas.png: grade das ruas tirada do mapa; 1 célula = 4 px do zoom 13) ----------
+  const RUAS_X0 = 4073 * 64, RUAS_Y0 = 4070 * 64, RUAS_ESC = 256 * 8192 / 4; // célula global = px do zoom 11
+  let RUAS = null, carregandoRuas = null;
+  const CHAVE_VER_RUAS = P + 'caminho-ruas';
+  let verRuas = ler(CHAVE_VER_RUAS, true), camadaCaminho = null;
+  function carregarRuas() {
+    if (RUAS) return Promise.resolve(RUAS);
+    if (carregandoRuas) return carregandoRuas;
+    carregandoRuas = new Promise((ok, erro) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+        const cx = c.getContext('2d'); cx.drawImage(img, 0, 0);
+        const d = cx.getImageData(0, 0, c.width, c.height).data, g = new Uint8Array(c.width * c.height);
+        for (let i = 0; i < g.length; i++) g[i] = d[i * 4] > 127 ? 1 : 0;
+        RUAS = { w: c.width, h: c.height, g }; ok(RUAS);
+      };
+      img.onerror = erro; img.src = 'ruas.png';
+    });
+    return carregandoRuas;
+  }
+  const paraCelula = (lat, lng) => {
+    const X = (lng + 180) / 360 * RUAS_ESC, r = lat * Math.PI / 180, Y = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * RUAS_ESC;
+    return [Math.round(X - RUAS_X0), Math.round(Y - RUAS_Y0)];
+  };
+  const daCelula = (x, y) => {
+    const X = (x + RUAS_X0 + .5) / RUAS_ESC, Y = (y + RUAS_Y0 + .5) / RUAS_ESC;
+    return [Math.atan(Math.sinh(Math.PI * (1 - 2 * Y))) * 180 / Math.PI, X * 360 - 180];
+  };
+  // A* em 8 direções: rua custa 1, fora da rua custa 7 (dá para sair da rua no começo e no fim)
+  function caminhoPelasRuas(a, b) {
+    const { w, h, g } = RUAS;
+    let [sx, sy] = paraCelula(a.lat, a.lng), [ex, ey] = paraCelula(b.lat, b.lng);
+    const den = (v, m) => Math.max(0, Math.min(m - 1, v));
+    sx = den(sx, w); sy = den(sy, h); ex = den(ex, w); ey = den(ey, h);
+    const ini = sy * w + sx, alvo = ey * w + ex, n = w * h;
+    const custo = new Float32Array(n).fill(Infinity), pai = new Int32Array(n).fill(-1), fechado = new Uint8Array(n);
+    const hp = [], hf = [];
+    const pushH = (i, f) => { let k = hp.length; hp.push(i); hf.push(f); while (k > 0) { const p = (k - 1) >> 1; if (hf[p] <= f) break; hp[k] = hp[p]; hf[k] = hf[p]; k = p; } hp[k] = i; hf[k] = f; };
+    const popH = () => { const top = hp[0], li = hp.pop(), lf = hf.pop(); if (hp.length) { let k = 0; const m = hp.length; for (;;) { let c = 2 * k + 1; if (c >= m) break; if (c + 1 < m && hf[c + 1] < hf[c]) c++; if (hf[c] >= lf) break; hp[k] = hp[c]; hf[k] = hf[c]; k = c; } hp[k] = li; hf[k] = lf; } return top; };
+    const heur = (i) => { const dx = Math.abs(i % w - ex), dy = Math.abs(((i / w) | 0) - ey); return 1.25 * (Math.max(dx, dy) + .414 * Math.min(dx, dy)); };
+    custo[ini] = 0; pushH(ini, heur(ini));
+    const DX = [1, -1, 0, 0, 1, 1, -1, -1], DY = [0, 0, 1, -1, 1, -1, 1, -1], DL = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
+    let passos = 0;
+    while (hp.length) {
+      const i = popH();
+      if (fechado[i]) continue;
+      if (i === alvo) break;
+      fechado[i] = 1;
+      if (++passos > 400000) return null;
+      const x = i % w, y = (i / w) | 0;
+      for (let k = 0; k < 8; k++) {
+        const nx = x + DX[k], ny = y + DY[k];
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const j = ny * w + nx;
+        if (fechado[j]) continue;
+        const c = custo[i] + DL[k] * (g[j] ? 1 : 7);
+        if (c < custo[j]) { custo[j] = c; pai[j] = i; pushH(j, c + heur(j)); }
+      }
+    }
+    if (pai[alvo] < 0 && alvo !== ini) return null;
+    const pts = [[b.lat, b.lng]];
+    for (let i = pai[alvo]; i >= 0 && i !== ini; i = pai[i]) pts.push(daCelula(i % w, (i / w) | 0));
+    pts.push([a.lat, a.lng]);
+    return pts.reverse();
+  }
+  async function desenharCaminho(a, b) {
+    if (camadaCaminho) { camadaCaminho.remove(); camadaCaminho = null; }
+    if (!verRuas || !a || !b || a === b) return;
+    try { await carregarRuas(); } catch { return; }
+    const pts = caminhoPelasRuas(a, b);
+    if (!pts || !rota) return;
+    if (camadaCaminho) camadaCaminho.remove();
+    camadaCaminho = L.layerGroup([
+      L.polyline(pts, { renderer: rendRota, color: '#0E1430', weight: 8, opacity: .55, interactive: false, lineJoin: 'round', smoothFactor: 4 }),
+      L.polyline(pts, { renderer: rendRota, color: '#5AB8FF', weight: 4.5, opacity: 1, interactive: false, lineJoin: 'round', smoothFactor: 4 }),
+    ]).addTo(mapa);
+  }
+
+  async function tocarBairro(ll) {
+    if (!contornos) { try { await carregarContornos(); } catch { return; } }
     const r = bairroNoPonto(ll);
     bairroSel = r; desenharBairros();
     if (!r) return;
@@ -1140,6 +1212,13 @@
       if (x) { const i = +x.dataset.filtroX; if (confirm(`Apagar o filtro "${filtrosSalvos[i].n}"?`)) { filtrosSalvos.splice(i, 1); salvarMeus(); pintarMeus(); } return; }
       const m = t.closest('[data-pino]'); if (m) { abrirPino(m.dataset.pino); return; }
       const ir = t.closest('[data-ir]'); if (ir) abrir(+ir.dataset.ir);
+    });
+    $('#ver-ruas').checked = verRuas;
+    $('#ver-ruas').addEventListener('change', (e) => { verRuas = e.target.checked; gravar(CHAVE_VER_RUAS, verRuas); if (!verRuas && camadaCaminho) { camadaCaminho.remove(); camadaCaminho = null; } else if (verRuas) carregarRuas().catch(() => {}); });
+    $('#btn-link').addEventListener('click', async () => {
+      if (!atual) return;
+      const url = location.origin + location.pathname + '#' + atual.id;
+      try { await navigator.clipboard.writeText(url); aviso('Link do ponto copiado.'); } catch { prompt('Copie o link:', url); }
     });
     $('#ver-pinos').addEventListener('change', (e) => { verPinos = e.target.checked; gravar(CHAVE_VER_PINOS, verPinos); desenharPinos(); });
     $('#rota-prox').addEventListener('click', () => irNaRota(1));
