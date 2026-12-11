@@ -42,6 +42,10 @@
   let modo = ler(CHAVE_MODO, 'Day');
   let so = ler(CHAVE_SO, null);
   let vista = ler(CHAVE_VISTA, 'tipo');
+  // coisas só suas: notas {id: texto}, favoritos [ids], marcadores [{id, lat, lng, t, n}], filtros salvos [{n, o, f}]
+  const CHAVE_NOTAS = P + 'notas', CHAVE_FAVS = P + 'favoritos', CHAVE_PINOS = P + 'marcadores', CHAVE_FILTROS = P + 'filtros-salvos', CHAVE_VER_PINOS = P + 'ver-marcadores';
+  let notas = ler(CHAVE_NOTAS, {}), favs = new Set(ler(CHAVE_FAVS, [])), pinos = ler(CHAVE_PINOS, []), filtrosSalvos = ler(CHAVE_FILTROS, []);
+  let verPinos = ler(CHAVE_VER_PINOS, true), pinoAtual = null, camadaPinos = null;
 
   // marcador: ícone do MapGenie desenhado no canvas; feito = apagado + selo verde com check
   const Ponto = L.CircleMarker.extend({
@@ -52,6 +56,8 @@
       ctx.globalAlpha = o.feito ? .45 : 1;
       if (o.cor) { ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.25, 0, Math.PI * 2); ctx.fillStyle = o.cor; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); } ctx.drawImage(SPRITE, (o.ic % n) * t, Math.floor(o.ic / n) * t, t, t, p.x - r, p.y - r, r * 2, r * 2);
       ctx.globalAlpha = 1;
+      if (o.fav) estrela(ctx, p.x - r * .7, p.y - r * .7, Math.max(4.5, r * .5));
+      if (o.nota) { ctx.beginPath(); ctx.arc(p.x + r * .72, p.y - r * .72, Math.max(3, r * .3), 0, Math.PI * 2); ctx.fillStyle = '#5AB8FF'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#0E1430'; ctx.stroke(); }
       if (o.feito) {
         const br = Math.max(4, r * .48), bx = p.x + r * .62, by = p.y + r * .62;
         ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
@@ -65,6 +71,12 @@
     }
   });
 
+  function estrela(ctx, x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * .45 : r; ctx.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); }
+    ctx.closePath(); ctx.fillStyle = '#FFC83D'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#0E1430'; ctx.stroke();
+  }
+
   const Camada = L.TileLayer.extend({
     getTileUrl(c) {
       return TILES + this.options.padrao.replace('{z}', c.z).replace('{x}', c.x).replace('{y}', c.y);
@@ -77,7 +89,7 @@
   }
 
   function estilo(l) {
-    return { radius: raio(), ic: catPorId.get(l.c).ic, cor: l.cor, feito: marcavel(l) && feitos.has(l.id), weight: 0, bubblingMouseEvents: false };
+    return { radius: raio(), ic: catPorId.get(l.c).ic, cor: l.cor, feito: marcavel(l) && feitos.has(l.id), fav: favs.has(l.id), nota: !!notas[l.id], weight: 0, bubblingMouseEvents: false };
   }
 
   // ícone da lista (folha icones/lista.png)
@@ -116,6 +128,7 @@
     pintarSo();
     atualizarProgresso();
     ligarEventos();
+    pintarMeus();
     carregarRotas().then(retomarRota);
     if (!importarDeTexto(location.hash)) abrirDoHash();
     // login com Google desligado: usava o Firebase de outra pessoa
@@ -272,6 +285,8 @@
       l._m = new Ponto([l.lat, l.lng], estilo(l));
       l._m.on('click', () => abrir(l.id, false));
     });
+    desenharPinos();
+    mapa.on('contextmenu', (e) => novoPino(e.latlng));
     selecao = L.circleMarker([0, 0], { radius: raio() + 6, color: '#FF3E8A', weight: 3, fill: false, interactive: false });
     desenharPontos();
     SPRITE.addEventListener('load', desenharPontos);
@@ -551,6 +566,93 @@
     desenharRota(); pintarRotaBarra();
   }
 
+  // ---------- meus: favoritos, notas, marcadores e filtros salvos (ficam só neste aparelho) ----------
+  const salvarMeus = () => { gravar(CHAVE_NOTAS, notas); gravar(CHAVE_FAVS, [...favs]); gravar(CHAVE_PINOS, pinos); gravar(CHAVE_FILTROS, filtrosSalvos); };
+  function desenharPinos() {
+    if (camadaPinos) camadaPinos.remove();
+    camadaPinos = L.layerGroup();
+    if (verPinos) pinos.forEach((p) => {
+      const m = L.circleMarker([p.lat, p.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#8B5CF6', fillOpacity: 1, bubblingMouseEvents: false });
+      m.on('click', () => abrirPino(p.id));
+      camadaPinos.addLayer(m);
+    });
+    camadaPinos.addTo(mapa);
+  }
+  function novoPino(ll) {
+    const t = prompt('Nome do marcador:', 'Meu marcador ' + (pinos.length + 1));
+    if (t === null) return;
+    const p = { id: 'm' + Date.now().toString(36), lat: +ll.lat.toFixed(6), lng: +ll.lng.toFixed(6), t: t.trim().slice(0, 80) || 'Meu marcador', n: '' };
+    pinos.push(p); salvarMeus();
+    if (!verPinos) { verPinos = true; gravar(CHAVE_VER_PINOS, true); }
+    desenharPinos(); pintarMeus();
+    abrirPino(p.id);
+  }
+  function abrirPino(id) {
+    const p = pinos.find((x) => x.id === id);
+    if (!p) return;
+    if (atual) fecharCartao();
+    pinoAtual = p;
+    const cartao = $('#cartao');
+    cartao.classList.add('e-pino');
+    $('#cartao-cor').outerHTML = '<span class="ico ico-pino" id="cartao-cor"></span>';
+    $('#cartao-cat').textContent = 'Meu marcador';
+    $('#cartao-titulo').textContent = p.t;
+    $('#cartao-regiao').hidden = true;
+    pintarNota();
+    cartao.hidden = false; cartao.scrollTop = 0;
+    fecharGaveta();
+    selecao.setLatLng([p.lat, p.lng]).addTo(mapa);
+    afastarDoCartao(p);
+  }
+  // nota do ponto aberto (ou do marcador)
+  const notaDe = () => (pinoAtual ? pinoAtual.n : atual ? notas[atual.id] : '') || '';
+  function pintarNota() {
+    const n = notaDe(), ta = $('#cartao-nota');
+    ta.value = n; ta.hidden = !n;
+    $('#btn-nota').textContent = n ? '✎ Nota' : '✎ Adicionar nota';
+    if (atual) { const f = favs.has(atual.id); const b = $('#btn-fav'); b.textContent = f ? '★ Favorito' : '☆ Favoritar'; b.classList.toggle('on-fav', f); b.setAttribute('aria-pressed', String(f)); }
+  }
+  let tNota;
+  function mudouNota() {
+    const v = $('#cartao-nota').value.trim();
+    $('#btn-nota').textContent = v ? '✎ Nota' : '✎ Adicionar nota';
+    if (pinoAtual) pinoAtual.n = v;
+    else if (atual) { if (v) notas[atual.id] = v; else delete notas[atual.id]; atual._m.setStyle(estilo(atual)); }
+    clearTimeout(tNota); tNota = setTimeout(() => { salvarMeus(); pintarMeus(); }, 400);
+  }
+  function alternarFav(l) {
+    favs.has(l.id) ? favs.delete(l.id) : favs.add(l.id);
+    salvarMeus(); l._m.setStyle(estilo(l)); pintarNota(); pintarMeus();
+  }
+  function salvarFiltro() {
+    const n = prompt('Nome deste filtro:', so ? catPorId.get(so.c).nome : 'Meu filtro ' + (filtrosSalvos.length + 1));
+    if (n === null) return;
+    filtrosSalvos.push({ n: n.trim().slice(0, 40) || 'Filtro', o: [...ocultas], f: esconderFeitos });
+    salvarMeus(); pintarMeus(); aviso('Filtro salvo.');
+  }
+  function usarFiltro(i) {
+    const f = filtrosSalvos[i]; if (!f) return;
+    if (rota) sairDaRota(false);
+    largarSo();
+    ocultas = new Set(f.o.filter((c) => catPorId.has(c)));
+    esconderFeitos = !!f.f; gravar(CHAVE_ESC_FEITOS, esconderFeitos); $('#esconder-feitos').checked = esconderFeitos;
+    mudouFiltro(); fecharGaveta(); aviso('Filtro: ' + f.n);
+  }
+  function linhaMeu(attr, icone, t, sub) {
+    return `<button class="meu-l" ${attr}>${icone}<span class="res-txt"><span class="res-t">${esc(t)}</span>${sub ? `<span class="res-s">${esc(sub)}</span>` : ''}</span></button>`;
+  }
+  function pintarMeus() {
+    if (!$('#lista-favs')) return;
+    $('#lista-filtros').innerHTML = filtrosSalvos.map((f, i) => `<span class="chip chip-filtro"><button data-filtro="${i}">${esc(f.n)}</button><button data-filtro-x="${i}" aria-label="Apagar filtro ${esc(f.n)}">×</button></span>`).join('') + '<button class="chip" id="salvar-filtro">+ Salvar filtro atual</button>';
+    $('#ver-pinos').checked = verPinos;
+    $('#lista-pinos').innerHTML = pinos.map((p) => linhaMeu(`data-pino="${p.id}"`, '<span class="ico ico-pino" aria-hidden="true"></span>', p.t, p.n)).join('');
+    const sub = (l) => catPorId.get(l.c).nome + (l.r ? ' · ' + D.regioes[l.r] : '');
+    const fs = [...favs].filter((id) => porId.has(id)).map((id) => porId.get(id));
+    $('#lista-favs').innerHTML = fs.length ? fs.map((l) => linhaMeu(`data-ir="${l.id}"`, ico(catPorId.get(l.c)), l.t, sub(l))).join('') : '<p class="texto mudo">Nenhum ainda. Abra um ponto e toque em ☆ Favoritar.</p>';
+    const ns = Object.keys(notas).map(Number).filter((id) => porId.has(id)).map((id) => porId.get(id));
+    $('#lista-notas').innerHTML = ns.length ? ns.map((l) => linhaMeu(`data-ir="${l.id}"`, ico(catPorId.get(l.c)), l.t, notas[l.id])).join('') : '<p class="texto mudo">Nenhuma ainda. Abra um ponto e toque em ✎ Adicionar nota.</p>';
+  }
+
   // ---------- só esta categoria ----------
   function soCategoria(id) {
     if (rota) sairDaRota(false);
@@ -642,9 +744,10 @@
   function abrir(id, centralizar = true) {
     const l = porId.get(id);
     if (!l) return;
-    atual = l;
+    atual = l; pinoAtual = null;
     const c = catPorId.get(l.c), g = grupoPorId.get(c.g);
     const cartao = $('#cartao');
+    cartao.classList.remove('e-pino');
     $('#cartao-cor').outerHTML = ico(c).replace('class="ico"', 'class="ico" id="cartao-cor"');
     $('#cartao-cat').textContent = `${c.nome} · ${g.nome}`;
     $('#cartao-titulo').textContent = l.t;
@@ -657,6 +760,7 @@
     aba = 0;
     pintarAbas(l);
     pintarRotaCartao(l);
+    pintarNota();
     $('#btn-feito').hidden = !marcavel(l);
     pintarBotaoSo();
     pintarBotaoFeito();
@@ -731,7 +835,7 @@
 
   function fecharCartao() {
     $('#cartao').hidden = true;
-    atual = null;
+    atual = null; pinoAtual = null;
     selecao.remove();
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
   }
@@ -762,22 +866,25 @@
     const achados = [];
     for (const l of D.locais) {
       const c = catPorId.get(l.c);
-      const texto = l._busca + ' ' + norm(c.nome) + ' ' + norm(c.en) + ' ' + (l.r ? norm(D.regioes[l.r]) : '');
+      const texto = l._busca + (notas[l.id] ? ' ' + norm(notas[l.id]) : '') + ' ' + norm(c.nome) + ' ' + norm(c.en) + ' ' + (l.r ? norm(D.regioes[l.r]) : '');
       if (termos.every((t) => texto.includes(t))) {
         achados.push({ l, peso: termos.every((t) => l._busca.includes(t)) ? 0 : 1 });
         if (achados.length > 400) break;
       }
     }
     achados.sort((a, b) => a.peso - b.peso || a.l.t.localeCompare(b.l.t, 'pt-BR'));
-    if (!achados.length) {
+    const meus = pinos.filter((p) => { const t = norm(p.t + ' ' + p.n + ' meu marcador'); return termos.every((x) => t.includes(x)); });
+    const hPinos = meus.map((p) => `<li><button data-pino="${p.id}"><span class="ico ico-pino" aria-hidden="true"></span><span class="res-txt"><span class="res-t">${esc(p.t)}</span><span class="res-s">Meu marcador${p.n ? ' · ' + esc(p.n) : ''}</span></span></button></li>`).join('');
+    if (!achados.length && meus.length) lista.innerHTML = hPinos;
+    else if (!achados.length) {
       lista.innerHTML = '<li class="res-vazio">Nada encontrado. Tente o nome do lugar, a categoria ou o bairro.</li>';
     } else {
-      lista.innerHTML = achados.slice(0, 40).map(({ l }) => {
+      lista.innerHTML = hPinos + achados.slice(0, 40).map(({ l }) => {
         const c = catPorId.get(l.c);
         const reg = (l.tg ? ' · ' + esc(l.tg) : '') + (l.r ? ' · ' + esc(D.regioes[l.r]) : '');
         return `<li><button data-ir="${l.id}">${ico(c)}
           <span class="res-txt"><span class="res-t">${esc(l.t)}</span><span class="res-s">${esc(c.nome)}${reg}</span></span>
-          ${marcavel(l) && feitos.has(l.id) ? '<span class="res-feito">feito</span>' : ''}</button></li>`;
+          ${favs.has(l.id) ? '<span class="res-fav" aria-label="favorito">★</span>' : ''}${marcavel(l) && feitos.has(l.id) ? '<span class="res-feito">feito</span>' : ''}</button></li>`;
       }).join('') + (achados.length > 40 ? `<li class="res-vazio">Mostrando 40 de ${achados.length > 400 ? 'mais de 400' : achados.length}. Escreva mais para filtrar.</li>` : '');
     }
     lista.hidden = false;
@@ -800,7 +907,7 @@
 
   // ---------- backup ----------
   function baixarBackup() {
-    const dados = { app: 'mapa-leonida', versao: 1, data: new Date().toISOString(), feitos: [...feitos] };
+    const dados = { app: 'mapa-leonida', versao: 2, data: new Date().toISOString(), feitos: [...feitos], notas, favoritos: [...favs], marcadores: pinos, filtros: filtrosSalvos };
     const blob = new Blob([JSON.stringify(dados)], { type: 'application/json' });
     const a = document.createElement('a');
     const hoje = new Date().toISOString().slice(0, 10);
@@ -819,6 +926,13 @@
       const novos = lista.map(Number).filter(guardar);
       if (!confirm(`Trocar o progresso deste aparelho (${feitos.size} feitos) pelo do backup (${novos.length} feitos)?`)) return;
       feitos = new Set(novos);
+      if (!Array.isArray(j)) {
+        if (j.notas) notas = j.notas;
+        if (j.favoritos) favs = new Set(j.favoritos);
+        if (j.marcadores) pinos = j.marcadores;
+        if (j.filtros) filtrosSalvos = j.filtros;
+        salvarMeus(); desenharPinos(); pintarMeus();
+      }
       salvarFeitos();
       aplicarTudo();
       aviso(`Backup restaurado: ${novos.length} locais feitos.`);
@@ -903,6 +1017,32 @@
       if (so && so.c === atual.c) sairDoSo(); else soCategoria(atual.c);
     });
     $('#so-sair').addEventListener('click', sairDoSo);
+    $('#btn-fav').addEventListener('click', () => { if (atual) alternarFav(atual); });
+    $('#btn-nota').addEventListener('click', () => { const ta = $('#cartao-nota'); ta.hidden = false; ta.focus(); });
+    $('#cartao-nota').addEventListener('input', mudouNota);
+    $('#btn-pino-nome').addEventListener('click', () => {
+      if (!pinoAtual) return;
+      const t = prompt('Novo nome:', pinoAtual.t);
+      if (t === null || !t.trim()) return;
+      pinoAtual.t = t.trim().slice(0, 80); $('#cartao-titulo').textContent = pinoAtual.t;
+      salvarMeus(); pintarMeus();
+    });
+    $('#btn-pino-apagar').addEventListener('click', () => {
+      if (!pinoAtual || !confirm(`Apagar o marcador "${pinoAtual.t}"?`)) return;
+      pinos = pinos.filter((p) => p !== pinoAtual);
+      salvarMeus(); fecharCartao(); desenharPinos(); pintarMeus(); aviso('Marcador apagado.');
+    });
+    $('[data-painel="meus"]').addEventListener('click', (e) => {
+      const t = e.target;
+      if (t.closest('#salvar-filtro')) { salvarFiltro(); return; }
+      if (t.closest('#pino-centro')) { novoPino(mapa.getCenter()); return; }
+      const f = t.closest('[data-filtro]'); if (f) { usarFiltro(+f.dataset.filtro); return; }
+      const x = t.closest('[data-filtro-x]');
+      if (x) { const i = +x.dataset.filtroX; if (confirm(`Apagar o filtro "${filtrosSalvos[i].n}"?`)) { filtrosSalvos.splice(i, 1); salvarMeus(); pintarMeus(); } return; }
+      const m = t.closest('[data-pino]'); if (m) { abrirPino(m.dataset.pino); return; }
+      const ir = t.closest('[data-ir]'); if (ir) abrir(+ir.dataset.ir);
+    });
+    $('#ver-pinos').addEventListener('change', (e) => { verPinos = e.target.checked; gravar(CHAVE_VER_PINOS, verPinos); desenharPinos(); });
     $('#rota-prox').addEventListener('click', () => irNaRota(1));
     $('#rota-ant').addEventListener('click', () => irNaRota(-1));
     $('#rota-sair').addEventListener('click', () => { sairDaRota(); aviso('Saiu da rota.'); });
@@ -932,11 +1072,11 @@
       const a = e.target.closest('[data-ir]');
       if (a) { e.preventDefault(); abrir(+a.dataset.ir); }
     });
-    mapa.on('click', () => { if (atual) fecharCartao(); $('#resultados').hidden = true; });
+    mapa.on('click', () => { if (atual || pinoAtual) fecharCartao(); $('#resultados').hidden = true; });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!$('#resultados').hidden) { $('#resultados').hidden = true; return; }
-      if (atual) fecharCartao(); else fecharGaveta();
+      if (atual || pinoAtual) fecharCartao(); else fecharGaveta();
     });
 
     const busca = $('#busca');
@@ -945,6 +1085,8 @@
     busca.addEventListener('focus', () => { if (busca.value) buscar(busca.value); fecharGaveta(); });
     $('#limpar-busca').addEventListener('click', () => { busca.value = ''; buscar(''); busca.focus(); });
     $('#resultados').addEventListener('click', (e) => {
+      const m = e.target.closest('[data-pino]');
+      if (m) { $('#resultados').hidden = true; busca.blur(); abrirPino(m.dataset.pino); return; }
       const b = e.target.closest('[data-ir]');
       if (!b) return;
       $('#resultados').hidden = true;

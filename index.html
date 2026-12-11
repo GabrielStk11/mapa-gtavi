@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=44">
+<link rel="stylesheet" href="estilo.css?v=45">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa de Leonida"></div>
@@ -60,6 +60,7 @@
     <button role="tab" class="aba ativa" data-aba="filtros" aria-selected="true">Filtros</button>
     <button role="tab" class="aba" data-aba="progresso" aria-selected="false">Progresso</button>
     <button role="tab" class="aba" data-aba="rotas" aria-selected="false">Rotas</button>
+    <button role="tab" class="aba" data-aba="meus" aria-selected="false">Meus</button>
     <button role="tab" class="aba" data-aba="backup" aria-selected="false">Backup</button>
   </nav>
   <div id="gaveta-corpo" class="gaveta-corpo">
@@ -83,6 +84,20 @@
     <div class="painel" data-painel="rotas" hidden>
       <p class="texto">Rota = a ordem mais curta para passar por todos os pontos de um tipo. Toque numa linha para ver o caminho no mapa; a barra de baixo leva você de parada em parada (pula o que já fez). A linha liga um ponto ao outro em reta, não segue as ruas.</p>
       <div id="lista-rotas"><p class="texto">Carregando rotas…</p></div>
+    </div>
+    <div class="painel" data-painel="meus" hidden>
+      <h3 class="meus-tit">Filtros salvos</h3>
+      <p class="texto">Arrume os filtros do jeito que quiser e salve aqui. Depois é só um toque.</p>
+      <div class="acoes-linha" id="lista-filtros"></div>
+      <h3 class="meus-tit">Meus marcadores</h3>
+      <p class="texto">Segure o dedo num lugar do mapa para criar um marcador seu (carro guardado, coisa que não está no mapa…).</p>
+      <div class="acoes-linha"><button class="chip" id="pino-centro">+ Marcador no centro do mapa</button>
+        <label class="chip chip-check"><input type="checkbox" id="ver-pinos"> Mostrar no mapa</label></div>
+      <div id="lista-pinos"></div>
+      <h3 class="meus-tit">Favoritos</h3>
+      <div id="lista-favs"></div>
+      <h3 class="meus-tit">Notas</h3>
+      <div id="lista-notas"></div>
     </div>
     <div class="painel" data-painel="backup" hidden>
       <p class="texto" id="nuvem-status" hidden>Carregando a conta…</p>
@@ -112,6 +127,13 @@
   <p id="cartao-regiao" class="cartao-regiao"></p>
   <p id="cartao-rota" class="cartao-rota" hidden></p>
   <p id="cartao-cod" class="cartao-cod" hidden><span>Código</span><b></b></p>
+  <div class="cartao-meu">
+    <button id="btn-fav" class="chip so-local" aria-pressed="false"></button>
+    <button id="btn-nota" class="chip">✎ Nota</button>
+    <button id="btn-pino-nome" class="chip so-pino">Renomear</button>
+    <button id="btn-pino-apagar" class="chip chip-perigo so-pino">Apagar marcador</button>
+  </div>
+  <textarea id="cartao-nota" class="cartao-nota" rows="2" maxlength="600" placeholder="Sua nota (só você vê)" hidden></textarea>
   <div id="cartao-abas" class="cartao-abas" hidden></div>
   <div id="cartao-fotos" class="cartao-fotos" hidden></div>
   <div id="cartao-desc" class="cartao-desc"></div>
@@ -142,8 +164,8 @@
 
 <script src="vendor/leaflet.js"></script>
 <button id="instalar" class="instalar" hidden>Instalar no celular</button>
-<script src="botoes.js?v=44"></script>
-<script src="app.js?v=44"></script>
-<script src="guia.js?v=44"></script>
+<script src="botoes.js?v=45"></script>
+<script src="app.js?v=45"></script>
+<script src="guia.js?v=45"></script>
 </body>
 </html>

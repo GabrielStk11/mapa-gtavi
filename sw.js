@@ -1,7 +1,7 @@
 // Guarda o app para abrir sem internet; os pedaços do mapa vão ficando guardados conforme você navega.
 // o nome do cache leva o endereço do mapa
 const BASE = new URL('./', self.location).pathname;
-const VERSAO = 'leonida-v44' + BASE;
+const VERSAO = 'leonida-v45' + BASE;
 const APP = ['./', 'index.html', 'estilo.css', 'botoes.js', 'app.js', 'guia.js', 'guia.json', 'dados.json', 'extras.json', 'progresso.json', 'rotas.json', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-180.png', 'icones/lista.png', 'icones/mapa.png'];
 // ícones do jogo usados no guia
