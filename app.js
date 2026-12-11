@@ -46,6 +46,9 @@
   const CHAVE_NOTAS = P + 'notas', CHAVE_FAVS = P + 'favoritos', CHAVE_PINOS = P + 'marcadores', CHAVE_FILTROS = P + 'filtros-salvos', CHAVE_VER_PINOS = P + 'ver-marcadores';
   let notas = ler(CHAVE_NOTAS, {}), favs = new Set(ler(CHAVE_FAVS, [])), pinos = ler(CHAVE_PINOS, []), filtrosSalvos = ler(CHAVE_FILTROS, []);
   let verPinos = ler(CHAVE_VER_PINOS, true), pinoAtual = null, camadaPinos = null;
+  // novidades: ids que apareceram desde a última abertura; bairros: contorno aproximado de cada bairro
+  const CHAVE_VISTOS = P + 'ids-vistos', CHAVE_NOVOS = P + 'novidades', CHAVE_BAIRROS = P + 'ver-bairros';
+  let novos = new Set(ler(CHAVE_NOVOS, [])), verBairros = ler(CHAVE_BAIRROS, false), camadaBairros = null, rotulosBairros = null, contornos = null, bairroSel = null;
 
   // marcador: ícone do MapGenie desenhado no canvas; feito = apagado + selo verde com check
   const Ponto = L.CircleMarker.extend({
@@ -58,6 +61,7 @@
       ctx.globalAlpha = 1;
       if (o.fav) estrela(ctx, p.x - r * .7, p.y - r * .7, Math.max(4.5, r * .5));
       if (o.nota) { ctx.beginPath(); ctx.arc(p.x + r * .72, p.y - r * .72, Math.max(3, r * .3), 0, Math.PI * 2); ctx.fillStyle = '#5AB8FF'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#0E1430'; ctx.stroke(); }
+      if (o.novo && !o.feito) { ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.45, 0, Math.PI * 2); ctx.lineWidth = 2.5; ctx.strokeStyle = '#FF3E8A'; ctx.stroke(); }
       if (o.feito) {
         const br = Math.max(4, r * .48), bx = p.x + r * .62, by = p.y + r * .62;
         ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
@@ -89,7 +93,7 @@
   }
 
   function estilo(l) {
-    return { radius: raio(), ic: catPorId.get(l.c).ic, cor: l.cor, feito: marcavel(l) && feitos.has(l.id), fav: favs.has(l.id), nota: !!notas[l.id], weight: 0, bubblingMouseEvents: false };
+    return { radius: raio(), ic: catPorId.get(l.c).ic, cor: l.cor, feito: marcavel(l) && feitos.has(l.id), fav: favs.has(l.id), nota: !!notas[l.id], novo: novos.has(l.id), weight: 0, bubblingMouseEvents: false };
   }
 
   // ícone da lista (folha icones/lista.png)
@@ -122,13 +126,16 @@
       }
     } catch (e) { /* sem progresso.json */ }
 
+    conferirNovidades();
     montarMapa();
+    if (verBairros) desenharBairros();
     if (so && !catPorId.has(so.c)) so = null;
     montarFiltros();
     pintarSo();
     atualizarProgresso();
     ligarEventos();
     pintarMeus();
+    if (novos.size && ler(CHAVE_NOVOS + '-aviso', 0) !== novos.size) { gravar(CHAVE_NOVOS + '-aviso', novos.size); setTimeout(() => aviso(`${novos.size} ponto${novos.size > 1 ? 's novos' : ' novo'} no mapa (aro rosa). Veja na aba Meus.`), 900); }
     carregarRotas().then(retomarRota);
     if (!importarDeTexto(location.hash)) abrirDoHash();
     // login com Google desligado: usava o Firebase de outra pessoa
@@ -643,6 +650,9 @@
   }
   function pintarMeus() {
     if (!$('#lista-favs')) return;
+    const nv = [...novos].map((id) => porId.get(id)).filter(Boolean);
+    $('#bloco-novos').hidden = !nv.length;
+    $('#lista-novos').innerHTML = nv.slice(0, 60).map((l) => linhaMeu(`data-ir="${l.id}"`, ico(catPorId.get(l.c)), l.t, catPorId.get(l.c).nome + (l.r ? ' · ' + D.regioes[l.r] : ''))).join('') + (nv.length > 60 ? `<p class="texto mudo">E mais ${nv.length - 60}.</p>` : '');
     $('#lista-filtros').innerHTML = filtrosSalvos.map((f, i) => `<span class="chip chip-filtro"><button data-filtro="${i}">${esc(f.n)}</button><button data-filtro-x="${i}" aria-label="Apagar filtro ${esc(f.n)}">×</button></span>`).join('') + '<button class="chip" id="salvar-filtro">+ Salvar filtro atual</button>';
     $('#ver-pinos').checked = verPinos;
     $('#lista-pinos').innerHTML = pinos.map((p) => linhaMeu(`data-pino="${p.id}"`, '<span class="ico ico-pino" aria-hidden="true"></span>', p.t, p.n)).join('');
@@ -651,6 +661,94 @@
     $('#lista-favs').innerHTML = fs.length ? fs.map((l) => linhaMeu(`data-ir="${l.id}"`, ico(catPorId.get(l.c)), l.t, sub(l))).join('') : '<p class="texto mudo">Nenhum ainda. Abra um ponto e toque em ☆ Favoritar.</p>';
     const ns = Object.keys(notas).map(Number).filter((id) => porId.has(id)).map((id) => porId.get(id));
     $('#lista-notas').innerHTML = ns.length ? ns.map((l) => linhaMeu(`data-ir="${l.id}"`, ico(catPorId.get(l.c)), l.t, notas[l.id])).join('') : '<p class="texto mudo">Nenhuma ainda. Abra um ponto e toque em ✎ Adicionar nota.</p>';
+  }
+
+  // ---------- novidades ----------
+  function conferirNovidades() {
+    const ids = D.locais.map((l) => l.id);
+    const vistos = ler(CHAVE_VISTOS, null);
+    if (vistos !== null) {
+      let ant = 0; const velhos = new Set(String(vistos).split('.').filter(Boolean).map((x) => (ant += parseInt(x, 36))));
+      ids.forEach((id) => { if (!velhos.has(id)) novos.add(id); });
+    }
+    novos = new Set([...novos].filter((id) => porId.has(id)));
+    gravar(CHAVE_NOVOS, [...novos]);
+    gravar(CHAVE_VISTOS, codificar(ids));
+  }
+  function limparNovidades() {
+    const ls = [...novos].map((id) => porId.get(id)).filter(Boolean);
+    novos.clear(); gravar(CHAVE_NOVOS, []); gravar(CHAVE_NOVOS + '-aviso', 0);
+    ls.forEach((l) => l._m.setStyle(estilo(l)));
+    pintarMeus();
+  }
+
+  // ---------- bairros: contorno aproximado (envolve os pontos de cada bairro) ----------
+  const COR_CONDADO = ['#FF3E8A', '#5AB8FF', '#FFB547', '#4BE3A4', '#B78CFF', '#FF8A5B'];
+  function calcularContornos() {
+    if (contornos) return contornos;
+    const pts = new Map(), pad = .0035;
+    D.locais.forEach((l) => {
+      if (!l.r || !D.regioes[l.r]) return;
+      if (!pts.has(l.r)) pts.set(l.r, []);
+      const a = pts.get(l.r);
+      a.push([l.lng - pad, l.lat], [l.lng + pad, l.lat], [l.lng, l.lat - pad], [l.lng, l.lat + pad]);
+    });
+    const conds = [...new Set(Object.values(D.condados || {}))];
+    contornos = [];
+    pts.forEach((a, r) => {
+      // casco convexo (monotone chain)
+      a.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+      const cruz = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+      const lo = [], hi = [];
+      a.forEach((p) => { while (lo.length > 1 && cruz(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); });
+      for (let i = a.length - 1; i >= 0; i--) { const p = a[i]; while (hi.length > 1 && cruz(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop(); hi.push(p); }
+      const casco = lo.slice(0, -1).concat(hi.slice(0, -1));
+      let area = 0, cx = 0, cy = 0;
+      casco.forEach((p, i) => { const q = casco[(i + 1) % casco.length], k = p[0] * q[1] - q[0] * p[1]; area += k; cx += (p[0] + q[0]) * k; cy += (p[1] + q[1]) * k; });
+      area /= 2;
+      const centro = area ? [cy / (6 * area), cx / (6 * area)] : [casco[0][1], casco[0][0]];
+      const cond = D.condados ? D.condados[r] : 0;
+      contornos.push({ r: +r, casco: casco.map((p) => [p[1], p[0]]), area: Math.abs(area), centro, cor: COR_CONDADO[Math.max(0, conds.indexOf(cond)) % COR_CONDADO.length] });
+    });
+    return contornos;
+  }
+  function progressoDoBairro(r) {
+    const ls = D.locais.filter((l) => l.r === r && conta(catPorId.get(l.c)));
+    return [ls.filter((l) => feitos.has(l.id)).length, ls.length];
+  }
+  function desenharBairros() {
+    if (camadaBairros) { camadaBairros.remove(); camadaBairros = null; }
+    if (rotulosBairros) { rotulosBairros.remove(); rotulosBairros = null; }
+    if (!verBairros) return;
+    if (!mapa.getPane('bairros')) { mapa.createPane('bairros').style.zIndex = 350; mapa.getPane('bairros').style.pointerEvents = 'none'; }
+    const rend = L.canvas({ pane: 'bairros', padding: .3 });
+    camadaBairros = L.layerGroup(calcularContornos().map((c) => L.polygon(c.casco, {
+      renderer: rend, interactive: false, color: c.cor, weight: c.r === bairroSel ? 3.5 : 1.5, opacity: c.r === bairroSel ? 1 : .8,
+      fillColor: c.cor, fillOpacity: c.r === bairroSel ? .22 : .07, dashArray: c.r === bairroSel ? null : '5 4'
+    }))).addTo(mapa);
+    rotulosBairros = L.layerGroup(contornos.map((c) => L.marker(c.centro, { interactive: false, keyboard: false,
+      icon: L.divIcon({ className: 'rot-bairro', html: `<span style="--c:${c.cor}">${esc(D.regioes[c.r])}</span>`, iconSize: null }) })));
+    mostrarRotulos();
+  }
+  function mostrarRotulos() {
+    if (!rotulosBairros) return;
+    const z = mapa.getZoom() >= 10.5;
+    if (z && !mapa.hasLayer(rotulosBairros)) rotulosBairros.addTo(mapa);
+    if (!z && mapa.hasLayer(rotulosBairros)) rotulosBairros.remove();
+  }
+  // toque no mapa com os bairros ligados: diz qual bairro é e quanto falta
+  function bairroNoPonto(ll) {
+    const x = ll.lng, y = ll.lat;
+    const dentro = (casco) => { let d = false; for (let i = 0, j = casco.length - 1; i < casco.length; j = i++) { const [yi, xi] = casco[i], [yj, xj] = casco[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) d = !d; } return d; };
+    const achou = calcularContornos().filter((c) => dentro(c.casco)).sort((a, b) => a.area - b.area)[0];
+    return achou ? achou.r : null;
+  }
+  function tocarBairro(ll) {
+    const r = bairroNoPonto(ll);
+    bairroSel = r; desenharBairros();
+    if (!r) return;
+    const [f, t] = progressoDoBairro(r), cond = D.condados && D.regioes[D.condados[r]];
+    aviso(`${D.regioes[r]}${cond ? ' (' + cond + ')' : ''}: ${t ? (f === t ? 'tudo feito ✓' : `${f}/${t} feitos, falta${t - f > 1 ? 'm' : ''} ${t - f}`) : 'nada que conta pro progresso'}.`);
   }
 
   // ---------- só esta categoria ----------
@@ -1036,6 +1134,7 @@
       const t = e.target;
       if (t.closest('#salvar-filtro')) { salvarFiltro(); return; }
       if (t.closest('#pino-centro')) { novoPino(mapa.getCenter()); return; }
+      if (t.closest('#limpar-novos')) { limparNovidades(); return; }
       const f = t.closest('[data-filtro]'); if (f) { usarFiltro(+f.dataset.filtro); return; }
       const x = t.closest('[data-filtro-x]');
       if (x) { const i = +x.dataset.filtroX; if (confirm(`Apagar o filtro "${filtrosSalvos[i].n}"?`)) { filtrosSalvos.splice(i, 1); salvarMeus(); pintarMeus(); } return; }
@@ -1072,7 +1171,10 @@
       const a = e.target.closest('[data-ir]');
       if (a) { e.preventDefault(); abrir(+a.dataset.ir); }
     });
-    mapa.on('click', () => { if (atual || pinoAtual) fecharCartao(); $('#resultados').hidden = true; });
+    mapa.on('zoomend', mostrarRotulos);
+    $('#ver-bairros').checked = verBairros;
+    $('#ver-bairros').addEventListener('change', (e) => { verBairros = e.target.checked; gravar(CHAVE_BAIRROS, verBairros); bairroSel = null; desenharBairros(); if (verBairros) aviso('Toque num bairro para ver o progresso dele.'); });
+    mapa.on('click', (e) => { if (atual || pinoAtual) fecharCartao(); else if (verBairros) tocarBairro(e.latlng); $('#resultados').hidden = true; });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!$('#resultados').hidden) { $('#resultados').hidden = true; return; }

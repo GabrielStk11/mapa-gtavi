@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=45">
+<link rel="stylesheet" href="estilo.css?v=46">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa de Leonida"></div>
@@ -69,6 +69,7 @@
         <button class="chip" id="mostrar-tudo">Mostrar tudo</button>
         <button class="chip" id="esconder-tudo">Esconder tudo</button>
         <label class="chip chip-check"><input type="checkbox" id="esconder-feitos"> Esconder o que já fiz</label>
+        <label class="chip chip-check"><input type="checkbox" id="ver-bairros"> Mostrar bairros</label>
       </div>
       <div id="lista-grupos"></div>
     </div>
@@ -86,6 +87,12 @@
       <div id="lista-rotas"><p class="texto">Carregando rotas…</p></div>
     </div>
     <div class="painel" data-painel="meus" hidden>
+      <div id="bloco-novos" hidden>
+        <h3 class="meus-tit">Novidades</h3>
+        <p class="texto">Pontos que entraram no mapa desde a última vez que você abriu (com aro rosa no mapa).</p>
+        <div id="lista-novos"></div>
+        <div class="acoes-linha"><button class="chip" id="limpar-novos">Já vi, limpar novidades</button></div>
+      </div>
       <h3 class="meus-tit">Filtros salvos</h3>
       <p class="texto">Arrume os filtros do jeito que quiser e salve aqui. Depois é só um toque.</p>
       <div class="acoes-linha" id="lista-filtros"></div>
@@ -164,8 +171,8 @@
 
 <script src="vendor/leaflet.js"></script>
 <button id="instalar" class="instalar" hidden>Instalar no celular</button>
-<script src="botoes.js?v=45"></script>
-<script src="app.js?v=45"></script>
-<script src="guia.js?v=45"></script>
+<script src="botoes.js?v=46"></script>
+<script src="app.js?v=46"></script>
+<script src="guia.js?v=46"></script>
 </body>
 </html>
