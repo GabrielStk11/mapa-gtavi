@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teste das fotos</title>
+<style>body{font-family:sans-serif;background:#0E1430;color:#fff;padding:16px}li{font-size:13px;word-break:break-all}</style>
+<h1 id="h">Testando…</h1><p id="p"></p><ol id="f"></ol>
+<script>
+(async () => {
+  const d = await (await fetch('dados.json?' + Date.now())).json();
+  const x = await (await fetch('extras.json?' + Date.now())).json();
+  const rm = new Set(x.remover || []);
+  const L = d.locais.filter((l) => !rm.has(l.id)).concat(x.locais).map((l) => Object.assign({}, l, (x.editar || {})[l.id] || {}));
+  const urls = new Map();
+  for (const l of L) {
+    const add = (u) => { if (u) urls.set(u, l.id + ' ' + l.t); };
+    for (let i = 0; i < (l.f || 0); i++) add(`fotos/${l.id}-${i + 1}.webp`);
+    (l.fu || []).forEach(add);
+    (l.abas || []).forEach((a) => (a.fu || []).forEach(add));
+  }
+  const lista = [...urls.keys()];
+  let ok = 0, ruim = [], feitos = 0;
+  const testar = (u) => new Promise((res) => {
+    const im = new Image(); im.referrerPolicy = 'no-referrer';
+    const t = setTimeout(() => { ruim.push(u + ' (demorou)'); res(); }, 20000);
+    im.onload = () => { clearTimeout(t); if (im.naturalWidth > 0) ok++; else ruim.push(u); res(); };
+    im.onerror = () => { clearTimeout(t); ruim.push(u); res(); };
+    im.src = u;
+  });
+  const fila = lista.slice();
+  const trab = async () => { while (fila.length) { await testar(fila.shift()); feitos++; document.getElementById('p').textContent = `${feitos}/${lista.length}`; } };
+  await Promise.all(Array.from({ length: 12 }, trab));
+  document.getElementById('h').textContent = `FIM: ${ok} ok, ${ruim.length} com erro, de ${lista.length}`;
+  document.getElementById('f').innerHTML = ruim.map((u) => `<li>${urls.get(u.replace(' (demorou)', ''))} — ${u}</li>`).join('');
+})();
+</script></html>

@@ -156,8 +156,14 @@ button.prog-c:hover,button.prog-c:active{background:var(--superficie)}
 .cartao-desc .campo{margin:0 0 6px}
 .cartao-desc .campo strong{color:var(--texto-2);font-weight:500}
 .cartao-desc a{color:var(--rosa);text-decoration:underline;text-underline-offset:2px}
-.spoiler{background:var(--linha);color:transparent;border-radius:4px;padding:0 4px;cursor:pointer;border:0;font:inherit;text-align:left}
-.spoiler.visto{background:none;color:inherit;padding:0;cursor:auto}
+.spoiler{display:inline;cursor:pointer;color:transparent;text-shadow:0 0 8px rgba(233,236,255,.9);background:rgba(255,62,138,.12);border-radius:6px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-user-select:none;user-select:none}
+.spoiler strong,.spoiler a{color:transparent}
+.spoiler a{pointer-events:none}
+.spoiler::before{content:"SPOILER · toque para ver";color:#fff;text-shadow:none;background:var(--rosa);font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.spoiler:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.spoiler.visto{color:inherit;text-shadow:none;background:none;padding:0;cursor:auto;-webkit-user-select:auto;user-select:auto}
+.spoiler.visto strong{color:inherit}.spoiler.visto a{color:inherit;pointer-events:auto}
+.spoiler.visto::before{content:none}
 /* fotos do local (baixadas do MapGenie e guardadas no site) */
 .cartao-fotos{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 14px;padding:0 18px;scrollbar-width:none}
 .cartao-fotos::-webkit-scrollbar{display:none}

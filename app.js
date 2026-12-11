@@ -496,7 +496,7 @@
   // ---------- cartão ----------
   function inline(s) {
     let t = esc(s);
-    t = t.replace(/\|\|(.+?)\|\|/g, '<button class="spoiler" type="button" aria-label="Spoiler: toque para ver">$1</button>');
+    t = t.replace(/\|\|(.+?)\|\|/g, '<span class="spoiler" role="button" tabindex="0" aria-label="Spoiler escondido. Toque para ver">$1</span>');
     t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, url) => {
       const id = /locationIds=(\d+)/.exec(url);
@@ -890,6 +890,17 @@
 
     window.addEventListener('hashchange', abrirDoHash);
   }
+
+  // spoiler: caixinha borrada; o toque revela (vale no cartão e no guia)
+  const verSpoiler = (e) => {
+    const s = e.target.closest && e.target.closest('.spoiler:not(.visto)');
+    if (!s) return;
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation();
+    s.classList.add('visto'); s.removeAttribute('role'); s.removeAttribute('tabindex'); s.removeAttribute('aria-label');
+  };
+  document.addEventListener('click', verSpoiler, true);
+  document.addEventListener('keydown', verSpoiler, true);
 
   iniciar().catch((e) => {
     console.error(e);

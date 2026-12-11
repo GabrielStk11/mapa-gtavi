@@ -8,6 +8,7 @@
   const TECLAS = { CIMA: 'direcional ↑', BAIXO: 'direcional ↓', DIREITA: 'direcional →', ESQUERDA: 'direcional ←' };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = (s) => esc(s)
+    .replace(/\|\|(.+?)\|\|/g, '<span class="spoiler" role="button" tabindex="0" aria-label="Spoiler escondido. Toque para ver">$1</span>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([A-Z]{1,8})\]/g, (_, k) => `<kbd class="tecla">${TECLAS[k] || k}</kbd>`);
   const num = (v) => String(v).replace('.', ',');

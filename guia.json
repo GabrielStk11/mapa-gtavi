@@ -129,7 +129,7 @@
             {
               "nome": "Key Cloner",
               "sub": "Capítulo 3",
-              "texto": "Vem da missão do Randy \"Clonin' Keys, Makin' GS\". Muitos carros de luxo sem chave têm rastreador avançado e precisam dele.",
+              "texto": "||Vem da missão do Randy \"Clonin' Keys, Makin' GS\".|| Muitos carros de luxo sem chave têm rastreador avançado e precisam dele.",
               "ico": "key-cloner"
             },
             {
@@ -422,7 +422,7 @@
             },
             {
               "valor": "$2 milhões",
-              "txt": "Conta Premium, automática no capítulo 4"
+              "txt": "||Conta Premium, automática no capítulo 4||"
             }
           ],
           "nota": "A história também dá melhorias nos capítulos 2, 3 e 4."
@@ -467,7 +467,7 @@
             },
             {
               "nome": "Quando você ganha",
-              "texto": "Na missão do capítulo 1 \"Unwanted Attention\" (o Cal instala, no pátio da polícia de Hamlet). A Lucia usa na missão \"Moses\", do capítulo 2."
+              "texto": "||Na missão do capítulo 1 \"Unwanted Attention\" (o Cal instala, no pátio da polícia de Hamlet).|| ||A Lucia usa na missão \"Moses\", do capítulo 2.||"
             }
           ]
         },
@@ -538,7 +538,7 @@
             {
               "nome": "Key Cloner",
               "sub": "Capítulo 3, Randy",
-              "texto": "Da missão \"Clonin' Keys, Makin' GS\". O gta.guide chama o arquivo de key_cloner_v1.6.9.",
+              "texto": "||Da missão \"Clonin' Keys, Makin' GS\".|| O gta.guide chama o arquivo de key_cloner_v1.6.9.",
               "ico": "key-cloner"
             },
             {
@@ -1635,7 +1635,7 @@
             },
             {
               "nome": "Buscar a Shayna",
-              "sub": "Capítulo 4, só Lucia, com prazo",
+              "sub": "||Capítulo 4, só Lucia, com prazo||",
               "texto": "Pick Up Shayna é opcional e pode passar."
             },
             {
@@ -1696,7 +1696,7 @@
             {
               "nome": "Dr. Merle ★",
               "sub": "1 missão",
-              "texto": "The Final Flush (No Flushers)."
+              "texto": "||The Final Flush (No Flushers).||"
             },
             {
               "nome": "Freddie ★",
@@ -1824,7 +1824,7 @@
         },
         {
           "tipo": "titulo",
-          "txt": "Capítulo 4"
+          "txt": "||Capítulo 4||"
         },
         {
           "tipo": "linhas",
@@ -2160,7 +2160,7 @@
             },
             {
               "t": "Top Of The World, Ma (Bronze).",
-              "txt": "Terminar o capítulo 4."
+              "txt": "||Terminar o capítulo 4.||"
             },
             {
               "t": "You Gotta Know When to Get Off (Ouro).",
