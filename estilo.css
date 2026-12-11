@@ -331,3 +331,4 @@ button.prog-c:hover,button.prog-c:active{background:var(--superficie)}
 .ajuda-card .ajuda-ja{width:100%;margin:4px 0 6px}
 .ajuda-ou{margin:8px 0 0;font-size:14px;opacity:.8}
 body:has(.cartao:not([hidden])) .instalar,body:has(.gaveta.aberta) .instalar{display:none}
+body:has(#guia:not([hidden])) .instalar,body:has(#visor:not([hidden])) .instalar{display:none}
