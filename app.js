@@ -116,6 +116,7 @@
     pintarSo();
     atualizarProgresso();
     ligarEventos();
+    carregarRotas().then(retomarRota);
     if (!importarDeTexto(location.hash)) abrirDoHash();
     // login com Google desligado: usava o Firebase de outra pessoa
   }
@@ -260,6 +261,8 @@
       attributionControl: true
     });
     mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    mapa.createPane('rota').style.zIndex = 390;
+    rendRota = L.canvas({ pane: 'rota', padding: .3 });
     trocarModo(modo, true);
     const pts = D.locais.map((l) => [l.lat, l.lng]);
     mapa.fitBounds(L.latLngBounds(pts), { padding: [20, 20] });
@@ -384,6 +387,7 @@
       ? 'Toque num bairro para ir até ele no mapa.'
       : 'Toque numa linha para ver só ela no mapa.';
     $('#lista-progresso').innerHTML = vista === 'bairro' ? progressoBairros(valem) : progressoTipos();
+    pintarListaRotas();
   }
 
   function linhaProg(attr, icone, nome, f, t) {
@@ -436,8 +440,120 @@
     return h;
   }
 
+
+  // ---------- rotas: ordem mais curta para passar por todos os pontos de um tipo (rotas.json) ----------
+  const CHAVE_ROTA = P + 'rota';
+  let ROTAS = null, rota = null, rotaAntes = null, rotaIdx = -1, rendRota = null, camadaRota = null;
+  async function carregarRotas() {
+    if (ROTAS) return ROTAS;
+    try { ROTAS = (await (await fetch('rotas.json', { cache: 'no-cache' })).json()).rotas || []; } catch { ROTAS = []; }
+    ROTAS.forEach((r) => { r.cats = r.cats.filter((c) => catPorId.has(c)); });
+    ROTAS = ROTAS.filter((r) => r.cats.length);
+    pintarListaRotas();
+    if (atual) pintarRotaCartao(atual);
+    return ROTAS;
+  }
+  // ids na ordem da rota; ponto novo que ainda não está na rota vai para o fim
+  function idsDaRota(r) {
+    const ids = r.ordem.filter((id) => porId.has(id) && r.cats.includes(porId.get(id).c));
+    const tem = new Set(ids);
+    r.cats.forEach((c) => (locaisPorCat.get(c) || []).forEach((l) => { if (!tem.has(l.id)) ids.push(l.id); }));
+    return ids;
+  }
+  const rotasDe = (cid) => (ROTAS || []).filter((r) => r.cats.includes(cid)).sort((x, y) => (x.todos ? 1 : 0) - (y.todos ? 1 : 0));
+  const feitosDaRota = (r) => idsDaRota(r).filter((id) => feitos.has(id)).length;
+  function iniciarRota(r, enquadrar = true) {
+    if (so) sairDoSo();
+    if (!rota) rotaAntes = [...ocultas];
+    rota = r; rota._ids = idsDaRota(r); rotaIdx = -1;
+    ocultas = new Set(D.categorias.filter((c) => !r.cats.includes(c.id)).map((c) => c.id));
+    mudouFiltro();
+    gravar(CHAVE_ROTA, { id: r.id, antes: rotaAntes });
+    desenharRota(); pintarRotaBarra();
+    if (!enquadrar) return;
+    fecharGaveta(); if (atual) fecharCartao();
+    mapa.fitBounds(L.latLngBounds(rota._ids.map((id) => { const l = porId.get(id); return [l.lat, l.lng]; })), { padding: [60, 30] });
+    const f = feitosDaRota(r), t = rota._ids.length;
+    aviso(f === t ? 'Essa rota já está completa.' : `Rota de ${t} pontos. Toque em "Próxima" para ir ao primeiro que falta.`);
+  }
+  function sairDaRota(restaurar = true) {
+    if (!rota) return;
+    rota = null; rotaIdx = -1;
+    if (camadaRota) { camadaRota.remove(); camadaRota = null; }
+    gravar(CHAVE_ROTA, null);
+    $('#rota-barra').hidden = true;
+    document.body.classList.remove('com-rota');
+    if (restaurar && rotaAntes) { ocultas = new Set(rotaAntes); mudouFiltro(); }
+    rotaAntes = null;
+    if (atual) pintarRotaCartao(atual);
+  }
+  function desenharRota() {
+    if (camadaRota) camadaRota.remove();
+    const pts = rota._ids.map((id) => { const l = porId.get(id); return [l.lat, l.lng]; });
+    camadaRota = L.layerGroup([
+      L.polyline(pts, { renderer: rendRota, color: '#fff', weight: 7, opacity: .85, interactive: false, lineJoin: 'round' }),
+      L.polyline(pts, { renderer: rendRota, color: '#C13584', weight: 4, opacity: 1, interactive: false, lineJoin: 'round' }),
+      L.circleMarker(pts[0], { renderer: rendRota, radius: 9, color: '#fff', weight: 3, fillColor: '#2BC48A', fillOpacity: 1, interactive: false }),
+    ]).addTo(mapa);
+  }
+  function pintarRotaBarra() {
+    const b = $('#rota-barra'); b.hidden = !rota;
+    document.body.classList.toggle('com-rota', !!rota);
+    if (!rota) return;
+    const t = rota._ids.length, f = feitosDaRota(rota);
+    $('#rota-nome').innerHTML = `<b>${esc(rota.nome)}</b><small>${rotaIdx >= 0 ? `parada ${rotaIdx + 1} de ${t} · ` : ''}${f}/${t} feitos</small>`;
+  }
+  // próxima (ou anterior) parada que ainda falta
+  function irNaRota(passo) {
+    if (!rota) return;
+    const ids = rota._ids, n = ids.length;
+    let i = rotaIdx;
+    if (i < 0 && passo < 0) i = n;
+    for (let k = 0; k < n; k++) {
+      i += passo;
+      if (i < 0 || i >= n) break;
+      if (!feitos.has(ids[i])) { abrir(ids[i]); return; }
+    }
+    aviso(passo > 0 ? (feitosDaRota(rota) === n ? 'Rota completa!' : 'Não falta nada daqui pra frente. Toque em ‹ para voltar.') : 'Não falta nada antes desta parada.');
+  }
+  function pintarRotaCartao(l) {
+    const box = $('#cartao-rotas'), info = $('#cartao-rota');
+    const naRota = rota && rota._ids.includes(l.id);
+    if (rota) { rotaIdx = naRota ? rota._ids.indexOf(l.id) : rotaIdx; pintarRotaBarra(); }
+    info.hidden = !naRota;
+    if (naRota) info.textContent = `Rota ${rota.nome}: parada ${rotaIdx + 1} de ${rota._ids.length}`;
+    const rs = rotasDe(l.c).filter((r) => !(rota && rota.id === r.id));
+    box.hidden = !rs.length;
+    box.innerHTML = rs.map((r) => `<button class="btn btn-2 btn-rota" data-rota="${esc(r.id)}">${r.todos ? `Rota de ${esc(r.nome.replace('Todos: ', 'todos os '))}` : `Fazer a rota de ${esc(r.nome)}`} <small>(${idsDaRota(r).length})</small></button>`).join('');
+  }
+  function pintarListaRotas() {
+    const box = $('#lista-rotas'); if (!box || !ROTAS) return;
+    const grupos = new Map();
+    ROTAS.forEach((r) => { if (!grupos.has(r.grupo)) grupos.set(r.grupo, []); grupos.get(r.grupo).push(r); });
+    let h = '';
+    grupos.forEach((rs, g) => {
+      let linhas = '';
+      rs.sort((x, y) => (y.todos ? 1 : 0) - (x.todos ? 1 : 0)).forEach((r) => {
+        const t = idsDaRota(r).length, f = feitosDaRota(r);
+        linhas += linhaProg(`data-rota="${esc(r.id)}"`, ico(catPorId.get(r.cats[0])), r.nome + (rota && rota.id === r.id ? ' (ativa)' : ''), f, t);
+      });
+      h += `<section class="prog-g"><h3>${esc(g)}</h3>${linhas}</section>`;
+    });
+    box.innerHTML = h;
+  }
+  function retomarRota() {
+    const s = ler(CHAVE_ROTA, null);
+    if (!s || !ROTAS) return;
+    const r = ROTAS.find((x) => x.id === s.id);
+    if (!r) { gravar(CHAVE_ROTA, null); return; }
+    rotaAntes = s.antes || null;
+    rota = r; rota._ids = idsDaRota(r);
+    desenharRota(); pintarRotaBarra();
+  }
+
   // ---------- só esta categoria ----------
   function soCategoria(id) {
+    if (rota) sairDaRota(false);
     const antes = so ? so.antes : [...ocultas];
     so = { c: id, antes };
     ocultas = new Set(D.categorias.filter((c) => c.id !== id).map((c) => c.id));
@@ -540,6 +656,7 @@
     $('#cartao-cod b').style.fontSize = l.cod && l.cod.length > 14 ? '16px' : '';
     aba = 0;
     pintarAbas(l);
+    pintarRotaCartao(l);
     $('#btn-feito').hidden = !marcavel(l);
     pintarBotaoSo();
     pintarBotaoFeito();
@@ -633,6 +750,7 @@
     if (esconderFeitos) desenharPontos();
     pintarFiltros();
     atualizarProgresso();
+    if (rota) pintarRotaBarra();
   }
 
   // ---------- busca ----------
@@ -785,6 +903,15 @@
       if (so && so.c === atual.c) sairDoSo(); else soCategoria(atual.c);
     });
     $('#so-sair').addEventListener('click', sairDoSo);
+    $('#rota-prox').addEventListener('click', () => irNaRota(1));
+    $('#rota-ant').addEventListener('click', () => irNaRota(-1));
+    $('#rota-sair').addEventListener('click', () => { sairDaRota(); aviso('Saiu da rota.'); });
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-rota]');
+      if (!b || !ROTAS) return;
+      const r = ROTAS.find((x) => x.id === b.dataset.rota);
+      if (r) iniciarRota(r);
+    });
     $('#lista-progresso').addEventListener('click', (e) => {
       const s = e.target.closest('[data-so]');
       if (s) { soCategoria(+s.dataset.so); return; }

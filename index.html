@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=42">
+<link rel="stylesheet" href="estilo.css?v=43">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa de Leonida"></div>
@@ -39,6 +39,13 @@
 
 <div class="progresso-mini" id="progresso-mini" aria-live="polite"></div>
 
+<div class="rota-barra" id="rota-barra" hidden>
+  <button id="rota-ant" class="rota-ant" aria-label="Parada anterior que falta">‹</button>
+  <span id="rota-nome" class="rota-nome"></span>
+  <button id="rota-prox" class="rota-prox">Próxima ›</button>
+  <button id="rota-sair" class="rota-sair" aria-label="Sair da rota"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
 <div class="so-barra" id="so-barra" hidden>
   <span id="so-nome"></span>
   <button id="so-sair" class="so-sair">Mostrar o resto</button>
@@ -52,6 +59,7 @@
   <nav class="abas" role="tablist">
     <button role="tab" class="aba ativa" data-aba="filtros" aria-selected="true">Filtros</button>
     <button role="tab" class="aba" data-aba="progresso" aria-selected="false">Progresso</button>
+    <button role="tab" class="aba" data-aba="rotas" aria-selected="false">Rotas</button>
     <button role="tab" class="aba" data-aba="backup" aria-selected="false">Backup</button>
   </nav>
   <div id="gaveta-corpo" class="gaveta-corpo">
@@ -71,6 +79,10 @@
       </div>
       <p class="texto" id="prog-dica"></p>
       <div id="lista-progresso"></div>
+    </div>
+    <div class="painel" data-painel="rotas" hidden>
+      <p class="texto">Rota = a ordem mais curta para passar por todos os pontos de um tipo. Toque numa linha para ver o caminho no mapa; a barra de baixo leva você de parada em parada (pula o que já fez). A linha liga um ponto ao outro em reta, não segue as ruas.</p>
+      <div id="lista-rotas"><p class="texto">Carregando rotas…</p></div>
     </div>
     <div class="painel" data-painel="backup" hidden>
       <p class="texto" id="nuvem-status" hidden>Carregando a conta…</p>
@@ -98,12 +110,14 @@
   </div>
   <h2 id="cartao-titulo"></h2>
   <p id="cartao-regiao" class="cartao-regiao"></p>
+  <p id="cartao-rota" class="cartao-rota" hidden></p>
   <p id="cartao-cod" class="cartao-cod" hidden><span>Código</span><b></b></p>
   <div id="cartao-abas" class="cartao-abas" hidden></div>
   <div id="cartao-fotos" class="cartao-fotos" hidden></div>
   <div id="cartao-desc" class="cartao-desc"></div>
   <button id="btn-feito" class="btn btn-feito">Marcar como feito</button>
   <button id="btn-so" class="btn btn-2 btn-so"></button>
+  <div id="cartao-rotas" class="cartao-rotas" hidden></div>
 </article>
 
 <div id="visor" class="visor" hidden role="dialog" aria-modal="true" aria-label="Fotos do local">
@@ -128,8 +142,8 @@
 
 <script src="vendor/leaflet.js"></script>
 <button id="instalar" class="instalar" hidden>Instalar no celular</button>
-<script src="botoes.js?v=42"></script>
-<script src="app.js?v=42"></script>
-<script src="guia.js?v=42"></script>
+<script src="botoes.js?v=43"></script>
+<script src="app.js?v=43"></script>
+<script src="guia.js?v=43"></script>
 </body>
 </html>
