@@ -1,8 +1,18 @@
 'use strict';
 (() => {
   const TILES = 'https://tiles.mapgenie.io/games/';
-  // cada pasta (ex.: /biel/ e /pai/) guarda o próprio progresso, mesmo no mesmo aparelho
+  // o progresso fica guardado no aparelho, numa chave com o endereço do mapa
   const P = 'gta6:' + location.pathname.replace(/[^/]*$/, '') + ':';
+  // o mapa mudou de endereço: traz o progresso salvo no endereço antigo (uma vez só)
+  try {
+    if (localStorage.getItem(P + 'feitos') === null) {
+      const velha = Object.keys(localStorage).find((k) => /^gta6:.+:feitos$/.test(k) && k !== P + 'feitos');
+      if (velha) {
+        const pre = velha.slice(0, -'feitos'.length);
+        Object.keys(localStorage).filter((k) => k.startsWith(pre)).forEach((k) => localStorage.setItem(P + k.slice(pre.length), localStorage.getItem(k)));
+      }
+    }
+  } catch (e) { /* sem acesso ao armazenamento */ }
   const CHAVE_FEITOS = P + 'feitos';
   const CHAVE_OCULTAS = P + 'ocultas';
   const CHAVE_MODO = P + 'modo';
@@ -541,11 +551,11 @@
     else afastarDoCartao(l);
   }
 
-  // fotos: fotos/<id>-<n>.webp na raiz do site, uma pasta só para os dois mapas
+  // fotos: fotos/<id>-<n>.webp
   // salões: abas Lucia / Jason, cada uma com fotos (fu), rótulos (fl) e descrição (d) próprias
   let aba = 0;
   const vis = (l) => (l.abas ? l.abas[Math.min(aba, l.abas.length - 1)] : l);
-  const fotosDe = (l) => { const v = vis(l); return v.fu ? v.fu : Array.from({ length: l.f || 0 }, (_, i) => `../fotos/${l.id}-${i + 1}.webp`); };
+  const fotosDe = (l) => { const v = vis(l); return v.fu ? v.fu : Array.from({ length: l.f || 0 }, (_, i) => `fotos/${l.id}-${i + 1}.webp`); };
   const comFoto = (l) => { const fl = vis(l).fl || [], fs = [], rs = []; fotosDe(l).forEach((s, i) => { if (s) { fs.push(s); rs.push(fl[i]); } }); return { fs, rs }; };
 
   function pintarAbas(l) {
