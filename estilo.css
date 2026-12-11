@@ -157,7 +157,7 @@ button.prog-c:hover,button.prog-c:active{background:var(--superficie)}
 .cartao-desc .campo strong{color:var(--texto-2);font-weight:500}
 .cartao-desc a{color:var(--rosa);text-decoration:underline;text-underline-offset:2px}
 .spoiler{display:inline;cursor:pointer;color:transparent;text-shadow:0 0 8px rgba(233,236,255,.9);background:rgba(255,62,138,.12);border-radius:6px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;-webkit-user-select:none;user-select:none}
-.spoiler strong,.spoiler a{color:transparent}
+.spoiler:not(.visto) strong,.spoiler:not(.visto) a{color:transparent!important;text-shadow:inherit}
 .spoiler a{pointer-events:none}
 .spoiler::before{content:"SPOILER · toque para ver";color:#fff;text-shadow:none;background:var(--rosa);font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
 .spoiler:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
