@@ -5,12 +5,12 @@
   const ler = () => { try { return localStorage.getItem(CHAVE); } catch { return null; } };
   const gravar = (v) => { try { localStorage.setItem(CHAVE, v); } catch { /* sem armazenamento */ } };
 
-  const TECLAS = { CIMA: 'direcional ↑', BAIXO: 'direcional ↓', DIREITA: 'direcional →', ESQUERDA: 'direcional ←' };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = (s) => esc(s)
     .replace(/\|\|(.+?)\|\|/g, '<span class="spoiler" role="button" tabindex="0" aria-label="Spoiler escondido. Toque para ver">$1</span>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([A-Z]{1,8})\]/g, (_, k) => `<kbd class="tecla">${TECLAS[k] || k}</kbd>`);
+    ;
+  const fmtB = (s) => window.BOTOES.trocarCodigos(fmt(s));
   const num = (v) => String(v).replace('.', ',');
   const corVar = (c) => (c ? ` style="--c:${esc(c)}"` : '');
 
@@ -33,21 +33,21 @@
 
   // ---------- blocos ----------
   const BARRAS = ['Dano', 'Precisão', 'Manejo', 'Alcance'];
-  const nota = (n) => (n ? `<p class="g-nota">${fmt(n)}</p>` : '');
+  const nota = (n) => (n ? `<p class="g-nota">${fmtB(n)}</p>` : '');
   // ícone do jogo (recortado das imagens do guia); é enfeite, o nome vem escrito ao lado
   const ico = (i, cls = '') => (i.ico ? `<img class="g-ico${cls}" src="icones-guia/${esc(i.ico)}.png" alt="" width="40" height="40" loading="lazy" decoding="async">` : '');
   const cab = (i, txt, extra = '') => (i.ico
-    ? `<h3 class="g-cab${extra}">${ico(i)}<span>${fmt(txt)}</span></h3>`
-    : `<h3${extra ? ` class="${extra.trim()}"` : ''}>${fmt(txt)}</h3>`);
+    ? `<h3 class="g-cab${extra}">${ico(i)}<span>${fmtB(txt)}</span></h3>`
+    : `<h3${extra ? ` class="${extra.trim()}"` : ''}>${fmtB(txt)}</h3>`);
 
   const R = {
     escala: (b) => `<ol class="g-escala">${b.itens.map((i) => `
       <li class="g-degrau${i.vazado ? ' vazado' : ''}${i.ico ? ' com-ico' : ''}"${corVar(i.cor)}>
         ${i.ico ? ico(i, ' g-ico-no') : '<span class="g-no" aria-hidden="true"></span>'}
         <div>
-          <h3>${fmt(i.nome)}</h3>
-          ${i.orig ? `<p class="g-orig">${fmt(i.orig)}</p>` : ''}
-          <p>${fmt(i.texto)}</p>
+          <h3>${fmtB(i.nome)}</h3>
+          ${i.orig ? `<p class="g-orig">${fmtB(i.orig)}</p>` : ''}
+          <p>${fmtB(i.texto)}</p>
           ${nota(i.nota)}
         </div>
       </li>`).join('')}</ol>`,
@@ -55,50 +55,50 @@
     linhas: (b) => `<div class="g-linhas">${b.itens.map((i) => `
       <section class="g-linha"${corVar(i.cor)}>
         ${cab(i, i.nome)}
-        ${i.sub ? `<p class="g-sub">${fmt(i.sub)}</p>` : ''}
+        ${i.sub ? `<p class="g-sub">${fmtB(i.sub)}</p>` : ''}
         ${i.barras ? barras(i.barras) : ''}
-        <p>${fmt(i.texto)}</p>
+        <p>${fmtB(i.texto)}</p>
         ${nota(i.nota)}
       </section>`).join('')}</div>`,
 
-    titulo: (b) => `<h3 class="g-secao">${fmt(b.txt)}</h3>${b.sub ? `<p class="g-secao-sub">${fmt(b.sub)}</p>` : ''}`,
+    titulo: (b) => `<h3 class="g-secao">${fmtB(b.txt)}</h3>${b.sub ? `<p class="g-secao-sub">${fmtB(b.sub)}</p>` : ''}`,
 
-    'nota-barras': (b) => `<p class="g-legenda">${fmt(b.txt)}</p>`,
+    'nota-barras': (b) => `<p class="g-legenda">${fmtB(b.txt)}</p>`,
 
     dicas: (b) => `<aside class="g-dicas" aria-label="Dicas"><h3>Dicas</h3><ul>${b.itens.map((i) => `
-      <li><strong>${fmt(i.t)}.</strong> ${fmt(i.txt)}</li>`).join('')}</ul></aside>`,
+      <li><strong>${fmtB(i.t)}.</strong> ${fmtB(i.txt)}</li>`).join('')}</ul></aside>`,
 
     duas: (b) => `<div class="g-duas">${b.itens.map((i) => `
-      <section class="g-caixa"${corVar(i.cor)}>${cab(i, i.t)}<p>${fmt(i.txt)}</p></section>`).join('')}</div>`,
+      <section class="g-caixa"${corVar(i.cor)}>${cab(i, i.t)}<p>${fmtB(i.txt)}</p></section>`).join('')}</div>`,
 
-    degraus: (b) => `<h3 class="g-secao">${fmt(b.titulo)}</h3><ol class="g-escada">${b.itens.map((i, n) => `
-      <li style="--n:${n}"><span class="g-valor">${fmt(i.valor)}</span><span>${fmt(i.txt)}</span></li>`).join('')}</ol>${nota(b.nota)}`,
+    degraus: (b) => `<h3 class="g-secao">${fmtB(b.titulo)}</h3><ol class="g-escada">${b.itens.map((i, n) => `
+      <li style="--n:${n}"><span class="g-valor">${fmtB(i.valor)}</span><span>${fmtB(i.txt)}</span></li>`).join('')}</ol>${nota(b.nota)}`,
 
     ranking: (b) => `<ol class="g-ranking">${b.itens.map((i) => `
       <li>
-        <div class="g-rank-cab"><h3>${fmt(i.nome)}</h3><span class="g-rank-num">${num(i.valor)}</span></div>
+        <div class="g-rank-cab"><h3>${fmtB(i.nome)}</h3><span class="g-rank-num">${num(i.valor)}</span></div>
         <div class="g-trilho" aria-hidden="true"><span style="width:${i.valor * 10}%"></span></div>
-        <p class="g-sub">${fmt(i.sub)}</p>
+        <p class="g-sub">${fmtB(i.sub)}</p>
         ${nota(i.nota)}
       </li>`).join('')}</ol>`,
 
-    tabela: (b) => `<dl class="g-tabela">${b.itens.map(([k, v]) => `<div><dt>${fmt(k)}</dt><dd>${fmt(v)}</dd></div>`).join('')}</dl>`,
+    tabela: (b) => `<dl class="g-tabela">${b.itens.map(([k, v]) => `<div><dt>${fmtB(k)}</dt><dd>${fmtB(v)}</dd></div>`).join('')}</dl>`,
 
     checks: (b) => {
       const feitos = b.itens.filter((_, n) => marcados.has(`${b.id}:${n}`)).length;
-      return `<h3 class="g-secao">${fmt(b.titulo)} <span class="g-conta" data-conta="${esc(b.id)}">${feitos}/${b.itens.length}</span></h3>
+      return `<h3 class="g-secao">${fmtB(b.titulo)} <span class="g-conta" data-conta="${esc(b.id)}">${feitos}/${b.itens.length}</span></h3>
       <ul class="g-checks">${b.itens.map((i, n) => {
         const k = `${b.id}:${n}`;
         return `<li><label><input type="checkbox" data-k="${esc(k)}"${marcados.has(k) ? ' checked' : ''}>
-          <span><strong>${fmt(i.t)}</strong> ${fmt(i.txt)}</span></label></li>`;
+          <span><strong>${fmtB(i.t)}</strong> ${fmtB(i.txt)}</span></label></li>`;
       }).join('')}</ul>${nota(b.nota)}`;
     },
 
     passos: (b) => `<ol class="g-passos">${b.itens.map((i) => `
       <li>
         ${cab(i, i.nome)}
-        <p>${fmt(i.texto)}</p>
-        ${i.extra ? `<div class="g-extra"><h4>${fmt(i.extra.nome)}</h4><p class="g-sub">${fmt(i.extra.sub)}</p><p>${fmt(i.extra.texto)}</p></div>` : ''}
+        <p>${fmtB(i.texto)}</p>
+        ${i.extra ? `<div class="g-extra"><h4>${fmtB(i.extra.nome)}</h4><p class="g-sub">${fmtB(i.extra.sub)}</p><p>${fmtB(i.extra.texto)}</p></div>` : ''}
       </li>`).join('')}</ol>`,
   };
 
@@ -129,10 +129,10 @@
     const corpo = $('#guia-corpo');
     corpo.setAttribute('aria-labelledby', 'g-aba-' + t.id);
     corpo.innerHTML = `
-      <h2 class="g-titulo">${fmt(t.titulo)}</h2>
-      <p class="g-resumo">${fmt(t.resumo)}</p>
+      <h2 class="g-titulo">${fmtB(t.titulo)}</h2>
+      <p class="g-resumo">${fmtB(t.resumo)}</p>
       ${t.blocos.map((b) => (R[b.tipo] ? R[b.tipo](b) : '')).join('')}
-      <p class="g-credito">${fmt(t.credito || dados.credito)} Botões do controle de Xbox.</p>`;
+      <p class="g-credito">${fmtB(t.credito || dados.credito).replace(/ ?Botões do controle de Xbox\.?/, '')} Botões no layout de ${window.BOTOES.nome()} (troque no topo do guia).</p>`;
     corpo.scrollTop = 0;
   }
 
@@ -140,6 +140,7 @@
     const g = $('#guia');
     voltarFoco = document.activeElement;
     g.hidden = false;
+    $('#guia-botoes').innerHTML = window.BOTOES.seletor();
     document.body.classList.add('guia-aberto');
     try {
       await carregar();
@@ -193,6 +194,8 @@
     }, true);
     if (location.hash === '#guia') abrir();
   }
+
+  window.addEventListener('botoes', () => { if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar);
   else ligar();

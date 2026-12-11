@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=41">
+<link rel="stylesheet" href="estilo.css?v=42">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa de Leonida"></div>
@@ -116,6 +116,7 @@
   <div class="guia-caixa">
     <header class="guia-topo">
       <h2 id="guia-nome" class="guia-nome">Guia de Leonida</h2>
+      <div id="guia-botoes"></div>
       <button class="btn-ic" id="guia-fechar" aria-label="Fechar o guia"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </header>
     <nav class="guia-abas" id="guia-abas" role="tablist" aria-label="Temas do guia"></nav>
@@ -127,7 +128,8 @@
 
 <script src="vendor/leaflet.js"></script>
 <button id="instalar" class="instalar" hidden>Instalar no celular</button>
-<script src="app.js?v=41"></script>
-<script src="guia.js?v=41"></script>
+<script src="botoes.js?v=42"></script>
+<script src="app.js?v=42"></script>
+<script src="guia.js?v=42"></script>
 </body>
 </html>

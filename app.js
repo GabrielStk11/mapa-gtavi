@@ -498,6 +498,7 @@
     let t = esc(s);
     t = t.replace(/\|\|(.+?)\|\|/g, '<span class="spoiler" role="button" tabindex="0" aria-label="Spoiler escondido. Toque para ver">$1</span>');
     t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    t = window.BOTOES ? window.BOTOES.trocarCodigos(t) : t;
     t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, url) => {
       const id = /locationIds=(\d+)/.exec(url);
       if (id && porId.has(+id[1])) return `<a href="#${id[1]}" data-ir="${id[1]}">${txt}</a>`;
@@ -890,6 +891,9 @@
 
     window.addEventListener('hashchange', abrirDoHash);
   }
+
+  // trocou Xbox/PlayStation: redesenha o cartão aberto
+  window.addEventListener('botoes', () => { if (atual) { const sc = $('#cartao').scrollTop; pintarAbas(atual); $('#cartao').scrollTop = sc; } });
 
   // spoiler: caixinha borrada; o toque revela (vale no cartão e no guia)
   const verSpoiler = (e) => {

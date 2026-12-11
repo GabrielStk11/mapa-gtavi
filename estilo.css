@@ -332,3 +332,10 @@ button.prog-c:hover,button.prog-c:active{background:var(--superficie)}
 .ajuda-ou{margin:8px 0 0;font-size:14px;opacity:.8}
 body:has(.cartao:not([hidden])) .instalar,body:has(.gaveta.aberta) .instalar{display:none}
 body:has(#guia:not([hidden])) .instalar,body:has(#visor:not([hidden])) .instalar{display:none}
+
+#guia-botoes{margin-left:auto;margin-right:6px}
+.sel-botoes{display:inline-flex;background:var(--noite);border:1px solid var(--linha);border-radius:999px;padding:3px;gap:2px}
+.sel-botoes button{border:0;background:none;color:var(--texto);font:inherit;font-size:13px;font-weight:700;min-height:34px;padding:0 12px;border-radius:999px;cursor:pointer;opacity:.75}
+.sel-botoes button.ativo{background:var(--rosa);color:#fff;opacity:1}
+.tecla.b-x{color:#7EB6FF}.tecla.b-o{color:#FF6B6B}.tecla.b-q{color:#F49AE0}.tecla.b-t{color:#4FD1A5}
+@media (max-width:380px){.sel-botoes button{padding:0 8px;font-size:12px}}
