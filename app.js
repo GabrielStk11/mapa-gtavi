@@ -927,6 +927,10 @@
   // o toque sempre mostra a janelinha (antes, quando o Chrome não abria o pedido, parecia que nada acontecia)
   btnInst?.addEventListener('click', ajudaInstalar);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+      // tira o app velho que ficou guardado no endereço antigo
+      navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => { if (new URL(r.scope).pathname !== new URL('./', location).pathname) r.unregister(); })).catch(() => {});
+    });
   }
 })();
