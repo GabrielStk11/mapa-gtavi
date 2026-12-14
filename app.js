@@ -137,7 +137,14 @@
     pintarMeus();
     if (novos.size && ler(CHAVE_NOVOS + '-aviso', 0) !== novos.size) { gravar(CHAVE_NOVOS + '-aviso', novos.size); setTimeout(() => aviso(`${novos.size} ponto${novos.size > 1 ? 's novos' : ' novo'} no mapa (aro rosa). Veja na aba Meus.`), 900); }
     carregarRotas().then(retomarRota);
-    if (!importarDeTexto(location.hash)) abrirDoHash();
+    pintarSync();
+    if (!syncDoHash() && !importarDeTexto(location.hash)) abrirDoHash();
+    if (sync) sincronizar();
+    document.addEventListener('visibilitychange', () => {
+      if (!sync) return;
+      if (document.visibilityState === 'visible') agendarSync(300);
+      else if (tSync) { clearTimeout(tSync); sincronizar(); }
+    });
     // login com Google desligado: usava o Firebase de outra pessoa
   }
 
@@ -157,8 +164,9 @@
   // marcação que vale guardar: de ponto marcável ou de ponto que não existe mais nos dados
   function guardar(id) { return !porId.has(id) || marcavel(porId.get(id)); }
 
-  function salvarFeitos() {
+  function salvarFeitos(semSync) {
     gravar(CHAVE_FEITOS, [...feitos]);
+    if (semSync !== true) agendarSync();
     if (!docNuvem) return;
     clearTimeout(tNuvem);
     tNuvem = setTimeout(() => {
@@ -575,7 +583,7 @@
   }
 
   // ---------- meus: favoritos, notas, marcadores e filtros salvos (ficam só neste aparelho) ----------
-  const salvarMeus = () => { gravar(CHAVE_NOTAS, notas); gravar(CHAVE_FAVS, [...favs]); gravar(CHAVE_PINOS, pinos); gravar(CHAVE_FILTROS, filtrosSalvos); };
+  const salvarMeus = (semSync) => { gravar(CHAVE_NOTAS, notas); gravar(CHAVE_FAVS, [...favs]); gravar(CHAVE_PINOS, pinos); gravar(CHAVE_FILTROS, filtrosSalvos); if (semSync !== true) agendarSync(); };
   function desenharPinos() {
     if (camadaPinos) camadaPinos.remove();
     camadaPinos = L.layerGroup();
@@ -1075,6 +1083,129 @@
     document.querySelectorAll('.painel').forEach((p) => { p.hidden = p.dataset.painel !== nome; });
   }
 
+  // ---------- sincronizar celular e PC: um gist secreto na conta do GitHub do usuário ----------
+  // junta em 3 vias (o que este aparelho mudou desde a última vez ganha; o resto vem do gist), então desmarcar também passa para o outro aparelho
+  const CHAVE_SYNC = 'gta6:sync', ARQ_SYNC = 'mapa-gta6-progresso.json';
+  let sync = ler(CHAVE_SYNC, null), tSync, sincronizando = false, deNovo = false;
+  function estadoLocal() {
+    return { feitos: [...feitos], notas, favoritos: [...favs], marcadores: pinos, filtros: filtrosSalvos };
+  }
+  function emChaves(e) {
+    const m = new Map();
+    if (!e) return m;
+    (e.feitos || []).forEach((id) => m.set('f' + id, '1'));
+    Object.entries(e.notas || {}).forEach(([id, t]) => { if (t) m.set('n' + id, t); });
+    (e.favoritos || []).forEach((id) => m.set('s' + id, '1'));
+    (e.marcadores || []).forEach((p) => m.set('m' + p.id, JSON.stringify(p)));
+    if (e.filtros && e.filtros.length) m.set('filtros', JSON.stringify(e.filtros));
+    return m;
+  }
+  function deChaves(m) {
+    const e = { feitos: [], notas: {}, favoritos: [], marcadores: [], filtros: [] };
+    [...m.keys()].sort().forEach((k) => {
+      const v = m.get(k), id = k.slice(1);
+      if (k === 'filtros') e.filtros = JSON.parse(v);
+      else if (k[0] === 'f') e.feitos.push(+id);
+      else if (k[0] === 'n') e.notas[id] = v;
+      else if (k[0] === 's') e.favoritos.push(+id);
+      else if (k[0] === 'm') e.marcadores.push(JSON.parse(v));
+    });
+    return e;
+  }
+  async function gh(caminho, op = {}) {
+    const r = await fetch('https://api.github.com' + caminho, { ...op, cache: 'no-store', headers: { Authorization: 'Bearer ' + sync.token, Accept: 'application/vnd.github+json', ...(op.body ? { 'Content-Type': 'application/json' } : {}) } });
+    if (!r.ok) { const e = new Error('github ' + r.status); e.status = r.status; throw e; }
+    return r.status === 204 ? null : r.json();
+  }
+  async function acharGist() {
+    for (let pg = 1; pg <= 5; pg++) {
+      const lista = await gh(`/gists?per_page=100&page=${pg}`);
+      const g = lista.find((x) => x.files && x.files[ARQ_SYNC]);
+      if (g) return g.id;
+      if (lista.length < 100) break;
+    }
+    const novo = await gh('/gists', { method: 'POST', body: JSON.stringify({ description: 'Mapa GTA 6 — progresso (não apague)', public: false, files: { [ARQ_SYNC]: { content: JSON.stringify({ app: 'mapa-gta6', estado: {} }) } } }) });
+    return novo.id;
+  }
+  function agendarSync(ms = 3000) {
+    if (!sync) return;
+    clearTimeout(tSync); tSync = setTimeout(sincronizar, ms);
+  }
+  async function sincronizar(manual) {
+    if (!sync) return;
+    if (sincronizando) { deNovo = true; return; }
+    sincronizando = true; pintarSync('Sincronizando…');
+    try {
+      if (!sync.gist) { sync.gist = await acharGist(); gravar(CHAVE_SYNC, sync); }
+      const g = await gh('/gists/' + sync.gist);
+      const f = g.files[ARQ_SYNC];
+      let txt = f ? f.content : '{}';
+      if (f && f.truncated) txt = await (await fetch(f.raw_url, { cache: 'no-store' })).text();
+      const remoto = emChaves((JSON.parse(txt || '{}') || {}).estado);
+      const local = emChaves(estadoLocal()), base = emChaves(sync.base);
+      const junto = new Map();
+      new Set([...local.keys(), ...remoto.keys(), ...base.keys()]).forEach((k) => {
+        const l = local.get(k), b = base.get(k), v = l !== b ? l : remoto.get(k);
+        if (v !== undefined) junto.set(k, v);
+      });
+      const igual = (a, b) => a.size === b.size && [...a].every(([k, v]) => b.get(k) === v);
+      const e = deChaves(junto);
+      if (!igual(junto, local)) {
+        const antes = feitos.size;
+        feitos = new Set(e.feitos); notas = e.notas; favs = new Set(e.favoritos); pinos = e.marcadores; filtrosSalvos = e.filtros;
+        salvarFeitos(true); salvarMeus(true);
+        aplicarTudo(); desenharPinos(); pintarMeus();
+        const d = feitos.size - antes;
+        aviso('Sincronizado com o outro aparelho' + (d ? ` (${d > 0 ? '+' : ''}${d} feito${Math.abs(d) > 1 ? 's' : ''})` : '') + '.');
+      } else if (manual) aviso('Tudo sincronizado.');
+      if (!igual(junto, remoto)) await gh('/gists/' + sync.gist, { method: 'PATCH', body: JSON.stringify({ files: { [ARQ_SYNC]: { content: JSON.stringify({ app: 'mapa-gta6', em: new Date().toISOString(), estado: e }) } } }) });
+      sync.base = e; sync.em = Date.now(); gravar(CHAVE_SYNC, sync);
+      pintarSync();
+    } catch (err) {
+      if (err.status === 401 || err.status === 403) { pintarSync('O GitHub recusou o token (venceu ou foi apagado). Desligue e ligue de novo com um token novo.'); if (manual) aviso('Token do GitHub recusado.'); }
+      else if (err.status === 404) { sync.gist = null; gravar(CHAVE_SYNC, sync); pintarSync('O gist sumiu; vou criar outro na próxima vez.'); }
+      else { pintarSync('Sem internet agora; sincroniza quando voltar.'); if (manual) aviso('Não deu para sincronizar agora.'); }
+    } finally {
+      sincronizando = false;
+      if (deNovo) { deNovo = false; agendarSync(500); }
+    }
+  }
+  function pintarSync(msg) {
+    if (!$('#sync-on')) return;
+    $('#sync-on').hidden = !sync; $('#sync-off').hidden = !!sync;
+    if (!sync) return;
+    const quando = sync.em ? new Date(sync.em).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : null;
+    $('#sync-status').textContent = msg || (quando ? `Sincronização ligada. Última vez: ${quando}.` : 'Sincronização ligada.');
+  }
+  async function ligarSync(token, gist) {
+    token = (token || '').trim();
+    if (!/^(gh[po]_|github_pat_)\w{20,}$/.test(token)) { aviso('Isso não parece um token do GitHub.'); return; }
+    sync = { token, gist: gist || null, base: null, em: 0 };
+    gravar(CHAVE_SYNC, sync);
+    $('#sync-token').value = '';
+    await sincronizar(true);
+  }
+  function desligarSync() {
+    if (!confirm('Desligar a sincronização neste aparelho? O progresso daqui continua salvo.')) return;
+    sync = null; localStorage.removeItem(CHAVE_SYNC); pintarSync();
+  }
+  // link para ligar no outro aparelho sem digitar o token (leva o token: mande só para você mesmo)
+  async function linkDeParear() {
+    if (!sync) return;
+    const url = location.origin + location.pathname + '#sync=' + encodeURIComponent(sync.token) + '.' + (sync.gist || '');
+    try {
+      if (navigator.share) { await navigator.share({ title: 'Ligar a sincronização do mapa', url }); return; }
+      await navigator.clipboard.writeText(url); aviso('Link copiado. Abra no outro aparelho (mande só para você).');
+    } catch (e) { if (!e || e.name !== 'AbortError') prompt('Abra este link no outro aparelho:', url); }
+  }
+  function syncDoHash() {
+    const m = /#sync=([^.]+)\.([0-9a-f]*)/i.exec(location.hash);
+    if (!m) return false;
+    history.replaceState(null, '', location.pathname);
+    ligarSync(decodeURIComponent(m[1]), m[2] || null).then(() => aviso('Sincronização ligada neste aparelho.'));
+    return true;
+  }
+
   // ---------- backup ----------
   function baixarBackup() {
     const dados = { app: 'mapa-leonida', versao: 2, data: new Date().toISOString(), feitos: [...feitos], notas, favoritos: [...favs], marcadores: pinos, filtros: filtrosSalvos };
@@ -1326,6 +1457,10 @@
     $('#btn-nuvem').addEventListener('click', botaoNuvem);
     $('#baixar-backup').addEventListener('click', baixarBackup);
     $('#enviar-link').addEventListener('click', enviarLink);
+    $('#sync-ligar').addEventListener('click', () => ligarSync($('#sync-token').value));
+    $('#sync-agora').addEventListener('click', () => sincronizar(true));
+    $('#sync-desligar').addEventListener('click', desligarSync);
+    $('#sync-parear').addEventListener('click', linkDeParear);
     $('#colar-link').addEventListener('click', colarLink);
     $('#arquivo-backup').addEventListener('change', (e) => {
       const f = e.target.files[0];
@@ -1341,7 +1476,7 @@
       aviso('Progresso apagado.');
     });
 
-    window.addEventListener('hashchange', abrirDoHash);
+    window.addEventListener('hashchange', () => { if (!syncDoHash()) abrirDoHash(); });
   }
 
   // trocou Xbox/PlayStation: redesenha o cartão aberto

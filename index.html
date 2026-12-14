@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=47">
+<link rel="stylesheet" href="estilo.css?v=48">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa de Leonida"></div>
@@ -112,6 +112,30 @@
       <div class="acoes-col" hidden>
         <button class="btn" id="btn-nuvem" disabled>Entrar com Google</button>
       </div>
+      <h3 class="meus-tit">Sincronizar celular e PC</h3>
+      <div id="sync-off">
+        <p class="texto">Deixa o progresso, as notas, os favoritos e os marcadores iguais em todos os aparelhos, sozinho. Fica guardado num gist secreto da sua conta do GitHub (só você vê).</p>
+        <ol class="texto passos">
+          <li>Toque em <b>Criar token no GitHub</b> (o PC é mais fácil). A permissão "gist" já vem marcada; em <b>Expiration</b> escolha <b>No expiration</b> e toque em <b>Generate token</b>.</li>
+          <li>Copie o token, cole abaixo e toque em <b>Ligar</b>.</li>
+          <li>No outro aparelho, use o botão <b>Ligar no outro aparelho</b> que aparece aqui depois.</li>
+        </ol>
+        <div class="acoes-col">
+          <a class="btn btn-2" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Mapa%20GTA%206" target="_blank" rel="noopener">Criar token no GitHub</a>
+          <input type="password" id="sync-token" class="campo-txt" placeholder="Cole o token aqui (ghp_…)" autocomplete="off" spellcheck="false">
+          <button class="btn" id="sync-ligar">Ligar</button>
+        </div>
+      </div>
+      <div id="sync-on" hidden>
+        <p class="texto" id="sync-status"></p>
+        <div class="acoes-col">
+          <button class="btn btn-2" id="sync-agora">Sincronizar agora</button>
+          <button class="btn btn-2" id="sync-parear">Ligar no outro aparelho</button>
+          <button class="btn btn-2" id="sync-desligar">Desligar neste aparelho</button>
+        </div>
+        <p class="texto mudo">O link de "Ligar no outro aparelho" leva o seu token: mande só para você mesmo.</p>
+      </div>
+      <h3 class="meus-tit">Backup</h3>
       <p class="texto">As marcações ficam salvas neste aparelho. Quando o Claude atualizar o seu progresso, ele aparece aqui sozinho na próxima vez que você abrir o mapa.</p>
       <div class="acoes-col">
         <button class="btn btn-2" id="enviar-link">Enviar link do progresso</button>
@@ -173,8 +197,8 @@
 
 <script src="vendor/leaflet.js"></script>
 <button id="instalar" class="instalar" hidden>Instalar no celular</button>
-<script src="botoes.js?v=47"></script>
-<script src="app.js?v=47"></script>
-<script src="guia.js?v=47"></script>
+<script src="botoes.js?v=48"></script>
+<script src="app.js?v=48"></script>
+<script src="guia.js?v=48"></script>
 </body>
 </html>
