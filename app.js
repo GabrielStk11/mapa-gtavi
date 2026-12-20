@@ -121,6 +121,8 @@
       if (pr && pr.versao > ler(P + 'progresso-versao', 0)) {
         (pr.feitos || []).forEach((id) => feitos.add(id));
         (pr.desfeitos || []).forEach((id) => feitos.delete(id));
+        // categorias que o Claude deixou visíveis nessa atualização (sai do modo "só esta categoria")
+        if (pr.mostrar && pr.mostrar.length) { pr.mostrar.forEach((c) => ocultas.delete(c)); gravar(CHAVE_OCULTAS, [...ocultas]); so = null; gravar(CHAVE_SO, null); }
         gravar(CHAVE_FEITOS, [...feitos]);
         gravar(P + 'progresso-versao', pr.versao);
       }
