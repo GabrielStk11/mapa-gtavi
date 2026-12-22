@@ -86,7 +86,7 @@ def precos(s):
         if m: out.append([m.group(1).strip(), int(m.group(2).replace(',', ''))])
         else: out.append([re.sub(r'\s*·.*$', '', p) if '·' in p else ('' if 'No price' in p else p), None])
     return out
-def foto(s): return s.replace('/gta6/media/', '')
+def foto(s): return s.replace('~', 'footage/').replace('/gta6/media/', '')
 
 itens = []
 def grupo_cabelo(n):
