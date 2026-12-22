@@ -940,6 +940,7 @@
     aba = 0;
     pintarAbas(l);
     pintarRotaCartao(l);
+    $('#btn-visual').hidden = !l.vis; $('#btn-visual').textContent = l.vis === 'salao' ? 'Ver cortes e preços deste salão' : 'Ver roupas desta loja';
     pintarNota();
     $('#btn-feito').hidden = !marcavel(l);
     pintarBotaoSo();
@@ -1311,6 +1312,8 @@
   function ligarEventos() {
     $('#cartao-fotos').addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) abrirVisor(+b.dataset.foto); });
     $('#cartao-abas').addEventListener('click', (e) => { const b = e.target.closest('[data-aba]'); if (b && atual) { aba = +b.dataset.aba; pintarAbas(atual); } });
+    $('#btn-visual').addEventListener('click', () => { if (atual) window.VISUAL.abrir({ ponto: atual.id, quem: atual.abas ? (aba ? 'J' : 'L') : null }); });
+    window.MAPA = { local: (id) => { const l = porId.get(id); return l ? { t: l.t, bairro: l.r ? D.regioes[l.r] : '' } : null; }, abrir: (id, w) => { abrir(id); if (atual && atual.abas && w === 'J') { aba = 1; pintarAbas(atual); } } };
     $('#visor-fechar').addEventListener('click', fecharVisor);
     $('#visor-fotos').addEventListener('click', (e) => { if (e.target === e.currentTarget) fecharVisor(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#visor').hidden) { e.stopImmediatePropagation(); fecharVisor(); } }, true);
