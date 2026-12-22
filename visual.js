@@ -24,7 +24,7 @@
 
   async function carregar() {
     if (V) return;
-    const r = await fetch('visual.json'); if (!r.ok) throw new Error(r.status);
+    const r = await fetch('visual.json?v=52', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status);
     V = await r.json();
     V.itens.forEach((it) => { it.b = norm([it.n, it.pt || '', it.g, it.v.map((v) => v[0]).join(' '), it.l.map(nomeLoja).join(' ')].join(' ')); });
   }
