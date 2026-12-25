@@ -683,7 +683,7 @@
     let h = '';
     for (let i = 0; i < 4; i++) {
       const x = x0 + (i & 1), y = y0 + (i >> 1);
-      h += `<img src="${TILES + pad.replace('{z}', z).replace('{x}', x).replace('{y}', y)}" alt="" loading="lazy" decoding="async" style="left:calc(50% + ${Math.round(x * 256 - px)}px);top:calc(50% + ${Math.round(y * 256 - py)}px)">`;
+      h += `<img data-mini src="${TILES + pad.replace('{z}', z).replace('{x}', x).replace('{y}', y)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()" loading="lazy" decoding="async" style="left:calc(50% + ${Math.round(x * 256 - px)}px);top:calc(50% + ${Math.round(y * 256 - py)}px)">`;
     }
     return h;
   }
