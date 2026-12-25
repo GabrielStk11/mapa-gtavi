@@ -23,7 +23,8 @@
               "passos": [
                 "Sozinho, ache o carro vazio com as luzes piscando.",
                 "Siga a trilha e ajude a mulher.",
-                "Durma até sonhar com o código. ||Use ele no laboratório ao sul de Hamlet e solte o alienígena.||"
+                "Durma com o mesmo personagem até sonhar com o código.",
+                "**Leve o parceiro** no final. ||Use o código no laboratório ao sul de Hamlet e solte o alienígena.||"
               ],
               "chips": [
                 [
@@ -35,8 +36,8 @@
                   "Capítulo 2"
                 ],
                 [
-                  "Quem",
-                  "Jason ou Lucia"
+                  "Quem ganha",
+                  "Os dois, se juntos"
                 ]
               ],
               "pins": [
@@ -50,7 +51,8 @@
                 ]
               ],
               "foto": "fotos/9001199-1.webp",
-              "marca": 9001199
+              "marca": 9001199,
+              "nota": "Sozinho só na abdução: com o parceiro do lado, o carro não aparece. No laboratório, vá com o Jason e a Lucia pra garantir a melhoria nos dois."
             },
             {
               "nome": "Oferta da academia",
