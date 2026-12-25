@@ -139,6 +139,7 @@
     pintarMeus();
     if (novos.size && ler(CHAVE_NOVOS + '-aviso', 0) !== novos.size) { gravar(CHAVE_NOVOS + '-aviso', novos.size); setTimeout(() => aviso(`${novos.size} ponto${novos.size > 1 ? 's novos' : ' novo'} no mapa (aro rosa). Veja na aba Meus.`), 900); }
     carregarRotas().then(retomarRota);
+    window.MAPA_PRONTO = true; window.dispatchEvent(new Event('mapa-pronto'));
     pintarSync();
     if (!syncDoHash() && !importarDeTexto(location.hash)) abrirDoHash();
     if (sync) sincronizar();

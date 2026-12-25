@@ -112,7 +112,7 @@
       </li>`).join('')}</ol>`,
 
     melhorias: (b) => `<div class="g-mels">${b.itens.map((i, n) => {
-      const M = window.MAPA, feito = i.marca && M && M.feito(i.marca), ics = i.stats.map((k) => ATR[k]).join('');
+      const M = window.MAPA_PRONTO && window.MAPA, feito = i.marca && M && M.feito(i.marca), ics = i.stats.map((k) => ATR[k]).join('');
       return `<article class="g-mel${feito ? ' feito' : ''}" style="--c:${esc(i.cor)}">
         ${i.foto ? `<img class="g-mel-foto" src="${esc(i.foto)}" alt="" loading="lazy" decoding="async" width="960" height="540">` : ''}
         <div class="g-mel-corpo">
@@ -234,6 +234,8 @@
   }
 
   window.addEventListener('botoes', () => { if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
+  // guia aberto antes de o mapa carregar: refaz para entrar minimapa e o que já foi feito
+  window.addEventListener('mapa-pronto', () => { if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar);
   else ligar();
