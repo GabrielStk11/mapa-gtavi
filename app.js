@@ -674,6 +674,20 @@
     $('#lista-notas').innerHTML = ns.length ? ns.map((l) => linhaMeu(`data-ir="${l.id}"`, ico(catPorId.get(l.c)), l.t, notas[l.id])).join('') : '<p class="texto mudo">Nenhuma ainda. Abra um ponto e toque em ✎ Adicionar nota.</p>';
   }
 
+  // miniatura do mapa em volta de um ponto (cartões do guia): 4 blocos do mapa, com o ponto no centro
+  function mini(id, z = 13) {
+    const l = porId.get(id); if (!l) return '';
+    const n = 256 * 2 ** z, s = Math.sin(l.lat * Math.PI / 180);
+    const px = (l.lng + 180) / 360 * n, py = (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n;
+    const x0 = Math.floor(px / 256 - .5), y0 = Math.floor(py / 256 - .5), pad = D.mapa.tile_sets[0].pattern;
+    let h = '';
+    for (let i = 0; i < 4; i++) {
+      const x = x0 + (i & 1), y = y0 + (i >> 1);
+      h += `<img src="${TILES + pad.replace('{z}', z).replace('{x}', x).replace('{y}', y)}" alt="" loading="lazy" decoding="async" style="left:calc(50% + ${Math.round(x * 256 - px)}px);top:calc(50% + ${Math.round(y * 256 - py)}px)">`;
+    }
+    return h;
+  }
+
   // ---------- novidades ----------
   function conferirNovidades() {
     const ids = D.locais.map((l) => l.id);
@@ -1313,7 +1327,7 @@
     $('#cartao-fotos').addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) abrirVisor(+b.dataset.foto); });
     $('#cartao-abas').addEventListener('click', (e) => { const b = e.target.closest('[data-aba]'); if (b && atual) { aba = +b.dataset.aba; pintarAbas(atual); } });
     $('#btn-visual').addEventListener('click', () => { if (atual) window.VISUAL.abrir({ ponto: atual.id, quem: atual.abas ? (aba ? 'J' : 'L') : null }); });
-    window.MAPA = { local: (id) => { const l = porId.get(id); return l ? { t: l.t, bairro: l.r ? D.regioes[l.r] : '' } : null; }, abrir: (id, w) => { abrir(id); if (atual && atual.abas && w === 'J') { aba = 1; pintarAbas(atual); } } };
+    window.MAPA = { feito: (id) => feitos.has(id), alternar: (id) => { const l = porId.get(id); if (l) { alternarFeito(l); if (atual === l) pintarBotaoFeito(); } return feitos.has(id); }, mini, local: (id) => { const l = porId.get(id); return l ? { t: l.t, bairro: l.r ? D.regioes[l.r] : '' } : null; }, abrir: (id, w) => { abrir(id); if (atual && atual.abas && w === 'J') { aba = 1; pintarAbas(atual); } } };
     $('#visor-fechar').addEventListener('click', fecharVisor);
     $('#visor-fotos').addEventListener('click', (e) => { if (e.target === e.currentTarget) fecharVisor(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#visor').hidden) { e.stopImmediatePropagation(); fecharVisor(); } }, true);

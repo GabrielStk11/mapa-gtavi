@@ -2,6 +2,443 @@
   "credito": "Guia feito por King0fCrowes (via BattlefieldNET), traduzido para uso pessoal. Informações de PC Gamer, GamesRadar, IGN, GameSpot, GTABase e outros sites, de novembro de 2026. Onde as fontes discordam, está avisado.",
   "topicos": [
     {
+      "id": "melhorias",
+      "aba": "Melhorias",
+      "titulo": "Melhorias permanentes",
+      "resumo": "Segredos que aumentam seus atributos pra sempre. Quase todas só valem pro personagem que fez.",
+      "credito": "Baseado no post de @Sainivii (25/12/2026), conferido e completado com MetaForge, GTA Scoop, GTA Culture e GTA Playbook.",
+      "blocos": [
+        {
+          "tipo": "melhorias",
+          "itens": [
+            {
+              "nome": "Abdução do OVNI",
+              "stats": [
+                "vida",
+                "folego",
+                "foco"
+              ],
+              "rotulo": "Os 3 atributos",
+              "cor": "#F4F0FF",
+              "passos": [
+                "Sozinho, ache o carro vazio com as luzes piscando.",
+                "Siga a trilha e ajude a mulher.",
+                "Durma até sonhar com o código. ||Use ele no laboratório ao sul de Hamlet e solte o alienígena.||"
+              ],
+              "chips": [
+                [
+                  "Quando",
+                  "Perto das 2h"
+                ],
+                [
+                  "A partir",
+                  "Capítulo 2"
+                ],
+                [
+                  "Quem",
+                  "Jason ou Lucia"
+                ]
+              ],
+              "pins": [
+                [
+                  9001199,
+                  "Noroeste do Starlet Motel"
+                ],
+                [
+                  9002629,
+                  "Laboratório"
+                ]
+              ],
+              "foto": "fotos/9001199-1.webp",
+              "marca": 9001199
+            },
+            {
+              "nome": "Oferta da academia",
+              "stats": [
+                "forca"
+              ],
+              "rotulo": "Força 5/5",
+              "cor": "#A9BEFF",
+              "passos": [
+                "Jogue a missão Making Gainz.",
+                "||Aceite os esteroides. O padrão é recusar.||",
+                "||Muda o corpo dela pro resto do jogo.||"
+              ],
+              "chips": [
+                [
+                  "Quando",
+                  "Missão da história"
+                ],
+                [
+                  "A partir",
+                  "Capítulo 4"
+                ],
+                [
+                  "Quem",
+                  "Só a Lucia"
+                ]
+              ],
+              "pins": [
+                [
+                  990021,
+                  "Ajax Gym"
+                ]
+              ],
+              "nota": "As fontes divergem: umas dizem que a Força chega a 5 mesmo recusando, e algumas que o efeito passa.",
+              "marca": 990021
+            },
+            {
+              "nome": "Círculos do Inferno",
+              "stats": [
+                "vida"
+              ],
+              "rotulo": "Vida máxima",
+              "cor": "#FFA6D6",
+              "passos": [
+                "Vá sozinho à garagem com luz vermelha.",
+                "Entre na van e olhe pra fogueira.",
+                "||Vença o Satanás. Pegue a escopeta única antes de sair.||"
+              ],
+              "chips": [
+                [
+                  "Quando",
+                  "Meia-noite à 1h"
+                ],
+                [
+                  "A partir",
+                  "Capítulo 2"
+                ],
+                [
+                  "Quem",
+                  "Qualquer um, sozinho"
+                ]
+              ],
+              "pins": [
+                [
+                  9000586,
+                  "Norte de Port Gellhorn"
+                ]
+              ],
+              "foto": "fotos/9001915-1.webp",
+              "nota": "Outras fontes dizem que a garagem fica aberta até as 4h.",
+              "marca": 9000586
+            },
+            {
+              "nome": "Droga Experimental",
+              "stats": [
+                "vida"
+              ],
+              "rotulo": "Vida máxima",
+              "cor": "#FFA6D6",
+              "passos": [
+                "Suba a escada atrás do buggy preto.",
+                "Entre pelo alçapão aberto no telhado.",
+                "Pegue na mesa ao lado da cadeira."
+              ],
+              "chips": [
+                [
+                  "Cuidado",
+                  "Guardas armados"
+                ],
+                [
+                  "Bônus",
+                  "Cofre com dinheiro"
+                ],
+                [
+                  "Tipo",
+                  "Uma dose só"
+                ]
+              ],
+              "pins": [
+                [
+                  990020,
+                  "Base de Mill Station"
+                ]
+              ],
+              "foto": "fotos/1090300-2.webp",
+              "nota": "Fica com quem pegar: escolha o personagem antes.",
+              "marca": 990020
+            },
+            {
+              "nome": "Viagem de Cogumelo",
+              "stats": [
+                "folego"
+              ],
+              "rotulo": "Fôlego máximo",
+              "cor": "#7DF5DC",
+              "passos": [
+                "Entre no contêiner laranja aberto.",
+                "Coma o que está na caixa \"???\".",
+                "Termine a pista de obstáculos sem desistir."
+              ],
+              "chips": [
+                [
+                  "Quando",
+                  "Qualquer hora"
+                ],
+                [
+                  "A partir",
+                  "Modo livre"
+                ],
+                [
+                  "Quem",
+                  "Quem comer"
+                ]
+              ],
+              "pins": [
+                [
+                  9001447,
+                  "Lake Tallaloko"
+                ]
+              ],
+              "marca": 9001447
+            },
+            {
+              "nome": "Os No Flushers",
+              "stats": [
+                "folego"
+              ],
+              "rotulo": "Fôlego máximo",
+              "cor": "#7DF5DC",
+              "passos": [
+                "Escaneie o cartaz do banheiro masculino e responda TRUTH.",
+                "Encontre o Dr. Merle no Frank's Waffles.",
+                "||Dê a descarga nele e entre você na câmara.||"
+              ],
+              "chips": [
+                [
+                  "Código",
+                  "00-00-02"
+                ],
+                [
+                  "A partir",
+                  "Capítulo 1"
+                ],
+                [
+                  "Quem",
+                  "Só um deles"
+                ]
+              ],
+              "pins": [
+                [
+                  9001272,
+                  "Banheiro de Corsair Key"
+                ],
+                [
+                  9001257,
+                  "Frank's Waffles"
+                ]
+              ],
+              "foto": "fotos/9001272-1.webp",
+              "nota": "As fontes divergem se o outro personagem consegue fazer depois.",
+              "marca": 9001272
+            },
+            {
+              "nome": "Piloto procurado",
+              "stats": [
+                "folego"
+              ],
+              "rotulo": "Fôlego máximo",
+              "cor": "#7DF5DC",
+              "passos": [
+                "Leia o cartaz ao lado da recepção do motel.",
+                "Pulverize a plantação e busque os químicos do Kyle.",
+                "||Diga sim e coma o primeiro morango.||"
+              ],
+              "chips": [
+                [
+                  "Bônus",
+                  "$1.000"
+                ],
+                [
+                  "A partir",
+                  "Capítulo 2"
+                ],
+                [
+                  "Quem",
+                  "Quem comer"
+                ]
+              ],
+              "pins": [
+                [
+                  990022,
+                  "Starlet Motel"
+                ],
+                [
+                  9001240,
+                  "McKittrick Farm"
+                ]
+              ],
+              "foto": "fotos/9001240-1.webp",
+              "nota": "Dá pra perder: se recusar o morango, acabou. Há relato de que o cartaz já aparece no Capítulo 1.",
+              "marca": 990022
+            },
+            {
+              "nome": "Sala da hipnose",
+              "stats": [
+                "foco"
+              ],
+              "rotulo": "Foco máximo",
+              "cor": "#C9A6FF",
+              "passos": [
+                "Termine os bunkers do Presidente Russo.",
+                "No último bunker, sente na cadeira da TV. Salve antes.",
+                "||Porta do dormitório: 090607. Senha do computador: PRESIDENT, RUSSO, 0612.||"
+              ],
+              "chips": [
+                [
+                  "Bônus",
+                  "Pistola única"
+                ],
+                [
+                  "A partir",
+                  "Capítulo 3"
+                ],
+                [
+                  "Quem",
+                  "Quem terminar"
+                ]
+              ],
+              "pins": [
+                [
+                  9001978,
+                  "Bunker de Big Pine"
+                ]
+              ],
+              "foto": "fotos/9001978-1.webp",
+              "marca": 9001978
+            },
+            {
+              "nome": "Aposta das iguanas",
+              "stats": [
+                "foco"
+              ],
+              "rotulo": "Foco máximo",
+              "cor": "#C9A6FF",
+              "passos": [
+                "Siga os tiros na mata e fale com os três.",
+                "Aceite a aposta. O treino não conta.",
+                "Acerte mais iguanas que eles em 45 segundos."
+              ],
+              "chips": [
+                [
+                  "Aposta",
+                  "$250"
+                ],
+                [
+                  "A partir",
+                  "Capítulo 2"
+                ],
+                [
+                  "Tipo",
+                  "Encontro aleatório"
+                ]
+              ],
+              "pins": [
+                [
+                  9001198,
+                  "Leste de Port Gellhorn"
+                ],
+                [
+                  9003033,
+                  "Buckskin Swamp"
+                ]
+              ],
+              "foto": "fotos/9001198-1.webp",
+              "marca": 9001198
+            },
+            {
+              "nome": "Ouro nos estandes",
+              "stats": [
+                "foco"
+              ],
+              "rotulo": "Foco máximo",
+              "cor": "#C9A6FF",
+              "passos": [
+                "Escolha um dos dois estandes de tiro.",
+                "Ganhe ouro em todos os percursos dele.",
+                "Repita no outro: cada estande dá o seu bônus."
+              ],
+              "chips": [
+                [
+                  "Quando",
+                  "Qualquer hora"
+                ],
+                [
+                  "Vale",
+                  "1 vez por estande"
+                ],
+                [
+                  "Quem",
+                  "Cada um faz o seu"
+                ]
+              ],
+              "pins": [
+                [
+                  1089580,
+                  "Griffin"
+                ],
+                [
+                  1089588,
+                  "Rodgers Ranch"
+                ]
+              ]
+            },
+            {
+              "nome": "Todas as meditações",
+              "stats": [
+                "foco"
+              ],
+              "rotulo": "Foco máximo",
+              "cor": "#C9A6FF",
+              "passos": [
+                "Medite em todos os pontos do mapa.",
+                "Faça com o Jason e com a Lucia.",
+                "Feche no topo do Mount Kalaga, com os dois."
+              ],
+              "chips": [
+                [
+                  "Quando",
+                  "Qualquer hora"
+                ],
+                [
+                  "A partir",
+                  "Capítulo 1"
+                ],
+                [
+                  "Quem",
+                  "Os dois"
+                ]
+              ],
+              "pins": [
+                [
+                  9001008,
+                  "Mount Kalaga"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Só do Jason",
+              "txt": "Vender o último baralho de caça (Rare Pelts and Rarer Glands) pro Bret também é listado como Foco permanente."
+            },
+            {
+              "t": "Rum da Shirley",
+              "txt": "No Capítulo 1, levar o rum pra Shirley em Key Lento dá Foco. As fontes não concordam se é permanente, e some quando começa a missão Tourist Trap."
+            },
+            {
+              "t": "Tritão",
+              "txt": "Uma fonte só: encontro aleatório numa ilha a noroeste de Key Lento. Aceite jogar água nele e ganhe um pouco de Foco."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "perfil",
       "aba": "Perfil criminoso",
       "titulo": "Perfil criminoso",

@@ -24,12 +24,22 @@
   function carregar() {
     if (dados) return Promise.resolve(dados);
     if (!carregando) {
-      carregando = fetch('guia.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      carregando = fetch('guia.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then((d) => (dados = d))
         .catch((e) => { carregando = null; throw e; });
     }
     return carregando;
   }
+
+  // símbolos dos atributos
+  const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const ATR = {
+    vida: svg('<path d="M12 21 3.6 12.6a5.4 5.4 0 0 1 7.6-7.7l.8.8.8-.8a5.4 5.4 0 0 1 7.6 7.7z"/>'),
+    folego: svg('<path d="M13.5 2 4.5 13.5H11L9.8 22l9.7-12H13z"/>'),
+    foco: svg('<path fill-rule="evenodd" d="M12 5C6.5 5 2.6 9.300 1.500 12c1.100 2.700 5 7 10.500 7s9.400-4.300 10.500-7C21.400 9.300 17.500 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>'),
+    forca: svg('<path d="M2 10h2V7h3v4h10V7h3v3h2v4h-2v3h-3v-4H7v4H4v-3H2z"/>'),
+    todos: svg('<path d="m12 2 2.900 6.600 7.100.700-5.400 4.700 1.600 7L12 17.300 5.800 21l1.600-7L2 9.300l7.100-.7z"/>'),
+  };
 
   // ---------- blocos ----------
   const BARRAS = ['Dano', 'Precisão', 'Manejo', 'Alcance'];
@@ -100,6 +110,24 @@
         <p>${fmtB(i.texto)}</p>
         ${i.extra ? `<div class="g-extra"><h4>${fmtB(i.extra.nome)}</h4><p class="g-sub">${fmtB(i.extra.sub)}</p><p>${fmtB(i.extra.texto)}</p></div>` : ''}
       </li>`).join('')}</ol>`,
+
+    melhorias: (b) => `<div class="g-mels">${b.itens.map((i, n) => {
+      const M = window.MAPA, feito = i.marca && M && M.feito(i.marca), ics = i.stats.map((k) => ATR[k]).join('');
+      return `<article class="g-mel${feito ? ' feito' : ''}" style="--c:${esc(i.cor)}">
+        ${i.foto ? `<img class="g-mel-foto" src="${esc(i.foto)}" alt="" loading="lazy" decoding="async" width="960" height="540">` : ''}
+        <div class="g-mel-corpo">
+          <p class="g-mel-topo"><span class="g-mel-rot">${ics}${fmtB(i.rotulo)}</span><span class="g-mel-n">${String(n + 1).padStart(2, '0')}/${b.itens.length}</span></p>
+          <h3>${fmtB(i.nome)}</h3>
+          <div class="g-mel-meio">
+            <ol>${i.passos.map((p) => `<li><span>${fmtB(p)}</span></li>`).join('')}</ol>
+            <button class="g-mel-mapa" data-ir="${i.pins[0][0]}"><span class="g-mel-mini">${M ? M.mini(i.pins[0][0]) : ''}<i>${i.stats.length > 1 ? ATR.todos : ATR[i.stats[0]]}</i></span><b>${esc(i.pins[0][1])}</b></button>
+          </div>
+          <dl>${i.chips.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          ${nota(i.nota)}
+          <div class="g-mel-acoes">${i.pins.map(([id, t]) => `<button class="btn btn-2" data-ir="${id}">${i.pins.length > 1 ? esc(t) : 'Ver no mapa'}</button>`).join('')}
+          ${i.marca ? `<button class="btn g-mel-feito" data-mel="${i.marca}" aria-pressed="${!!feito}">${feito ? 'Feito' : 'Marcar feito'}</button>` : ''}</div>
+        </div></article>`;
+    }).join('')}</div>`,
   };
 
   function barras(vals) {
@@ -165,6 +193,16 @@
     $('#guia-abas').addEventListener('click', (e) => {
       const b = e.target.closest('.g-aba');
       if (b) mostrar(b.dataset.t);
+    });
+    $('#guia-corpo').addEventListener('click', (e) => {
+      const ir = e.target.closest('[data-ir]');
+      if (ir) { fechar(); window.MAPA.abrir(+ir.dataset.ir); return; }
+      const m = e.target.closest('[data-mel]');
+      if (!m) return;
+      const sim = window.MAPA.alternar(+m.dataset.mel);
+      m.setAttribute('aria-pressed', String(sim));
+      m.textContent = sim ? 'Feito' : 'Marcar feito';
+      m.closest('.g-mel').classList.toggle('feito', sim);
     });
     $('#guia-corpo').addEventListener('change', (e) => {
       const k = e.target.dataset && e.target.dataset.k;
