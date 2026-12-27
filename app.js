@@ -40,7 +40,7 @@
   let ocultas = null; // Set de ids de categoria
   let esconderFeitos = ler(CHAVE_ESC_FEITOS, false);
   let modo = ler(CHAVE_MODO, 'Day');
-  let so = ler(CHAVE_SO, null);
+  let so = ler(CHAVE_SO, null), soPendente = 0;
   let vista = ler(CHAVE_VISTA, 'tipo');
   // coisas só suas: notas {id: texto}, favoritos [ids], marcadores [{id, lat, lng, t, n}], filtros salvos [{n, o, f}]
   const CHAVE_NOTAS = P + 'notas', CHAVE_FAVS = P + 'favoritos', CHAVE_PINOS = P + 'marcadores', CHAVE_FILTROS = P + 'filtros-salvos', CHAVE_VER_PINOS = P + 'ver-marcadores';
@@ -123,6 +123,7 @@
         (pr.desfeitos || []).forEach((id) => feitos.delete(id));
         // categorias que o Claude deixou visíveis nessa atualização (sai do modo "só esta categoria")
         if (pr.mostrar && pr.mostrar.length) { pr.mostrar.forEach((c) => ocultas.delete(c)); gravar(CHAVE_OCULTAS, [...ocultas]); so = null; gravar(CHAVE_SO, null); }
+        if (pr.so && catPorId.has(pr.so)) soPendente = pr.so; // abre mostrando só esta categoria
         gravar(CHAVE_FEITOS, [...feitos]);
         gravar(P + 'progresso-versao', pr.versao);
       }
@@ -138,7 +139,7 @@
     ligarEventos();
     pintarMeus();
     if (novos.size && ler(CHAVE_NOVOS + '-aviso', 0) !== novos.size) { gravar(CHAVE_NOVOS + '-aviso', novos.size); setTimeout(() => aviso(`${novos.size} ponto${novos.size > 1 ? 's novos' : ' novo'} no mapa (aro rosa). Veja na aba Meus.`), 900); }
-    carregarRotas().then(retomarRota);
+    carregarRotas().then(() => { retomarRota(); if (!soDoHash() && soPendente) verSo(soPendente); });
     window.MAPA_PRONTO = true; window.dispatchEvent(new Event('mapa-pronto'));
     pintarSync();
     if (!syncDoHash() && !importarDeTexto(location.hash)) abrirDoHash();
@@ -1318,6 +1319,13 @@
     tAviso = setTimeout(() => { a.hidden = true; }, 3200);
   }
 
+  // link #so-ID: mostra só aquela categoria
+  function verSo(id) { if (rota) sairDaRota(); if (atual) fecharCartao(); soCategoria(id); }
+  function soDoHash() {
+    const m = location.hash.match(/^#so-(\d+)$/);
+    if (!m || !catPorId.has(+m[1])) return false;
+    verSo(+m[1]); return true;
+  }
   function abrirDoHash() {
     const id = +location.hash.slice(1);
     if (id && porId.has(id)) abrir(id);
@@ -1496,7 +1504,7 @@
       aviso('Progresso apagado.');
     });
 
-    window.addEventListener('hashchange', () => { if (!syncDoHash()) abrirDoHash(); });
+    window.addEventListener('hashchange', () => { if (!syncDoHash() && !soDoHash()) abrirDoHash(); });
   }
 
   // trocou Xbox/PlayStation: redesenha o cartão aberto
