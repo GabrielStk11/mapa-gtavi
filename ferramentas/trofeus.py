@@ -86,5 +86,5 @@ t={'id':'trofeus','aba':'Troféus','titulo':'Troféus','resumo':'Os que faltam v
  'blocos':[{'tipo':'trofeus','id':'trofeus','itens':itens},{'tipo':'dicas','itens':[{'t':'Trapaça','txt':'Códigos de trapaça desligam os troféus e o save.'},{'t':'Salve antes','txt':'Use um slot novo antes do tanque, das joalherias e do Foco: se der errado, é só voltar.'}]}]}
 g['topicos']=[t]+[a for a in g['topicos'] if a['id']!='trofeus']
 json.dump(g,open(P+'guia.json','w'),ensure_ascii=False,indent=2)
-pr.pop('so',None);pr.update(versao=10,mostrar=[],marcados=[f'trofeus:{n}' for n in JA])
+pr.pop('so',None);pr.update(versao=pr['versao']+1,mostrar=[],marcados=[f'trofeus:{n}' for n in JA])
 json.dump(pr,open(P+'progresso.json','w'))

@@ -61,7 +61,7 @@ x['metas']={'g':{'27136':'30 das 40 corridas, 10 ouros dos 13 desafios e os 42 d
 x['cem']=sorted({*COR,29085,29142,*ACR,29011,29017,29061,29015,29028,91132,*CARTAS,*WA,91146,91117,29093,29120,91124,91125,91126,91119,29143,29183,*GANG,29022,29023,29024,29025,29026,29027})
 ids={c['id'] for c in d['categorias']+x['categorias']};assert set(x['cem'])<=ids
 # mínimos que os troféus já provam
-pr.update(versao=11,cem={'historia':1,'corridas':20,'notas':250000,'waink':2,'meditacao':5,'desafios':24,'cofres':5,'modelos':100})
+pr.update(versao=pr['versao']+1,cem={'historia':1,'corridas':20,'notas':250000,'waink':2,'meditacao':5,'desafios':24,'cofres':5,'modelos':100})
 json.dump(g,open(P+'guia.json','w'),ensure_ascii=False,indent=2)
 json.dump(x,open(P+'extras.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(pr,open(P+'progresso.json','w'))
