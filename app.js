@@ -105,7 +105,7 @@
   // ---------- dados ----------
   async function iniciar() {
     const r = await fetch('dados.json');
-    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); if (x.remover) { const rm = new Set(x.remover); D.locais = D.locais.filter((l) => !rm.has(l.id)); } if (x.grupos) D.grupos.push(...x.grupos); D.categorias.push(...x.categorias); D.locais.push(...x.locais); if (x.grupoDe) D.categorias.forEach((c) => { if (x.grupoDe[c.id]) c.g = x.grupoDe[c.id]; }); if (x.editar) D.locais.forEach((l) => { if (x.editar[l.id]) Object.assign(l, x.editar[l.id]); }); if (x.fuDe) D.locais.forEach((l) => { if (x.fuDe[l.id] && !l.f) l.fu = x.fuDe[l.id]; }); if (x.corDe) { D.locais.forEach((l) => { if (x.corDe[l.id]) l.cor = x.corDe[l.id]; }); D.locais.sort((a, b) => (a.cor ? 1 : 0) - (b.cor ? 1 : 0)); } } catch (e) { /* sem extras */ }
+    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); D.metas = x.metas; D.cem = x.cem || []; if (x.remover) { const rm = new Set(x.remover); D.locais = D.locais.filter((l) => !rm.has(l.id)); } if (x.grupos) D.grupos.push(...x.grupos); D.categorias.push(...x.categorias); D.locais.push(...x.locais); if (x.grupoDe) D.categorias.forEach((c) => { if (x.grupoDe[c.id]) c.g = x.grupoDe[c.id]; }); if (x.editar) D.locais.forEach((l) => { if (x.editar[l.id]) Object.assign(l, x.editar[l.id]); }); if (x.fuDe) D.locais.forEach((l) => { if (x.fuDe[l.id] && !l.f) l.fu = x.fuDe[l.id]; }); if (x.corDe) { D.locais.forEach((l) => { if (x.corDe[l.id]) l.cor = x.corDe[l.id]; }); D.locais.sort((a, b) => (a.cor ? 1 : 0) - (b.cor ? 1 : 0)); } } catch (e) { /* sem extras */ }
     D.secoes.forEach((s) => secaoPorId.set(s.id, s));
     D.grupos.forEach((g) => grupoPorId.set(g.id, g));
     document.documentElement.style.setProperty('--ic-cols', D.icones.colunas);
@@ -123,6 +123,8 @@
         (pr.desfeitos || []).forEach((id) => feitos.delete(id));
         // categorias que o Claude deixou visíveis nessa atualização (sai do modo "só esta categoria")
         if (pr.mostrar && pr.mostrar.length) { pr.mostrar.forEach((c) => ocultas.delete(c)); gravar(CHAVE_OCULTAS, [...ocultas]); so = null; gravar(CHAVE_SO, null); }
+        // contador dos 100%: nunca abaixa o que já estava
+        if (pr.cem) { const c = ler(P + 'cem', {}); Object.entries(pr.cem).forEach(([k, v]) => { c[k] = Math.max(c[k] || 0, v); }); gravar(P + 'cem', c); }
         // itens marcados do guia (troféus): mesma chave que o guia.js usa
         if (pr.marcados && pr.marcados.length) gravar(P + 'guia-feitos', [...new Set([...ler(P + 'guia-feitos', []), ...pr.marcados])]);
         if (pr.so && catPorId.has(pr.so)) soPendente = pr.so; // abre mostrando só esta categoria
@@ -134,7 +136,7 @@
     conferirNovidades();
     montarMapa();
     if (verBairros) desenharBairros();
-    if (so && !catPorId.has(so.c)) so = null;
+    if (so && !so.cem && !catPorId.has(so.c)) so = null;
     montarFiltros();
     pintarSo();
     atualizarProgresso();
@@ -363,9 +365,9 @@
         const cats = D.categorias.filter((c) => c.g === g.id).sort((a, b) => a.ordem - b.ordem);
         if (!cats.length) return;
         h += `<div class="grupo"><div class="grupo-cab"><h4>${esc(g.nome)}</h4>
-          <button class="grupo-alt" data-g="${g.id}"></button></div><div class="cats">`;
+          <button class="grupo-alt" data-g="${g.id}"></button></div>${metaTxt('g', g.id)}<div class="cats">`;
         cats.forEach((c) => {
-          h += `<button class="cat" data-c="${c.id}" aria-pressed="false">${ico(c)}<span class="cat-nome">${esc(c.nome)}</span><small></small></button>`;
+          h += `<button class="cat" data-c="${c.id}" aria-pressed="false">${ico(c)}<span class="cat-nome">${esc(c.nome)}${metaTxt('c', c.id)}</span><small></small></button>`;
         });
         h += '</div></div>';
       });
@@ -426,8 +428,10 @@
     pintarListaRotas();
   }
 
-  function linhaProg(attr, icone, nome, f, t) {
-    return `<button class="prog-c${f === t ? ' completo' : ''}${icone ? '' : ' sem-ico'}" ${attr}>${icone}<span>${esc(nome)}</span><b>${f}/${t}</b>
+  // aviso fixo de quanto basta para os 100% (extras.json: metas)
+  const metaTxt = (tipo, id) => { const m = D.metas && D.metas[tipo][id]; return m ? `<em class="meta">Pros 100%: ${esc(m)}</em>` : ''; };
+  function linhaProg(attr, icone, nome, f, t, meta = '') {
+    return `<button class="prog-c${f === t ? ' completo' : ''}${icone ? '' : ' sem-ico'}" ${attr}>${icone}<span>${esc(nome)}${meta}</span><b>${f}/${t}</b>
       <span class="barra"><i style="width:${t ? (f / t) * 100 : 0}%"></i></span></button>`;
   }
 
@@ -468,9 +472,9 @@
         cats.forEach((c) => {
           const ls = locaisPorCat.get(c.id), t = ls.length, f = ls.filter((l) => feitos.has(l.id)).length;
           gt += t; gf += f;
-          linhas += linhaProg(`data-so="${c.id}"`, ico(c), c.nome, f, t);
+          linhas += linhaProg(`data-so="${c.id}"`, ico(c), c.nome, f, t, metaTxt('c', c.id));
         });
-        h += `<section class="prog-g"><h3>${esc(g.nome)}<span>${gf}/${gt}</span></h3>${linhas}</section>`;
+        h += `<section class="prog-g"><h3>${esc(g.nome)}<span>${gf}/${gt}</span></h3>${metaTxt('g', g.id)}${linhas}</section>`;
       });
     });
     return h;
@@ -664,7 +668,7 @@
     salvarMeus(); l._m.setStyle(estilo(l)); pintarNota(); pintarMeus();
   }
   function salvarFiltro() {
-    const n = prompt('Nome deste filtro:', so ? catPorId.get(so.c).nome : 'Meu filtro ' + (filtrosSalvos.length + 1));
+    const n = prompt('Nome deste filtro:', so ? (so.cem ? 'Pros 100%' : catPorId.get(so.c).nome) : 'Meu filtro ' + (filtrosSalvos.length + 1));
     if (n === null) return;
     filtrosSalvos.push({ n: n.trim().slice(0, 40) || 'Filtro', o: [...ocultas], f: esconderFeitos });
     salvarMeus(); pintarMeus(); aviso('Filtro salvo.');
@@ -882,6 +886,16 @@
     else { fecharGaveta(); aviso(esconderFeitos ? 'Você já fez tudo desta categoria.' : 'Nada desta categoria no mapa.'); }
   }
 
+  // só as categorias que entram nos 100% (extras.json: cem)
+  function verCem() {
+    if (rota) sairDaRota();
+    if (atual) fecharCartao();
+    const antes = so ? so.antes : [...ocultas], cem = new Set(D.cem);
+    so = { cem: true, antes };
+    ocultas = new Set(D.categorias.filter((c) => !cem.has(c.id)).map((c) => c.id));
+    gravar(CHAVE_SO, so); mudouFiltro(); pintarSo(); fecharGaveta();
+  }
+
   function sairDoSo() {
     if (!so) return;
     ocultas = new Set(so.antes);
@@ -901,7 +915,7 @@
 
   function pintarSo() {
     $('#so-barra').hidden = !so;
-    if (so) $('#so-nome').textContent = 'Só: ' + catPorId.get(so.c).nome;
+    if (so) $('#so-nome').textContent = so.cem ? 'Só o que conta pros 100%' : 'Só: ' + catPorId.get(so.c).nome;
     if (atual) pintarBotaoSo();
   }
 
@@ -1361,7 +1375,7 @@
     $('#cartao-fotos').addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) abrirVisor(+b.dataset.foto); });
     $('#cartao-abas').addEventListener('click', (e) => { const b = e.target.closest('[data-aba]'); if (b && atual) { aba = +b.dataset.aba; pintarAbas(atual); } });
     $('#btn-visual').addEventListener('click', () => { if (atual) window.VISUAL.abrir({ ponto: atual.id, quem: atual.abas ? (aba ? 'J' : 'L') : null }); });
-    window.MAPA = { feito: (id) => feitos.has(id), alternar: (id) => { const l = porId.get(id); if (l) { alternarFeito(l); if (atual === l) pintarBotaoFeito(); } return feitos.has(id); }, so: verSo, rota: async (id) => { const r = (await carregarRotas()).find((x) => x.id === id); if (r) iniciarRota(r); }, mini, local: (id) => { const l = porId.get(id); return l ? { t: l.t, bairro: l.r ? D.regioes[l.r] : '' } : null; }, abrir: (id, w) => { abrir(id); if (atual && atual.abas && w === 'J') { aba = 1; pintarAbas(atual); } } };
+    window.MAPA = { feito: (id) => feitos.has(id), alternar: (id) => { const l = porId.get(id); if (l) { alternarFeito(l); if (atual === l) pintarBotaoFeito(); } return feitos.has(id); }, contar: (cats) => D.locais.filter((l) => cats.includes(l.c) && feitos.has(l.id)).length, conjuntos: (cats) => cats.filter((c) => { const ls = locaisPorCat.get(c); return ls.length && ls.every((l) => feitos.has(l.id)); }).length, so: verSo, soCem: verCem, rota: async (id) => { const r = (await carregarRotas()).find((x) => x.id === id); if (r) iniciarRota(r); }, mini, local: (id) => { const l = porId.get(id); return l ? { t: l.t, bairro: l.r ? D.regioes[l.r] : '' } : null; }, abrir: (id, w) => { abrir(id); if (atual && atual.abas && w === 'J') { aba = 1; pintarAbas(atual); } } };
     $('#visor-fechar').addEventListener('click', fecharVisor);
     $('#visor-fotos').addEventListener('click', (e) => { if (e.target === e.currentTarget) fecharVisor(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#visor').hidden) { e.stopImmediatePropagation(); fecharVisor(); } }, true);

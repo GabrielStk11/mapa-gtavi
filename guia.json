@@ -723,6 +723,438 @@
       ]
     },
     {
+      "id": "cem",
+      "aba": "100%",
+      "titulo": "O que falta pros 100%",
+      "credito": "Números do PowerPyx, conferidos em outros guias em 27/12/2026.",
+      "resumo": "O necessário pra cada coisa, já sem o que dá pra pular. O que você marca no mapa soma sozinho; o resto, ajuste no + e no −.",
+      "blocos": [
+        {
+          "tipo": "cem",
+          "grupos": [
+            [
+              "Exploração e atividades",
+              [
+                {
+                  "k": "corridas",
+                  "n": "Corridas únicas",
+                  "p": 30,
+                  "t": 40,
+                  "c": [
+                    29084,
+                    29086,
+                    29087,
+                    29088,
+                    29089,
+                    29090,
+                    29091
+                  ],
+                  "nota": "Repetir a mesma não conta."
+                },
+                {
+                  "k": "ouro-corrida",
+                  "n": "Ouro nos desafios de corrida",
+                  "p": 10,
+                  "t": 13,
+                  "c": [
+                    29085
+                  ],
+                  "nota": "Dá pra pular 3. O da Gellhorn Raceway é o mais difícil."
+                },
+                {
+                  "k": "drones",
+                  "n": "Corridas de drone",
+                  "p": 42,
+                  "t": 42,
+                  "c": [
+                    29142
+                  ],
+                  "nota": "Todas. Também dão o troféu Top Fun."
+                },
+                {
+                  "k": "acrobacias",
+                  "n": "Acrobacias",
+                  "p": 300,
+                  "t": 397,
+                  "c": [
+                    29019,
+                    29057,
+                    29059,
+                    29060
+                  ],
+                  "nota": "O troféu sai com 250."
+                },
+                {
+                  "k": "desafios",
+                  "n": "Desafios",
+                  "p": 70,
+                  "t": 80,
+                  "c": [],
+                  "nota": "Marque na aba Desafios. O troféu sai com 50."
+                },
+                {
+                  "k": "basquete",
+                  "n": "Cestas de basquete",
+                  "p": 90,
+                  "t": 100,
+                  "c": [
+                    29011
+                  ],
+                  "nota": "Cestas diferentes."
+                },
+                {
+                  "k": "tiro",
+                  "n": "Ouro no estande de tiro",
+                  "p": 42,
+                  "t": 42,
+                  "c": [],
+                  "nota": "Todos. Também dão o troféu O atirador."
+                },
+                {
+                  "k": "sinuca",
+                  "n": "Adversários de sinuca",
+                  "p": 5,
+                  "t": 7,
+                  "c": [],
+                  "nota": ""
+                },
+                {
+                  "k": "golfe",
+                  "n": "Minigolfe",
+                  "p": 2,
+                  "t": 3,
+                  "c": [
+                    29015
+                  ],
+                  "nota": "Golfe normal não conta."
+                },
+                {
+                  "k": "games",
+                  "n": "Videogames jogados",
+                  "p": 4,
+                  "t": 4,
+                  "c": [],
+                  "nota": "Basta abrir cada um. O troféu pede terminar um."
+                },
+                {
+                  "k": "bret",
+                  "n": "Baralhos do Bret",
+                  "p": 15,
+                  "t": 15,
+                  "c": [],
+                  "nota": "Todos, com o Jason."
+                },
+                {
+                  "k": "cartas",
+                  "n": "Coleções de cartas",
+                  "p": 15,
+                  "t": 18,
+                  "c": [],
+                  "nota": "Coleções inteiras. O troféu sai com 3.",
+                  "conj": [
+                    29112,
+                    29113,
+                    29114,
+                    91101,
+                    91102,
+                    91103,
+                    91104,
+                    91105,
+                    91106,
+                    91107,
+                    91108,
+                    91109,
+                    91110,
+                    91111,
+                    91112,
+                    91113,
+                    91114,
+                    91115
+                  ]
+                },
+                {
+                  "k": "waink",
+                  "n": "WAiNK escaneados",
+                  "p": 100,
+                  "t": 110,
+                  "c": [
+                    29065,
+                    29066,
+                    29067,
+                    91148,
+                    91149
+                  ],
+                  "nota": "O mesmo do troféu."
+                },
+                {
+                  "k": "sub",
+                  "n": "Descobertas subaquáticas",
+                  "p": 33,
+                  "t": 33,
+                  "c": [
+                    91146
+                  ],
+                  "nota": "Todas."
+                },
+                {
+                  "k": "kenton",
+                  "n": "Conjuntos do Kenton",
+                  "p": 5,
+                  "t": 7,
+                  "c": [],
+                  "nota": ""
+                },
+                {
+                  "k": "revistas",
+                  "n": "Revistas, livros e HQs",
+                  "p": 30,
+                  "t": 34,
+                  "c": [],
+                  "nota": ""
+                },
+                {
+                  "k": "meditacao",
+                  "n": "Meditações",
+                  "p": 15,
+                  "t": 18,
+                  "c": [],
+                  "nota": "**Mas o troféu pede as 18.** Cada ponto conta 2: Jason e Lucia."
+                },
+                {
+                  "k": "flamingos",
+                  "n": "Flamingos de cocaína",
+                  "p": 100,
+                  "t": 125,
+                  "c": [
+                    91119
+                  ],
+                  "nota": "Só os de bico preto e branco."
+                },
+                {
+                  "k": "playlists",
+                  "n": "Playlists únicas",
+                  "p": 2,
+                  "t": 2,
+                  "c": [],
+                  "nota": ""
+                },
+                {
+                  "k": "estilos",
+                  "n": "Estilos descobertos",
+                  "p": 70,
+                  "t": 79,
+                  "c": [],
+                  "nota": ""
+                }
+              ]
+            ],
+            [
+              "História e tarefas",
+              [
+                {
+                  "k": "historia",
+                  "n": "História",
+                  "p": 1,
+                  "t": 1,
+                  "c": [],
+                  "nota": "Feita! É metade dos 100%."
+                },
+                {
+                  "k": "tarefas",
+                  "n": "Tarefas opcionais",
+                  "p": 100,
+                  "t": 0,
+                  "c": [],
+                  "nota": "Missões secundárias, entregas, meditação, pesca e desconhecidos."
+                },
+                {
+                  "k": "gangue",
+                  "n": "Operações de gangue",
+                  "p": 39,
+                  "t": 39,
+                  "c": [
+                    29133,
+                    29134,
+                    29135,
+                    29136,
+                    29137,
+                    29138,
+                    29139,
+                    29140,
+                    29141
+                  ],
+                  "nota": "Todas. Precisa levar todos os itens-chave."
+                },
+                {
+                  "k": "bancos",
+                  "n": "Trabalhos em banco",
+                  "p": 22,
+                  "t": 22,
+                  "c": [
+                    29022,
+                    29023
+                  ],
+                  "nota": "Todos, com caixas e cofre."
+                },
+                {
+                  "k": "payday",
+                  "n": "Payday Loans",
+                  "p": 7,
+                  "t": 7,
+                  "c": [
+                    29024
+                  ],
+                  "nota": "Todas: balcão e cofre dos fundos."
+                },
+                {
+                  "k": "smash",
+                  "n": "Joalherias e penhores",
+                  "p": 34,
+                  "t": 35,
+                  "c": [
+                    29025,
+                    29026,
+                    29027
+                  ],
+                  "nota": "Leve o cofre dos fundos também."
+                },
+                {
+                  "k": "lojas",
+                  "n": "Assaltos a loja",
+                  "p": 50,
+                  "t": 91,
+                  "c": [
+                    29051,
+                    29052,
+                    29054
+                  ],
+                  "nota": "Conveniência, bebidas ou fast food."
+                },
+                {
+                  "k": "cofres",
+                  "n": "Cofres grandes de banco",
+                  "p": 8,
+                  "t": 8,
+                  "c": [],
+                  "nota": ""
+                },
+                {
+                  "k": "drogas",
+                  "n": "Drogas vendidas",
+                  "p": 100000,
+                  "t": 0,
+                  "c": [],
+                  "nota": "Ao receptador. O que está guardado não conta.",
+                  "u": "$"
+                },
+                {
+                  "k": "joias",
+                  "n": "Joias vendidas",
+                  "p": 100000,
+                  "t": 0,
+                  "c": [],
+                  "nota": "",
+                  "u": "$"
+                },
+                {
+                  "k": "notas",
+                  "n": "Notas marcadas vendidas",
+                  "p": 250000,
+                  "t": 0,
+                  "c": [],
+                  "nota": "É o mesmo do troféu Lavou, tá novo.",
+                  "u": "$"
+                },
+                {
+                  "k": "carros",
+                  "n": "Carros vendidos",
+                  "p": 200000,
+                  "t": 0,
+                  "c": [],
+                  "nota": "O Randy paga mais.",
+                  "u": "$"
+                }
+              ]
+            ],
+            [
+              "Descobertas",
+              [
+                {
+                  "k": "modelos",
+                  "n": "Modelos de carro escaneados",
+                  "p": 200,
+                  "t": 277,
+                  "c": [],
+                  "nota": "Pelo WAiNK. Os “de destaque” não contam."
+                },
+                {
+                  "k": "armas",
+                  "n": "Armas padrão achadas",
+                  "p": 50,
+                  "t": 66,
+                  "c": [],
+                  "nota": ""
+                },
+                {
+                  "k": "animais",
+                  "n": "Animais estudados",
+                  "p": 100,
+                  "t": 255,
+                  "c": [],
+                  "nota": "Basta olhar com o binóculo."
+                }
+              ]
+            ]
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Flamingos",
+              "txt": "Só contam os de **bico preto e branco**. Os de bico amarelo e preto são enfeite."
+            },
+            {
+              "t": "Carros",
+              "txt": "Só os 277 modelos base contam. Os 280 “de destaque” não."
+            },
+            {
+              "t": "Basquete",
+              "txt": "São 90 cestas **diferentes**. Acertar 90 vezes na mesma não conta."
+            },
+            {
+              "t": "Golfe",
+              "txt": "Só o minigolfe conta (2 de 3). Os 2 campos normais não."
+            },
+            {
+              "t": "Videogames",
+              "txt": "Basta abrir cada jogo e sair. O troféu Stick Fiddler é que pede terminar um."
+            },
+            {
+              "t": "Meditação",
+              "txt": "Meditar no mesmo ponto com Jason e com Lucia conta 2."
+            },
+            {
+              "t": "Estande de tiro",
+              "txt": "Precisa pagar o passe de $5 em cada estande."
+            },
+            {
+              "t": "Animais",
+              "txt": "Basta estudar com o binóculo, sem caçar (menos nas missões do Bret)."
+            },
+            {
+              "t": "Estranhos e Malucos",
+              "txt": "Não têm linha própria: contam só como tarefas opcionais."
+            },
+            {
+              "t": "Perdeu algo de gangue ou banco?",
+              "txt": "Operações e bancos voltam depois de um tempo, então dá para pegar o que faltou."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "melhorias",
       "aba": "Melhorias",
       "titulo": "Melhorias permanentes",
@@ -2151,233 +2583,27 @@
       ]
     },
     {
-      "id": "cem",
-      "aba": "100%",
-      "titulo": "Checklist dos 100%",
-      "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
-      "resumo": "A lista aparece depois da história em Progresso > Estatísticas > 100%. Quase nada exige tudo: veja quanto precisa de cada coisa. Nada é perdível para os 100%.",
-      "blocos": [
-        {
-          "tipo": "titulo",
-          "txt": "História e tarefas"
-        },
-        {
-          "tipo": "tabela",
-          "itens": [
-            [
-              "História",
-              "Terminar"
-            ],
-            [
-              "Tarefas opcionais",
-              "100"
-            ],
-            [
-              "Operações de gangue",
-              "39 de 39"
-            ],
-            [
-              "Trabalhos em banco",
-              "22 de 22 (14 pequenos, 8 grandes)"
-            ],
-            [
-              "Payday Loans",
-              "7 de 7"
-            ],
-            [
-              "Smash ’n’ Grab",
-              "34 de 35"
-            ],
-            [
-              "Assaltos a loja",
-              "50 de 91"
-            ],
-            [
-              "Cofres grandes de banco",
-              "8 de 8"
-            ],
-            [
-              "Drogas vendidas ao receptador",
-              "$100.000"
-            ],
-            [
-              "Joias vendidas",
-              "$100.000"
-            ],
-            [
-              "Notas marcadas vendidas",
-              "$250.000"
-            ],
-            [
-              "Carros vendidos",
-              "$200.000"
-            ]
-          ]
-        },
-        {
-          "tipo": "titulo",
-          "txt": "Exploração e atividades"
-        },
-        {
-          "tipo": "tabela",
-          "itens": [
-            [
-              "Conjuntos do Kenton",
-              "5 de 7"
-            ],
-            [
-              "Coleções de cartas",
-              "15 de 18"
-            ],
-            [
-              "WAiNK escaneados",
-              "100 de 108"
-            ],
-            [
-              "Descobertas subaquáticas",
-              "33 de 33"
-            ],
-            [
-              "Revistas, livros e HQs",
-              "30 de 34 (27 + 7 trocas de livro)"
-            ],
-            [
-              "Pontos de meditação",
-              "15 de 18"
-            ],
-            [
-              "Flamingos de cocaína",
-              "100 de 125"
-            ],
-            [
-              "Playlists únicas",
-              "2 de 2"
-            ],
-            [
-              "Estilos",
-              "70 de 79"
-            ],
-            [
-              "Corridas únicas",
-              "30 de 40"
-            ],
-            [
-              "Ouro nos desafios de corrida",
-              "10 de 13"
-            ],
-            [
-              "Ouro no estande de tiro",
-              "42 de 42"
-            ],
-            [
-              "Videogames",
-              "4 de 4"
-            ],
-            [
-              "Adversários de sinuca",
-              "5 de 7"
-            ],
-            [
-              "Minigolfe",
-              "2 de 3"
-            ],
-            [
-              "Cestas de basquete",
-              "90 de 100"
-            ],
-            [
-              "Corridas de drone",
-              "42 de 42"
-            ],
-            [
-              "Acrobacias",
-              "300 de 397"
-            ],
-            [
-              "Desafios",
-              "70 de 80"
-            ],
-            [
-              "Baralhos de alvo do Bret",
-              "15 de 15"
-            ]
-          ]
-        },
-        {
-          "tipo": "titulo",
-          "txt": "Descobertas"
-        },
-        {
-          "tipo": "tabela",
-          "itens": [
-            [
-              "Carros base escaneados",
-              "200 de 277"
-            ],
-            [
-              "Armas padrão achadas",
-              "50 de 66"
-            ],
-            [
-              "Animais estudados",
-              "100 de 255"
-            ]
-          ]
-        },
-        {
-          "tipo": "dicas",
-          "itens": [
-            {
-              "t": "Flamingos",
-              "txt": "Só contam os de **bico preto e branco**. Os de bico amarelo e preto são enfeite."
-            },
-            {
-              "t": "Carros",
-              "txt": "Só os 277 modelos base contam. Os 280 “de destaque” não."
-            },
-            {
-              "t": "Basquete",
-              "txt": "São 90 cestas **diferentes**. Acertar 90 vezes na mesma não conta."
-            },
-            {
-              "t": "Golfe",
-              "txt": "Só o minigolfe conta (2 de 3). Os 2 campos normais não."
-            },
-            {
-              "t": "Videogames",
-              "txt": "Basta abrir cada jogo e sair. O troféu Stick Fiddler é que pede terminar um."
-            },
-            {
-              "t": "Meditação",
-              "txt": "Meditar no mesmo ponto com Jason e com Lucia conta 2."
-            },
-            {
-              "t": "Estande de tiro",
-              "txt": "Precisa pagar o passe de $5 em cada estande."
-            },
-            {
-              "t": "Animais",
-              "txt": "Basta estudar com o binóculo, sem caçar (menos nas missões do Bret)."
-            },
-            {
-              "t": "Estranhos e Malucos",
-              "txt": "Não têm linha própria: contam só como tarefas opcionais."
-            },
-            {
-              "t": "Perdeu algo de gangue ou banco?",
-              "txt": "Operações e bancos voltam depois de um tempo, então dá para pegar o que faltou."
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "desafios",
       "aba": "Desafios",
       "titulo": "Desafios (80)",
       "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
-      "resumo": "8 categorias com 10 desafios cada, todos liberados desde o começo. Marque aqui o que já fez.",
+      "resumo": "São 80: 50 dão o troféu e **70 fecham os 100%**, então dá pra pular 10. Marque aqui o que já fez.",
       "blocos": [
+        {
+          "tipo": "soma",
+          "pre": "des-",
+          "total": 80,
+          "metas": [
+            [
+              50,
+              "troféu"
+            ],
+            [
+              70,
+              "100%"
+            ]
+          ]
+        },
         {
           "tipo": "checks",
           "id": "des-combate",
@@ -2722,11 +2948,11 @@
             },
             {
               "t": "Sequência de vitórias",
-              "txt": "1º lugar em 3 corridas usando um muscle, um esportivo e um superesportivo."
+              "txt": "**Corrida.** 1º lugar em 3 corridas: uma com muscle, uma com esportivo e uma com superesportivo."
             },
             {
               "t": "Acelerado",
-              "txt": "Mais de 100 mph (160 km/h) por 2 min."
+              "txt": "Ficar acima de 100 mph (160 km/h) por 2 milhas (uns 3 km)."
             },
             {
               "t": "Salto na ponte",
@@ -2746,7 +2972,7 @@
             },
             {
               "t": "Rali",
-              "txt": "3 vitórias seguidas num dia: Thrillbilly Mud Club, Gellhorn Raceway e Boone Speedway, sem desistir nem reiniciar."
+              "txt": "**Corrida.** 3 vitórias seguidas no mesmo dia do jogo, uma em cada: Thrillbilly Mud Club, Gellhorn Raceway e Boone Speedway. Sem desistir nem reiniciar."
             },
             {
               "t": "Salto no trem",

@@ -31,10 +31,27 @@
     return carregando;
   }
 
+  const CHAVE_CEM = CHAVE.replace('guia-aba', 'cem');
+  const lerCem = () => { try { return JSON.parse(localStorage.getItem(CHAVE_CEM) || '{}'); } catch { return {}; } };
+  const contaPre = (pre) => [...marcados].filter((k) => k.startsWith(pre)).length;
+  const autoCem = (i) => { const M = window.MAPA_PRONTO && window.MAPA; return i.k === 'desafios' ? contaPre('des-') : !M ? 0 : i.conj ? M.conjuntos(i.conj) : i.c.length ? M.contar(i.c) : 0; };
+  const valorCem = (i) => Math.max(lerCem()[i.k] || 0, autoCem(i));
+  const fmtN = (n, u) => (u || '') + n.toLocaleString('pt-BR');
+  function mudarCem(k, passo) {
+    const i = dados.topicos.find((t) => t.id === 'cem').blocos[0].grupos.flatMap((g) => g[1]).find((x) => x.k === k), auto = autoCem(i);
+    let v = valorCem(i);
+    if (passo) v += passo * (i.u ? 10000 : 1);
+    else { const s = prompt(`${i.n}: quanto você já tem?`, v); if (s === null) return; v = parseInt(s.replace(/\D/g, ''), 10); if (Number.isNaN(v)) return; }
+    if (v < auto) { alert(`Você tem ${auto} marcados no ${k === 'desafios' ? 'guia' : 'mapa'}. Para baixar, desmarque lá.`); v = auto; }
+    const c = lerCem(); c[k] = Math.max(0, i.t ? Math.min(i.t, v) : v);
+    try { localStorage.setItem(CHAVE_CEM, JSON.stringify(c)); } catch { /* sem armazenamento */ }
+    repintar();
+  }
   let verTrofeus = 'faltam';
   const GRAU = { platina: 'Platina', ouro: 'Ouro', prata: 'Prata', bronze: 'Bronze' };
   const RITMO = { rapido: 'Rápidos', medio: 'Médios', longo: 'Longos', solto: 'Outros' };
   const lerMarcados = () => { try { marcados = new Set(JSON.parse(localStorage.getItem(CHAVE_CHECK) || '[]')); } catch { /* sem armazenamento */ } };
+  const BLOCOS_SOMA = () => R.soma(dados.topicos.find((t) => t.id === 'desafios').blocos.find((b) => b.tipo === 'soma'));
   function repintar() { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; }
   // símbolos dos atributos
   const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -109,6 +126,22 @@
           <span><strong>${fmtB(i.t)}</strong> ${fmtB(i.txt)}</span></label></li>`;
       }).join('')}</ul>${nota(b.nota)}`;
     },
+
+    // contador dos 100%: vale o maior entre o que ele pôs à mão e o que está marcado no mapa
+    cem: (b) => {
+      let ok = 0, tot = 0;
+      const corpo = b.grupos.map(([nome, itens]) => {
+        const ls = itens.map((i) => { const v = valorCem(i), f = v >= i.p; tot++; if (f) ok++; return { i, v, f }; }).sort((x, y) => x.f - y.f);
+        return `<h3 class="g-secao">${esc(nome)}</h3><div class="g-cem">${ls.map(({ i, v, f }) => `
+          <div class="g-cem-l${f ? ' ok' : ''}"><div class="g-cem-t"><strong>${esc(i.n)}</strong><small>${f ? 'Pronto pros 100%' : `Faltam ${fmtN(i.p - v, i.u)}`}${i.t > i.p ? ` · pode pular ${i.t - i.p}` : ''}</small></div>
+            <div class="g-cem-c"><button data-cem="${i.k}" data-d="-1" aria-label="Tirar de ${esc(i.n)}">−</button><button class="g-cem-v" data-cem="${i.k}" data-d="0" aria-label="Digitar ${esc(i.n)}"><b>${fmtN(v, i.u)}</b><span>de ${fmtN(i.p, i.u)}</span></button><button data-cem="${i.k}" data-d="1" aria-label="Somar em ${esc(i.n)}">+</button></div>
+            <span class="g-trilho" aria-hidden="true"><span style="width:${Math.min(100, v / i.p * 100)}%"></span></span>
+            ${i.nota && !f ? `<p>${fmtB(i.nota)}</p>` : ''}</div>`).join('')}</div>`;
+      }).join('');
+      return `<div class="g-tro-placar"><p><b>${ok}</b> de ${tot} exigências prontas</p><div class="g-trilho"><span style="width:${ok / tot * 100}%"></span></div><div class="g-mel-acoes"><button class="btn btn-2" data-cem-mapa>Ver no mapa só o que conta</button></div></div>${corpo}`;
+    },
+
+    soma: (b) => { const n = contaPre(b.pre); return `<div class="g-tro-placar" data-soma><p><b>${n}</b> de ${b.total} marcados</p><div class="g-trilho"><span style="width:${n / b.total * 100}%"></span></div><p class="g-sub">${b.metas.map(([m, t]) => (n >= m ? `${t}: pronto` : `Faltam ${m - n} pro ${t}`)).join(' · ')}</p></div>`; },
 
     trofeus: (b) => {
       const tem = (i) => marcados.has(`${b.id}:${i.n}`), f = b.itens.filter(tem).length;
@@ -223,6 +256,9 @@
       if (b) mostrar(b.dataset.t);
     });
     $('#guia-corpo').addEventListener('click', (e) => {
+      const cem = e.target.closest('[data-cem]');
+      if (cem) { mudarCem(cem.dataset.cem, +cem.dataset.d); return; }
+      if (e.target.closest('[data-cem-mapa]') && window.MAPA_PRONTO) { fechar(); window.MAPA.soCem(); return; }
       const ver = e.target.closest('[data-tro-ver]');
       if (ver) { verTrofeus = ver.dataset.troVer; repintar(); return; }
       const vai = e.target.closest('[data-tro-ir]');
@@ -251,6 +287,8 @@
       if (!k) return;
       if (e.target.checked) marcados.add(k); else marcados.delete(k);
       salvarMarcados();
+      const soma = document.querySelector('[data-soma]');
+      if (soma) soma.outerHTML = BLOCOS_SOMA();
       const id = k.slice(0, k.lastIndexOf(':'));
       const conta = document.querySelector(`[data-conta="${id}"]`);
       if (conta) {
@@ -272,7 +310,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !$('#guia').hidden) { e.stopImmediatePropagation(); fechar(); }
     }, true);
-    if (location.hash === '#trofeus') { atual = 'trofeus'; abrir(); } else if (location.hash === '#guia') abrir();
+    if (/^#(trofeus|cem|desafios)$/.test(location.hash)) { atual = location.hash.slice(1); abrir(); } else if (location.hash === '#guia') abrir();
   }
 
   window.addEventListener('botoes', () => { if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
