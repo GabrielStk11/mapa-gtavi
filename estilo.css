@@ -475,3 +475,35 @@ body:has(#visual:not([hidden])) .instalar{display:none}
 .g-mel.feito{border-color:var(--verde)}
 @media(min-width:800px){.g-mels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .g-mel .spoiler:not(.visto)::before{content:"SPOILER"}
+
+/* guia: troféus */
+.g-tro-placar{margin:0 0 6px;padding:14px;border-radius:16px;background:var(--superficie)}
+.g-tro-placar p{margin:0 0 8px;font-size:16px}
+.g-tro-placar p b{font-family:var(--titulo);font-size:30px;line-height:1;color:var(--ambar,#FFB03B)}
+.g-tro-filtro{display:flex;gap:6px;margin-top:12px}
+.g-tro-filtro button{flex:1;min-height:44px;border:1px solid var(--linha);border-radius:12px;background:transparent;color:var(--texto);font:inherit;font-size:14px;font-weight:600}
+.g-tro-filtro button[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.g-tros{display:grid;gap:14px}
+.g-tros .g-secao{margin:12px 0 0}
+.g-tro{--c:#D08A5B;padding:16px;border-radius:16px;background:#0A0E24;border:1px solid var(--linha)}
+.g-tro.prata{--c:#C9D3E6}.g-tro.ouro{--c:#FFC94D}.g-tro.platina{--c:#8FD3FF}
+.g-tro-cab{display:flex;gap:12px;align-items:center}
+.g-tro-cab svg{width:34px;height:34px;flex:none;fill:var(--c)}
+.g-tro-cab h4{margin:0;font-family:var(--titulo);font-weight:800;font-size:25px;line-height:1.05}
+.g-tro-cab p{margin:3px 0 0;font-size:13px;color:var(--c)}
+.g-tro-req{margin:10px 0 0;color:var(--texto-2)}
+.g-tro-prog{margin:8px 0 0;font-size:14.5px}
+.g-tro-prog b{color:var(--c)}
+.g-tro ol{list-style:none;margin:10px 0 0;padding:2px 12px;border-radius:12px;background:var(--superficie);counter-reset:m}
+.g-tro ol li{counter-increment:m;display:flex;gap:10px;padding:9px 0;font-size:14.5px;line-height:1.4}
+.g-tro ol li+li{border-top:1px solid var(--linha)}
+.g-tro ol li>span{min-width:0}
+.g-tro ol li::before{content:counter(m);flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#0A0E24;font-weight:800;font-size:13px}
+.g-tro.feito{border-color:var(--verde)}
+.g-tro .g-nota{margin-top:10px}
+.abas{overflow-x:auto;scrollbar-width:none}
+.aba{flex:1 0 auto;padding:0 8px}
+.abas{flex:none}
+.g-tro .g-mel-feito[aria-pressed=false]{flex:1 1 100%;background:transparent;border:1px solid var(--verde);color:var(--verde)}
+.g-tro-req{line-height:1.4}
+@media(max-width:480px){.abas{gap:3px;padding:0 10px 8px}.aba{padding:0 5px;font-size:12.5px}}

@@ -31,14 +31,20 @@
     return carregando;
   }
 
+  let verTrofeus = 'faltam';
+  const GRAU = { platina: 'Platina', ouro: 'Ouro', prata: 'Prata', bronze: 'Bronze' };
+  const RITMO = { rapido: 'Rápidos', medio: 'Médios', longo: 'Longos', solto: 'Outros' };
+  const lerMarcados = () => { try { marcados = new Set(JSON.parse(localStorage.getItem(CHAVE_CHECK) || '[]')); } catch { /* sem armazenamento */ } };
+  function repintar() { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; }
   // símbolos dos atributos
   const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ATR = {
     vida: svg('<path d="M12 21 3.6 12.6a5.4 5.4 0 0 1 7.6-7.7l.8.8.8-.8a5.4 5.4 0 0 1 7.6 7.7z"/>'),
     folego: svg('<path d="M13.5 2 4.5 13.5H11L9.8 22l9.7-12H13z"/>'),
-    foco: svg('<path fill-rule="evenodd" d="M12 5C6.5 5 2.6 9.300 1.500 12c1.100 2.700 5 7 10.500 7s9.400-4.300 10.500-7C21.400 9.300 17.500 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>'),
+    foco: svg('<path fill-rule="evenodd" d="M12 5C6.5 5 2.6 9.300 1.5 12c1.100 2.700 5 7 10.5 7s9.400-4.300 10.500-7C21.400 9.300 17.5 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>'),
     forca: svg('<path d="M2 10h2V7h3v4h10V7h3v3h2v4h-2v3h-3v-4H7v4H4v-3H2z"/>'),
-    todos: svg('<path d="m12 2 2.900 6.600 7.100.700-5.400 4.700 1.600 7L12 17.300 5.800 21l1.600-7L2 9.300l7.100-.7z"/>'),
+    trofeu: svg('<path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5.5 5.5 0 0 1 13 15.4V18h4v3H7v-3h4v-2.6A5.5 5.5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.800A3 3 0 0 0 19 8V7z"/>'),
+    todos: svg('<path d="m12 2 2.900 6.6 7.100.700-5.400 4.700 1.6 7L12 17.300 5.800 21l1.600-7L2 9.300l7.100-.7z"/>'),
   };
 
   // ---------- blocos ----------
@@ -102,6 +108,28 @@
         return `<li><label><input type="checkbox" data-k="${esc(k)}"${marcados.has(k) ? ' checked' : ''}>
           <span><strong>${fmtB(i.t)}</strong> ${fmtB(i.txt)}</span></label></li>`;
       }).join('')}</ul>${nota(b.nota)}`;
+    },
+
+    trofeus: (b) => {
+      const tem = (i) => marcados.has(`${b.id}:${i.n}`), f = b.itens.filter(tem).length;
+      const lista = b.itens.filter((i) => (verTrofeus === 'todos' ? true : verTrofeus === 'feitos' ? tem(i) : !tem(i)));
+      let ritmo = '';
+      const cartao = (i) => {
+        const ok = tem(i), k = `${b.id}:${i.n}`;
+        let cab = '';
+        if (verTrofeus === 'faltam' && (i.r || 'solto') !== ritmo) { ritmo = i.r || 'solto'; cab = `<h3 class="g-secao">${RITMO[ritmo]}</h3>`; }
+        return `${cab}<article class="g-tro ${i.g}${ok ? ' feito' : ''}">
+          <div class="g-tro-cab">${ATR.trofeu}<div><h4>${fmtB(i.t)}</h4><p>${GRAU[i.g]} · ${esc(i.en)}</p></div></div>
+          <p class="g-tro-req">${fmtB(i.req)}</p>
+          ${!ok && i.p ? `<p class="g-tro-prog">Você está em <b>${fmtB(i.p)}</b></p>` : ''}
+          ${i.passos && !ok ? `<ol>${i.passos.map((p) => `<li><span>${fmtB(p)}</span></li>`).join('')}</ol>${nota(i.nota)}` : ''}
+          <div class="g-mel-acoes">${ok ? '' : (i.b || []).map(([t, v]) => `<button class="btn btn-2" data-tro-ir="${esc(v)}">${esc(t)}</button>`).join('')}
+            <button class="btn g-mel-feito" data-tro="${esc(k)}" aria-pressed="${ok}">${ok ? 'Conquistado ✓' : 'Já peguei'}</button></div>
+        </article>`;
+      };
+      return `<div class="g-tro-placar"><p><b>${f}</b> de ${b.itens.length} troféus</p><div class="g-trilho"><span style="width:${f / b.itens.length * 100}%"></span></div>
+        <div class="g-tro-filtro" role="group" aria-label="Mostrar">${[['faltam', `Faltam ${b.itens.length - f}`], ['feitos', `Já tenho ${f}`], ['todos', 'Todos']].map(([v, t]) => `<button data-tro-ver="${v}" aria-pressed="${verTrofeus === v}">${t}</button>`).join('')}</div></div>
+      <div class="g-tros">${lista.map(cartao).join('') || '<p class="g-resumo">Nada por aqui.</p>'}</div>`;
     },
 
     passos: (b) => `<ol class="g-passos">${b.itens.map((i) => `
@@ -195,6 +223,20 @@
       if (b) mostrar(b.dataset.t);
     });
     $('#guia-corpo').addEventListener('click', (e) => {
+      const ver = e.target.closest('[data-tro-ver]');
+      if (ver) { verTrofeus = ver.dataset.troVer; repintar(); return; }
+      const vai = e.target.closest('[data-tro-ir]');
+      if (vai && window.MAPA_PRONTO) {
+        const v = vai.dataset.troIr; fechar();
+        if (v.startsWith('so:')) window.MAPA.so(+v.slice(3)); else if (v.startsWith('rota:')) window.MAPA.rota(v.slice(5)); else window.MAPA.abrir(+v);
+        return;
+      }
+      const tro = e.target.closest('[data-tro]');
+      if (tro) {
+        const k = tro.dataset.tro, nome = tro.closest('.g-tro').querySelector('h4').textContent;
+        if (marcados.has(k)) { if (!confirm(`Desmarcar o troféu "${nome}"?`)) return; marcados.delete(k); } else marcados.add(k);
+        salvarMarcados(); repintar(); return;
+      }
       const ir = e.target.closest('[data-ir]');
       if (ir) { fechar(); window.MAPA.abrir(+ir.dataset.ir); return; }
       const m = e.target.closest('[data-mel]');
@@ -230,12 +272,14 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !$('#guia').hidden) { e.stopImmediatePropagation(); fechar(); }
     }, true);
-    if (location.hash === '#guia') abrir();
+    if (location.hash === '#trofeus') { atual = 'trofeus'; abrir(); } else if (location.hash === '#guia') abrir();
   }
 
   window.addEventListener('botoes', () => { if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
   // guia aberto antes de o mapa carregar: refaz para entrar minimapa e o que já foi feito
-  window.addEventListener('mapa-pronto', () => { if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
+  window.addEventListener('mapa-pronto', () => { lerMarcados(); if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
+
+  window.GUIA = { abrir: async (id) => { atual = id || atual; await abrir(); } };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar);
   else ligar();

@@ -2,6 +2,763 @@
   "credito": "Guia feito por King0fCrowes (via BattlefieldNET), traduzido para uso pessoal. Informações de PC Gamer, GamesRadar, IGN, GameSpot, GTABase e outros sites, de novembro de 2026. Onde as fontes discordam, está avisado.",
   "topicos": [
     {
+      "id": "trofeus",
+      "aba": "Troféus",
+      "titulo": "Troféus",
+      "resumo": "Os que faltam vêm primeiro, dos mais rápidos pros mais longos. Nenhum é perdível.",
+      "credito": "Dicas do PowerPyx e de outros guias, conferidas em 27/12/2026. O progresso mostrado é o do seu vídeo desse dia.",
+      "blocos": [
+        {
+          "tipo": "trofeus",
+          "id": "trofeus",
+          "itens": [
+            {
+              "n": 43,
+              "t": "No início...",
+              "en": "In The Beginning…",
+              "g": "bronze",
+              "req": "Tomar um coquetel com vista em Ocean Beach.",
+              "r": "rapido",
+              "passos": [
+                "Suba de elevador no Ocean View, em Ocean Beach, até o Rooftop Bar.",
+                "Compre um **Apple Martini** ($10).",
+                "Beba em pé, do lado do balcão."
+              ],
+              "b": [
+                [
+                  "Rooftop Bar",
+                  "1091486"
+                ]
+              ]
+            },
+            {
+              "n": 50,
+              "t": "Strike",
+              "en": "Ten Pin",
+              "g": "bronze",
+              "req": "Derrubar 10 pessoas com golpes passando de moto ou bicicleta.",
+              "r": "rapido",
+              "passos": [
+                "Pegue uma moto ou bicicleta e vá pra areia de Vice Beach, de dia.",
+                "Passe devagar perto das pessoas, mire com o analógico e chute com [X].",
+                "Acerte **10 em 60 segundos**."
+              ],
+              "b": [
+                [
+                  "Vice Beach",
+                  "9000538"
+                ]
+              ]
+            },
+            {
+              "n": 44,
+              "t": "Infração capital",
+              "en": "Capital Offense",
+              "g": "bronze",
+              "req": "Sair de uma concessionária quebrando tudo.",
+              "r": "rapido",
+              "passos": [
+                "Vá ao showroom da Sunrise Premium Autos, no Southside.",
+                "Clone a chave do **Banshee azul** com o Key Cloner. Só vale esse.",
+                "Saia de carro **pela vitrine** e continue descendo a rua: o troféu demora um pouquinho."
+              ],
+              "b": [
+                [
+                  "Showroom",
+                  "1091167"
+                ]
+              ]
+            },
+            {
+              "n": 45,
+              "t": "Bora pro boliche",
+              "en": "Let’s Go Bowling",
+              "g": "bronze",
+              "req": "Fazer tudo na pista de boliche da Kolt & Associates.",
+              "r": "rapido",
+              "passos": [
+                "Invada o Kingpin Bowling, em Port Gellhorn.",
+                "Pegue os 3 itens: relógio de luxo (escritório sudeste), escopeta única (mesa a nordeste) e o cofre (corredor nordeste, código **0300**).",
+                "Fuja da polícia. Dá pra pegar os itens em mais de uma visita."
+              ],
+              "b": [
+                [
+                  "Kingpin Bowling",
+                  "1091956"
+                ]
+              ]
+            },
+            {
+              "n": 37,
+              "t": "Tanquinho invejável",
+              "en": "Challenging Tank",
+              "g": "bronze",
+              "req": "Roubar um tanque Rhino.",
+              "r": "rapido",
+              "passos": [
+                "Salve antes. Vá à Mile Zero Air Station, a base militar na ilha do sudoeste.",
+                "Entre pelo portão ou voe pela rampa perto da entrada sudeste.",
+                "Pegue um **Rhino** na parte sul e atire nos inimigos até o troféu sair."
+              ],
+              "b": [
+                [
+                  "Rampa da base",
+                  "1089704"
+                ]
+              ]
+            },
+            {
+              "n": 53,
+              "t": "Tudo reservado",
+              "en": "Little Boxes",
+              "g": "bronze",
+              "req": "Comprar todas as garagens.",
+              "r": "rapido",
+              "p": "87%: falta 1 garagem",
+              "passos": [
+                "Abra o **Vice City Real Estate** no celular.",
+                "Compre a garagem que ainda aparece à venda. São 8 no total."
+              ],
+              "b": [
+                [
+                  "Ver garagens",
+                  "so:29062"
+                ]
+              ]
+            },
+            {
+              "n": 49,
+              "t": "A verdade está lá fora",
+              "en": "The Truth Is Out There",
+              "g": "bronze",
+              "req": "Encontrar o OVNI.",
+              "r": "rapido",
+              "passos": [
+                "Vá **sozinho** à estrada a noroeste do Starlet Motel, depois das **2h**.",
+                "Ache o carro com as luzes piscando. Não tem? Saia de perto e volte.",
+                "Siga a trilha, ajude a mulher e leve ela de volta ao carro."
+              ],
+              "b": [
+                [
+                  "Local do OVNI",
+                  "9001199"
+                ]
+              ],
+              "nota": "Aproveite: é o começo da missão que dá Vida, Fôlego e Foco permanentes. Veja na aba Melhorias."
+            },
+            {
+              "n": 19,
+              "t": "Pega na minha vara",
+              "en": "Baited My Tackle",
+              "g": "bronze",
+              "req": "Derrotar o Cal num desafio de pesca.",
+              "r": "rapido",
+              "passos": [
+                "O Cal manda mensagem depois da missão do Capítulo 1 em que você conhece ele.",
+                "Vá até o ícone roxo de pesca, a oeste de Key Lento.",
+                "Vença ele no desafio de pesca."
+              ],
+              "b": []
+            },
+            {
+              "n": 35,
+              "t": "Pontaria focada",
+              "en": "Gunslinger",
+              "g": "bronze",
+              "req": "Matar 5 inimigos num único uso do Foco de Combate.",
+              "r": "rapido",
+              "passos": [
+                "Encha o Foco antes (comida, bebida ou banho). Leve adrenalina e uma **escopeta**.",
+                "Vá à Irons Building Supply, em Ambrosia, e suba no telhado: os motoqueiros se juntam bem colados.",
+                "Mire, ligue o Foco com [LS] + [RS] e derrube **5** antes de acabar."
+              ],
+              "b": [
+                [
+                  "Irons Building Supply",
+                  "1091965"
+                ]
+              ],
+              "nota": "Polícia, soldado e civil não contam. Salve antes: eles demoram a voltar."
+            },
+            {
+              "n": 33,
+              "t": "Banho de loja",
+              "en": "Retail Therapy",
+              "g": "bronze",
+              "req": "Roubar 3 lojas seguidas com o parceiro sem perder o nível de procurado.",
+              "r": "rapido",
+              "passos": [
+                "Leve colete, bombas adesivas e cura. Jogue **com o parceiro**.",
+                "Roube 3 alvos seguidos **sem perder as estrelas**. As 3 joalherias do norte de Vice City são o melhor caminho.",
+                "Pegue vários itens em cada uma e, se der, estoure o cofre dos fundos."
+              ],
+              "b": [
+                [
+                  "Joalherias",
+                  "so:29026"
+                ]
+              ],
+              "nota": "Sai uns 30 s depois da terceira. Se não sair, roube uma quarta."
+            },
+            {
+              "n": 20,
+              "t": "Meia-lua e soco",
+              "en": "Stick Fiddler",
+              "g": "bronze",
+              "req": "Concluir um jogo de fliperama.",
+              "r": "medio",
+              "passos": [
+                "Na TV de casa, escolha Tenebrae Lux, Street Trash III ou Time Jackers Rewind. Nos fliperamas tem o Bang For Your Buck.",
+                "Termine **todas as fases de um deles**. Não precisa dos desafios."
+              ],
+              "b": [
+                [
+                  "Fliperamas",
+                  "so:29028"
+                ]
+              ]
+            },
+            {
+              "n": 22,
+              "t": "Não foi acidente de barco",
+              "en": "This Was No Boat Accident",
+              "g": "bronze",
+              "req": "Última missão do Kenton.",
+              "r": "medio",
+              "passos": [
+                "Precisa de **3 locais de mergulho** do Kenton entregues e da conversa na loja dele.",
+                "Espere ele chamar de novo e passe na loja, em Key Lento, com o **Jason**.",
+                "Conclua a última missão, Maritime Dispute."
+              ],
+              "b": [
+                [
+                  "Loja do Kenton",
+                  "1090289"
+                ]
+              ],
+              "nota": "Pros 100% são 5 dos 7 conjuntos dele."
+            },
+            {
+              "n": 41,
+              "t": "O Estado da Curtição",
+              "en": "The Goodtime State",
+              "g": "bronze",
+              "req": "Explorar toda Leonida.",
+              "r": "medio",
+              "p": "59%",
+              "passos": [
+                "Pegue um avião.",
+                "Sobrevoe tudo que ainda está preto no mapa, inclusive as bordas e o mar."
+              ],
+              "b": []
+            },
+            {
+              "n": 42,
+              "t": "Fazendo a limpa",
+              "en": "Pest Control",
+              "g": "bronze",
+              "req": "Roubar uma operação ilegal de cada gangue.",
+              "r": "medio",
+              "p": "44%: 4 de 9 gangues",
+              "passos": [
+                "Em Progresso > Gangues, veja quais 5 faltam.",
+                "Roube **uma** operação de cada uma que falta. O boliche acima já vale pela Kolt & Associates."
+              ],
+              "b": []
+            },
+            {
+              "n": 15,
+              "t": "Pau pra toda obra",
+              "en": "Master of None",
+              "g": "bronze",
+              "req": "Tentar todos os tipos de atividade uma vez.",
+              "r": "medio",
+              "p": "44%: 4 de 9 tipos",
+              "passos": [
+                "Os 9 tipos: pesca, caça, golfe, estande de tiro, sinuca (vencer 1), basquete, videogame, corrida (vencer 1) e acrobacias.",
+                "Em acrobacias, faça **uma de cada**: salto, embaixo de ponte, voo de faca e paraquedas."
+              ],
+              "b": [
+                [
+                  "Sinuca",
+                  "so:29061"
+                ],
+                [
+                  "Pesca",
+                  "so:29099"
+                ],
+                [
+                  "Basquete",
+                  "so:29011"
+                ],
+                [
+                  "Paraquedas",
+                  "so:29057"
+                ]
+              ]
+            },
+            {
+              "n": 47,
+              "t": "Melhor fazer do que falar",
+              "en": "Actions Speak Louder",
+              "g": "bronze",
+              "req": "Fazer 500 ações que mexem no perfil criminoso.",
+              "r": "medio",
+              "p": "75%: umas 375 de 500",
+              "passos": [
+                "Sai sozinho enquanto você joga.",
+                "Pra acelerar, atropele pedestres e polícia. Cuidado: perfil muito ruim deixa a polícia mais agressiva."
+              ],
+              "b": []
+            },
+            {
+              "n": 18,
+              "t": "Sempre no corre",
+              "en": "Earn Cash, Not Kudos",
+              "g": "bronze",
+              "req": "Vencer 20 corridas diferentes.",
+              "r": "medio",
+              "p": "40%: 8 de 20",
+              "passos": [
+                "Faltam **12 corridas diferentes**. Repetir a mesma não conta.",
+                "Escolha entre os circuitos e os clubes. Se perder, tente com um carro melhor."
+              ],
+              "b": [
+                [
+                  "Hit ’n’ Run VC",
+                  "rota:c29088"
+                ],
+                [
+                  "Gellhorn Raceway",
+                  "rota:c29091"
+                ],
+                [
+                  "Mud Club",
+                  "rota:c29086"
+                ],
+                [
+                  "Animal Crackers",
+                  "rota:c29087"
+                ]
+              ]
+            },
+            {
+              "n": 27,
+              "t": "Pensamentos positivos",
+              "en": "Positive Mental Attitude",
+              "g": "bronze",
+              "req": "Meditar em todos os locais de meditação.",
+              "r": "medio",
+              "p": "27%: 5 de 18",
+              "passos": [
+                "Faltam 13. Medite em cada ponto **com o Jason e com a Lucia**: conta 2.",
+                "Valem os pontos roxos do mapa. O último fica no topo do Mount Kalaga."
+              ],
+              "b": [
+                [
+                  "Rota das meditações",
+                  "rota:c91126"
+                ]
+              ],
+              "nota": "Todas juntas também dão Foco permanente."
+            },
+            {
+              "n": 24,
+              "t": "Estranhos e doidos",
+              "en": "Strangers & Freaks",
+              "g": "prata",
+              "req": "Concluir 8 linhas de missões de desconhecidos.",
+              "r": "medio",
+              "p": "50%: 4 de 8",
+              "passos": [
+                "Faltam **4 linhas**. As do Kirk são 3 missões: você já está nelas.",
+                "Valem também Kyle, Dr. Merle, Freddie, Alvan West, Yago, Papa Audacity e Pilot Pete."
+              ],
+              "b": [
+                [
+                  "Ver os 8 no mapa",
+                  "so:92301"
+                ]
+              ],
+              "nota": "Andy, Billy, Tyrone, Moses e Yasmani não contam aqui."
+            },
+            {
+              "n": 28,
+              "t": "Presa fácil",
+              "en": "Fair Game",
+              "g": "bronze",
+              "req": "Caçar um animal notável para o Bret.",
+              "r": "medio",
+              "passos": [
+                "Conheça o Bret com o **Jason**, no Condado de Lummox.",
+                "Complete os baralhos de alvo: os 3 últimos têm animais únicos, e **um** já basta.",
+                "Mire no ponto fraco com o Foco: ele só aceita em bom estado."
+              ],
+              "b": [
+                [
+                  "Pontos de caça",
+                  "so:91132"
+                ]
+              ]
+            },
+            {
+              "n": 29,
+              "t": "Não toca no meu baralho",
+              "en": "Don’t Touch My Deck",
+              "g": "prata",
+              "req": "Completar 3 conjuntos de cartas colecionáveis.",
+              "r": "medio",
+              "p": "0%",
+              "passos": [
+                "Precisa de **3 conjuntos completos**. Os menores: Backyard Wrestling (12) e Delights (18).",
+                "O terceiro: o conjunto de 24 ou 25 cartas em que você estiver mais adiantado.",
+                "Pode vender as cartas: o progresso não se perde."
+              ],
+              "b": [
+                [
+                  "Backyard Wrestling",
+                  "rota:c91102"
+                ],
+                [
+                  "Delights",
+                  "rota:c29113"
+                ]
+              ],
+              "nota": "Pros 100% são 15 dos 18 conjuntos."
+            },
+            {
+              "n": 30,
+              "t": "Só no WAiNK",
+              "en": "You WAiNKer!",
+              "g": "prata",
+              "req": "Usar o WAiNK IT em 100 locais.",
+              "r": "longo",
+              "p": "2%: 2 de 100",
+              "passos": [
+                "Segure ↑ e aperte [RB] pra escanear.",
+                "Valem pontos turísticos, curiosidades, esculturas, outdoors e pichações. Quase todos entram: vá pela rota."
+              ],
+              "b": [
+                [
+                  "Rota do WAiNK",
+                  "rota:g27134"
+                ]
+              ]
+            },
+            {
+              "n": 17,
+              "t": "Top Fun",
+              "en": "Top Fun",
+              "g": "bronze",
+              "req": "Vencer uma corrida de drones em todos os locais.",
+              "r": "longo",
+              "p": "0%",
+              "passos": [
+                "São **14 locais**: vença uma corrida em cada.",
+                "Pros 100% precisa das 42, então vale vencer todas de cada lugar de uma vez."
+              ],
+              "b": [
+                [
+                  "Rota dos drones",
+                  "rota:c29142"
+                ]
+              ]
+            },
+            {
+              "n": 16,
+              "t": "O atirador",
+              "en": "The Shootist",
+              "g": "prata",
+              "req": "Ouro em todos os desafios de estande de tiro.",
+              "r": "longo",
+              "p": "0%",
+              "passos": [
+                "Ouro em **todos** os desafios: são 42 medalhas em 12 locais.",
+                "Faça todos do mesmo local antes de sair. Dois estandes ainda dão Foco permanente."
+              ],
+              "b": [
+                [
+                  "Rota dos estandes",
+                  "rota:c29017"
+                ]
+              ]
+            },
+            {
+              "n": 14,
+              "t": "Manobras e crânios rachados",
+              "en": "Cunning Stunts",
+              "g": "prata",
+              "req": "Concluir 250 acrobacias.",
+              "r": "longo",
+              "p": "2%",
+              "passos": [
+                "Faça 250 das 397. Pros 100% são 300.",
+                "**Embaixo da ponte** é o mais rápido: 202 delas, de helicóptero ou avião."
+              ],
+              "b": [
+                [
+                  "Rota das pontes",
+                  "rota:c29060"
+                ],
+                [
+                  "Voo de faca",
+                  "rota:c29059"
+                ],
+                [
+                  "Saltos",
+                  "rota:c29019"
+                ]
+              ]
+            },
+            {
+              "n": 31,
+              "t": "Só mais uma coisa",
+              "en": "One Last Thing",
+              "g": "bronze",
+              "req": "Concluir 50 desafios.",
+              "r": "longo",
+              "p": "48%: 24 de 50",
+              "passos": [
+                "Faltam 26. Muitos saem sozinhos com os outros troféus: deixe pro fim.",
+                "Veja a lista na aba Desafios e escolha os mais rápidos."
+              ],
+              "b": [],
+              "nota": "Pros 100% são 70 dos 80."
+            },
+            {
+              "n": 13,
+              "t": "Longa estrada",
+              "en": "A Long Road",
+              "g": "ouro",
+              "req": "Concluir 100% do jogo.",
+              "r": "longo",
+              "p": "72%",
+              "passos": [
+                "Veja o que falta em Progresso > Estatísticas > 100%.",
+                "A aba **100%** do guia mostra quanto precisa de cada coisa."
+              ],
+              "b": []
+            },
+            {
+              "n": 0,
+              "t": "Vice City cobra caro!",
+              "en": "Vice Got a Price!",
+              "g": "platina",
+              "req": "Conquiste todos os outros troféus.",
+              "r": "longo",
+              "p": "27 de 55",
+              "passos": [
+                "Sai sozinho quando você pegar os outros 54."
+              ],
+              "b": []
+            },
+            {
+              "n": 1,
+              "t": "Vivendo no paraíso",
+              "en": "Just Like Paradise",
+              "g": "bronze",
+              "req": "Missão \"Tá nervoso? Vai pescar\"."
+            },
+            {
+              "n": 2,
+              "t": "Paraíso perdido",
+              "en": "Paradise Lost",
+              "g": "bronze",
+              "req": "Concluir o Capítulo 1."
+            },
+            {
+              "n": 3,
+              "t": "T***, rabeta, droga e grana",
+              "en": "Ti*s Ass Drug Money",
+              "g": "bronze",
+              "req": "Concluir o Capítulo 2."
+            },
+            {
+              "n": 4,
+              "t": "Vice City, baby!",
+              "en": "Vice City, Baby!",
+              "g": "bronze",
+              "req": "Concluir o Capítulo 3."
+            },
+            {
+              "n": 5,
+              "t": "No topo do mundo",
+              "en": "Top Of The World, Ma",
+              "g": "bronze",
+              "req": "Concluir o Capítulo 4."
+            },
+            {
+              "n": 6,
+              "t": "Tem que saber a hora de sair",
+              "en": "You Gotta Know When to Get Off",
+              "g": "ouro",
+              "req": "Concluir a última missão."
+            },
+            {
+              "n": 7,
+              "t": "Confia",
+              "en": "Trust",
+              "g": "bronze",
+              "req": "Missão \"Café da manhã pra viagem\"."
+            },
+            {
+              "n": 8,
+              "t": "Fechando a conta",
+              "en": "Break the Bank",
+              "g": "bronze",
+              "req": "Missão \"Golpe do cartel\"."
+            },
+            {
+              "n": 9,
+              "t": "Questões de família",
+              "en": "Family Matters",
+              "g": "bronze",
+              "req": "Missão \"Brincadeira de criança\"."
+            },
+            {
+              "n": 10,
+              "t": "DWNGRADE",
+              "en": "DWNFALL",
+              "g": "bronze",
+              "req": "Missão \"Atrações principais\"."
+            },
+            {
+              "n": 11,
+              "t": "Extraviado",
+              "en": "Hi-Jacked",
+              "g": "bronze",
+              "req": "Missão \"Turbulência no Aeroporto de Vice City\"."
+            },
+            {
+              "n": 12,
+              "t": "Empoderado",
+              "en": "Snow Storm",
+              "g": "bronze",
+              "req": "Missão \"Operação glória brutal\"."
+            },
+            {
+              "n": 21,
+              "t": "Rumo à reabilitação",
+              "en": "Road to Rehabilitation",
+              "g": "bronze",
+              "req": "Última missão da Andy."
+            },
+            {
+              "n": 23,
+              "t": "Estrada solitária",
+              "en": "The Lone Rider",
+              "g": "bronze",
+              "req": "Última missão do Billy."
+            },
+            {
+              "n": 25,
+              "t": "Oferta e procura",
+              "en": "Supply & Demand",
+              "g": "bronze",
+              "req": "Última missão do Randy."
+            },
+            {
+              "n": 26,
+              "t": "Spin On This!",
+              "en": "Spin On This!",
+              "g": "bronze",
+              "req": "Última missão do Tyrone."
+            },
+            {
+              "n": 32,
+              "t": "Pressão a dois",
+              "en": "Hot Together",
+              "g": "bronze",
+              "req": "Despistar 4 estrelas com o parceiro."
+            },
+            {
+              "n": 34,
+              "t": "Autos achados",
+              "en": "Whip It Good",
+              "g": "bronze",
+              "req": "Descobrir 100 veículos."
+            },
+            {
+              "n": 36,
+              "t": "Prenda-me se for capaz",
+              "en": "Catch Me If You Can",
+              "g": "bronze",
+              "req": "Decolagem improvisada no aeroporto de Vice City."
+            },
+            {
+              "n": 38,
+              "t": "Mão leve",
+              "en": "Sneakthief",
+              "g": "bronze",
+              "req": "Roubar uma joalheria sem ser detectado."
+            },
+            {
+              "n": 39,
+              "t": "Sacou, vazou",
+              "en": "Maximum Withdrawal",
+              "g": "prata",
+              "req": "Roubar 5 caixas-fortes de banco e escapar."
+            },
+            {
+              "n": 40,
+              "t": "Jogada ensaiada clássica",
+              "en": "A Classic Blitz Play",
+              "g": "bronze",
+              "req": "Roubar um carro-forte e escapar."
+            },
+            {
+              "n": 46,
+              "t": "Recorde pessoal",
+              "en": "Personal Best",
+              "g": "bronze",
+              "req": "Força máxima com o Jason e a Lucia."
+            },
+            {
+              "n": 48,
+              "t": "Azar, eu acho",
+              "en": "Bad Luck, I Guess",
+              "g": "bronze",
+              "req": "Roubar de novo a Payday Loans com a Lucia."
+            },
+            {
+              "n": 51,
+              "t": "Lavou, tá novo",
+              "en": "Dime on the Dollar",
+              "g": "bronze",
+              "req": "Ganhar $250.000 lavando cédulas marcadas."
+            },
+            {
+              "n": 52,
+              "t": "Eu mereço",
+              "en": "Treat Yo Self",
+              "g": "bronze",
+              "req": "Gastar $100.000 em lojas."
+            },
+            {
+              "n": 54,
+              "t": "Tá na mão",
+              "en": "On the Spot",
+              "g": "bronze",
+              "req": "Registrar 10 veículos no Scooter Bros."
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Trapaça",
+              "txt": "Códigos de trapaça desligam os troféus e o save."
+            },
+            {
+              "t": "Salve antes",
+              "txt": "Use um slot novo antes do tanque, das joalherias e do Foco: se der errado, é só voltar."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "melhorias",
       "aba": "Melhorias",
       "titulo": "Melhorias permanentes",
@@ -2562,260 +3319,6 @@
           "tipo": "titulo",
           "txt": "Operações de gangue",
           "sub": "39 no total; roubar 1 de cada uma das 9 gangues dá o troféu Pest Control. Pegue todos os itens-chave (armas únicas, relógios, cofre) para contar. Os códigos de cada lugar estão na aba Códigos."
-        }
-      ]
-    },
-    {
-      "id": "trofeus",
-      "aba": "Troféus",
-      "titulo": "Troféus (55)",
-      "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
-      "resumo": "1 platina, 2 ouros, 6 pratas e 46 bronzes, todos offline. Uns 200 h para a platina; o mais difícil é o 100%.",
-      "blocos": [
-        {
-          "tipo": "checks",
-          "id": "trofeus",
-          "titulo": "Troféus",
-          "itens": [
-            {
-              "t": "Vice Got a Price! (Platina).",
-              "txt": "Todos os outros troféus."
-            },
-            {
-              "t": "Just Like Paradise (Bronze).",
-              "txt": "Gone Fishing, a 1ª missão."
-            },
-            {
-              "t": "Paradise Lost (Bronze).",
-              "txt": "Terminar o capítulo 1."
-            },
-            {
-              "t": "Ti*s Ass Drug Money (Bronze).",
-              "txt": "Terminar o capítulo 2."
-            },
-            {
-              "t": "Vice City, Baby! (Bronze).",
-              "txt": "Terminar o capítulo 3."
-            },
-            {
-              "t": "Top Of The World, Ma (Bronze).",
-              "txt": "||Terminar o capítulo 4.||"
-            },
-            {
-              "t": "You Gotta Know When to Get Off (Ouro).",
-              "txt": "Missão final."
-            },
-            {
-              "t": "Trust (Bronze).",
-              "txt": "Breakfast Run."
-            },
-            {
-              "t": "Break the Bank (Bronze).",
-              "txt": "The Cartel Heist."
-            },
-            {
-              "t": "Family Matters (Bronze).",
-              "txt": "Child’s Play."
-            },
-            {
-              "t": "DWNFALL (Bronze).",
-              "txt": "Headliners."
-            },
-            {
-              "t": "Hi-Jacked (Bronze).",
-              "txt": "VCIA Takedown."
-            },
-            {
-              "t": "Snow Storm (Bronze).",
-              "txt": "Operation Savage Glory."
-            },
-            {
-              "t": "A Long Road (Ouro).",
-              "txt": "100% (ver aba 100%)."
-            },
-            {
-              "t": "Cunning Stunts (Prata).",
-              "txt": "250 de 397 acrobacias."
-            },
-            {
-              "t": "Master of None (Bronze).",
-              "txt": "Testar os 9 tipos de atividade."
-            },
-            {
-              "t": "The Shootist (Prata).",
-              "txt": "Ouro em todos os desafios do estande de tiro."
-            },
-            {
-              "t": "Top Fun (Bronze).",
-              "txt": "Ganhar uma corrida de drone em cada um dos 14 lugares."
-            },
-            {
-              "t": "Earn Cash, Not Kudos (Bronze).",
-              "txt": "Vencer 20 corridas diferentes."
-            },
-            {
-              "t": "Baited My Tackle (Bronze).",
-              "txt": "Vencer o Cal na pesca."
-            },
-            {
-              "t": "Stick Fiddler (Bronze).",
-              "txt": "Terminar todas as fases de um videogame."
-            },
-            {
-              "t": "Road to Rehabilitation (Bronze).",
-              "txt": "Última missão do Andy."
-            },
-            {
-              "t": "This Was No Boat Accident (Bronze).",
-              "txt": "Maritime Dispute (Kenton)."
-            },
-            {
-              "t": "The Lone Rider (Bronze).",
-              "txt": "Última missão do Billy."
-            },
-            {
-              "t": "Strangers & Freaks (Prata).",
-              "txt": "8 linhas de Estranhos e Malucos (ver a aba)."
-            },
-            {
-              "t": "Supply & Demand (Bronze).",
-              "txt": "Delivery Day (Randy)."
-            },
-            {
-              "t": "Spin On This! (Bronze).",
-              "txt": "Spin On This (Tyrone)."
-            },
-            {
-              "t": "Positive Mental Attitude (Bronze).",
-              "txt": "Meditar nos 18 pontos."
-            },
-            {
-              "t": "Fair Game (Bronze).",
-              "txt": "Caçar um animal único para o Bret."
-            },
-            {
-              "t": "Don’t Touch My Deck (Prata).",
-              "txt": "Completar 3 coleções de cartas."
-            },
-            {
-              "t": "You WAiNKer! (Prata).",
-              "txt": "Escanear 100 lugares no WAiNK."
-            },
-            {
-              "t": "One Last Thing (Bronze).",
-              "txt": "50 de 80 desafios."
-            },
-            {
-              "t": "Hot Together (Bronze).",
-              "txt": "Fugir de 4 estrelas com o parceiro."
-            },
-            {
-              "t": "Retail Therapy (Bronze).",
-              "txt": "Roubar 3 lojas seguidas com o parceiro sem perder as estrelas."
-            },
-            {
-              "t": "Whip It Good (Bronze).",
-              "txt": "Descobrir 100 veículos."
-            },
-            {
-              "t": "Gunslinger (Bronze).",
-              "txt": "Derrubar 5 inimigos num uso do Foco de combate."
-            },
-            {
-              "t": "Catch Me If You Can (Bronze).",
-              "txt": "Roubar um avião de passageiros no VCIA e voar 1 km."
-            },
-            {
-              "t": "Challenging Tank (Bronze).",
-              "txt": "Roubar um tanque e atirar em inimigos."
-            },
-            {
-              "t": "Sneakthief (Bronze).",
-              "txt": "Roubar uma joalheria sem ser visto."
-            },
-            {
-              "t": "Maximum Withdrawal (Prata).",
-              "txt": "Roubar 5 cofres de banco e fugir."
-            },
-            {
-              "t": "A Classic Blitz Play (Bronze).",
-              "txt": "Roubar um carro-forte e fugir."
-            },
-            {
-              "t": "The Goodtime State (Bronze).",
-              "txt": "Tirar toda a névoa do mapa."
-            },
-            {
-              "t": "Pest Control (Bronze).",
-              "txt": "Roubar 1 operação de cada uma das 9 gangues."
-            },
-            {
-              "t": "In The Beginning… (Bronze).",
-              "txt": "Tomar um Apple Martini em pé no balcão do Ocean View Rooftop Bar."
-            },
-            {
-              "t": "Capital Offense (Bronze).",
-              "txt": "Atravessar a vitrine de uma concessionária com o Banshee azul."
-            },
-            {
-              "t": "Let’s Go Bowling (Bronze).",
-              "txt": "Pegar 3 itens-chave no Kingpin Bowling e fugir da polícia."
-            },
-            {
-              "t": "Personal Best (Bronze).",
-              "txt": "Força máxima com Jason e Lucia ao mesmo tempo."
-            },
-            {
-              "t": "Actions Speak Louder (Bronze).",
-              "txt": "500 ações que mexem no perfil criminoso."
-            },
-            {
-              "t": "Bad Luck, I Guess (Bronze).",
-              "txt": "Roubar de novo a Payday Loans de Vice City com a Lucia e fugir a pé."
-            },
-            {
-              "t": "The Truth Is Out There (Bronze).",
-              "txt": "Ver o OVNI sozinho, à noite, depois das 2h (é sorte)."
-            },
-            {
-              "t": "Ten Pin (Bronze).",
-              "txt": "Derrubar 10 pedestres da bicicleta em 60 s."
-            },
-            {
-              "t": "Dime on the Dollar (Bronze).",
-              "txt": "Entregar $250.000 em notas marcadas a receptadores."
-            },
-            {
-              "t": "Treat Yo Self (Bronze).",
-              "txt": "Gastar $100.000 em lojas."
-            },
-            {
-              "t": "Little Boxes (Bronze).",
-              "txt": "Comprar as 8 garagens ($160.000 no total)."
-            },
-            {
-              "t": "On the Spot (Bronze).",
-              "txt": "Registrar 10 veículos pelo app Scooter Bros."
-            }
-          ],
-          "nota": "O que você marca fica só neste aparelho."
-        },
-        {
-          "tipo": "dicas",
-          "itens": [
-            {
-              "t": "Caminho sugerido",
-              "txt": "História + missões opcionais (60-80 h), depois o checklist dos 100% e 70 desafios (uns 100 h), depois Estranhos e Malucos e o que faltou (10 h)."
-            },
-            {
-              "t": "Nada é perdível",
-              "txt": "Nenhum troféu pode ser perdido, e não precisa de 2ª zerada."
-            },
-            {
-              "t": "Trapaça",
-              "txt": "Códigos de trapaça desligam troféus e o save."
-            }
-          ]
         }
       ]
     },

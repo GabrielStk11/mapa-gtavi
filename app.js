@@ -123,6 +123,8 @@
         (pr.desfeitos || []).forEach((id) => feitos.delete(id));
         // categorias que o Claude deixou visíveis nessa atualização (sai do modo "só esta categoria")
         if (pr.mostrar && pr.mostrar.length) { pr.mostrar.forEach((c) => ocultas.delete(c)); gravar(CHAVE_OCULTAS, [...ocultas]); so = null; gravar(CHAVE_SO, null); }
+        // itens marcados do guia (troféus): mesma chave que o guia.js usa
+        if (pr.marcados && pr.marcados.length) gravar(P + 'guia-feitos', [...new Set([...ler(P + 'guia-feitos', []), ...pr.marcados])]);
         if (pr.so && catPorId.has(pr.so)) soPendente = pr.so; // abre mostrando só esta categoria
         gravar(CHAVE_FEITOS, [...feitos]);
         gravar(P + 'progresso-versao', pr.versao);
@@ -494,12 +496,28 @@
     r.cats.forEach((c) => (locaisPorCat.get(c) || []).forEach((l) => { if (!tem.has(l.id)) ids.push(l.id); }));
     return ids;
   }
+  // só o que falta, na ordem mais curta: parte da ordem pronta e desfaz os cruzamentos que sobram ao tirar pontos (2-opt)
+  function pendentesDaRota(r) {
+    const todos = idsDaRota(r), ids = todos.filter((id) => !feitos.has(id)), n = ids.length;
+    if (n === todos.length || n < 4) return ids;
+    const p = ids.map((id) => porId.get(id));
+    const dist = (a, b) => Math.hypot(a.lat - b.lat, a.lng - b.lng);
+    for (let volta = 0, melhorou = true; melhorou && volta < 12; volta++) {
+      melhorou = false;
+      for (let i = 0; i < n - 2; i++) for (let j = i + 2; j < n; j++) {
+        const ganho = dist(p[i], p[i + 1]) + (j + 1 < n ? dist(p[j], p[j + 1]) : 0) - dist(p[i], p[j]) - (j + 1 < n ? dist(p[i + 1], p[j + 1]) : 0);
+        if (ganho > 1e-9) { for (let a = i + 1, b = j; a < b; a++, b--) { const t = p[a]; p[a] = p[b]; p[b] = t; } melhorou = true; }
+      }
+    }
+    return p.map((l) => l.id);
+  }
   const rotasDe = (cid) => (ROTAS || []).filter((r) => r.cats.includes(cid)).sort((x, y) => (x.todos ? 1 : 0) - (y.todos ? 1 : 0));
   const feitosDaRota = (r) => idsDaRota(r).filter((id) => feitos.has(id)).length;
   function iniciarRota(r, enquadrar = true) {
+    if (feitosDaRota(r) === idsDaRota(r).length) { aviso('Essa rota já está completa.'); return; }
     if (so) sairDoSo();
     if (!rota) rotaAntes = [...ocultas];
-    rota = r; rota._ids = idsDaRota(r); rotaIdx = -1;
+    rota = r; rota._ids = pendentesDaRota(r); rotaIdx = -1;
     ocultas = new Set(D.categorias.filter((c) => !r.cats.includes(c.id)).map((c) => c.id));
     mudouFiltro();
     gravar(CHAVE_ROTA, { id: r.id, antes: rotaAntes });
@@ -507,8 +525,8 @@
     if (!enquadrar) return;
     fecharGaveta(); if (atual) fecharCartao();
     mapa.fitBounds(L.latLngBounds(rota._ids.map((id) => { const l = porId.get(id); return [l.lat, l.lng]; })), { padding: [60, 30] });
-    const f = feitosDaRota(r), t = rota._ids.length;
-    aviso(f === t ? 'Essa rota já está completa.' : `Rota de ${t} pontos. Toque em "Próxima" para ir ao primeiro que falta.`);
+    const t = rota._ids.length, f = feitosDaRota(r);
+    aviso(f ? `Rota só com os ${t} que faltam. Toque em "Próxima" para começar.` : `Rota de ${t} pontos. Toque em "Próxima" para ir ao primeiro.`);
   }
   function sairDaRota(restaurar = true) {
     if (!rota) return;
@@ -524,7 +542,8 @@
   }
   function desenharRota() {
     if (camadaRota) camadaRota.remove();
-    const pts = rota._ids.map((id) => { const l = porId.get(id); return [l.lat, l.lng]; });
+    const pts = rota._ids.filter((id) => !feitos.has(id)).map((id) => { const l = porId.get(id); return [l.lat, l.lng]; });
+    if (!pts.length) { camadaRota = null; return; }
     camadaRota = L.layerGroup([
       L.polyline(pts, { renderer: rendRota, color: '#fff', weight: 7, opacity: .85, interactive: false, lineJoin: 'round' }),
       L.polyline(pts, { renderer: rendRota, color: '#C13584', weight: 4, opacity: 1, interactive: false, lineJoin: 'round' }),
@@ -535,8 +554,8 @@
     const b = $('#rota-barra'); b.hidden = !rota;
     document.body.classList.toggle('com-rota', !!rota);
     if (!rota) return;
-    const t = rota._ids.length, f = feitosDaRota(rota);
-    $('#rota-nome').innerHTML = `<b>${esc(rota.nome)}</b><small>${rotaIdx >= 0 ? `parada ${rotaIdx + 1} de ${t} · ` : ''}${f}/${t} feitos</small>`;
+    const t = rota._ids.length, tudo = idsDaRota(rota).length, f = feitosDaRota(rota);
+    $('#rota-nome').innerHTML = `<b>${esc(rota.nome)}</b><small>${rotaIdx >= 0 ? `parada ${rotaIdx + 1} de ${t} · ` : ''}${f}/${tudo} feitos</small>`;
   }
   // próxima (ou anterior) parada que ainda falta
   function irNaRota(passo) {
@@ -549,7 +568,7 @@
       if (i < 0 || i >= n) break;
       if (!feitos.has(ids[i])) { const de = rotaIdx >= 0 ? porId.get(ids[rotaIdx]) : null; abrir(ids[i]); desenharCaminho(de, porId.get(ids[i])); return; }
     }
-    aviso(passo > 0 ? (feitosDaRota(rota) === n ? 'Rota completa!' : 'Não falta nada daqui pra frente. Toque em ‹ para voltar.') : 'Não falta nada antes desta parada.');
+    aviso(passo > 0 ? (feitosDaRota(rota) === idsDaRota(rota).length ? 'Rota completa!' : 'Não falta nada daqui pra frente. Toque em ‹ para voltar.') : 'Não falta nada antes desta parada.');
   }
   function pintarRotaCartao(l) {
     const box = $('#cartao-rotas'), info = $('#cartao-rota');
@@ -559,7 +578,7 @@
     if (naRota) info.textContent = `Rota ${rota.nome}: parada ${rotaIdx + 1} de ${rota._ids.length}`;
     const rs = rotasDe(l.c).filter((r) => !(rota && rota.id === r.id));
     box.hidden = !rs.length && !naRota;
-    box.innerHTML = (naRota ? '<div class="rota-nav"><button class="btn btn-2" data-rota-passo="-1" aria-label="Parada anterior que falta">‹ Anterior</button><button class="btn" data-rota-passo="1">Próxima parada ›</button></div>' : '') + rs.map((r) => `<button class="btn btn-2 btn-rota" data-rota="${esc(r.id)}">${r.todos ? `Rota de ${esc(r.nome.replace('Todos: ', 'todos os '))}` : `Fazer a rota de ${esc(r.nome)}`} <small>(${idsDaRota(r).length})</small></button>`).join('');
+    box.innerHTML = (naRota ? '<div class="rota-nav"><button class="btn btn-2" data-rota-passo="-1" aria-label="Parada anterior que falta">‹ Anterior</button><button class="btn" data-rota-passo="1">Próxima parada ›</button></div>' : '') + rs.map((r) => `<button class="btn btn-2 btn-rota" data-rota="${esc(r.id)}">${r.todos ? `Rota de ${esc(r.nome.replace('Todos: ', 'todos os '))}` : `Fazer a rota de ${esc(r.nome)}`} <small>(${((n, f) => (f ? (f === n ? 'completa' : `faltam ${n - f}`) : n))(idsDaRota(r).length, feitosDaRota(r))})</small></button>`).join('');
   }
   function pintarListaRotas() {
     const box = $('#lista-rotas'); if (!box || !ROTAS) return;
@@ -582,7 +601,7 @@
     const r = ROTAS.find((x) => x.id === s.id);
     if (!r) { gravar(CHAVE_ROTA, null); return; }
     rotaAntes = s.antes || null;
-    rota = r; rota._ids = idsDaRota(r);
+    rota = r; rota._ids = pendentesDaRota(r);
     desenharRota(); pintarRotaBarra();
   }
 
@@ -1040,18 +1059,24 @@
   function pintarBotaoFeito() {
     const b = $('#btn-feito'), f = feitos.has(atual.id);
     b.classList.toggle('feito', f);
-    b.textContent = f ? 'Feito  ✓  (toque para desmarcar)' : 'Marcar como feito';
+    b.textContent = f ? 'Feito  ✓' : 'Marcar como feito';
   }
 
   function alternarFeito(l) {
     if (!marcavel(l)) return;
-    if (feitos.has(l.id)) feitos.delete(l.id); else feitos.add(l.id);
+    if (feitos.has(l.id)) {
+      if (!confirm(`Desmarcar "${l.t}"?\n\nEle volta a aparecer como faltando.`)) return;
+      feitos.delete(l.id);
+    } else feitos.add(l.id);
     salvarFeitos();
     l._m.setStyle(estilo(l));
     if (esconderFeitos) desenharPontos();
     pintarFiltros();
     atualizarProgresso();
-    if (rota) pintarRotaBarra();
+    if (rota) {
+      if (!feitos.has(l.id) && rota.cats.includes(l.c) && !rota._ids.includes(l.id)) { rota._ids = pendentesDaRota(rota); rotaIdx = -1; }
+      desenharRota(); pintarRotaBarra();
+    }
   }
 
   // ---------- busca ----------
@@ -1336,7 +1361,7 @@
     $('#cartao-fotos').addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) abrirVisor(+b.dataset.foto); });
     $('#cartao-abas').addEventListener('click', (e) => { const b = e.target.closest('[data-aba]'); if (b && atual) { aba = +b.dataset.aba; pintarAbas(atual); } });
     $('#btn-visual').addEventListener('click', () => { if (atual) window.VISUAL.abrir({ ponto: atual.id, quem: atual.abas ? (aba ? 'J' : 'L') : null }); });
-    window.MAPA = { feito: (id) => feitos.has(id), alternar: (id) => { const l = porId.get(id); if (l) { alternarFeito(l); if (atual === l) pintarBotaoFeito(); } return feitos.has(id); }, mini, local: (id) => { const l = porId.get(id); return l ? { t: l.t, bairro: l.r ? D.regioes[l.r] : '' } : null; }, abrir: (id, w) => { abrir(id); if (atual && atual.abas && w === 'J') { aba = 1; pintarAbas(atual); } } };
+    window.MAPA = { feito: (id) => feitos.has(id), alternar: (id) => { const l = porId.get(id); if (l) { alternarFeito(l); if (atual === l) pintarBotaoFeito(); } return feitos.has(id); }, so: verSo, rota: async (id) => { const r = (await carregarRotas()).find((x) => x.id === id); if (r) iniciarRota(r); }, mini, local: (id) => { const l = porId.get(id); return l ? { t: l.t, bairro: l.r ? D.regioes[l.r] : '' } : null; }, abrir: (id, w) => { abrir(id); if (atual && atual.abas && w === 'J') { aba = 1; pintarAbas(atual); } } };
     $('#visor-fechar').addEventListener('click', fecharVisor);
     $('#visor-fotos').addEventListener('click', (e) => { if (e.target === e.currentTarget) fecharVisor(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#visor').hidden) { e.stopImmediatePropagation(); fecharVisor(); } }, true);
@@ -1443,6 +1468,7 @@
       if (abre && atual) fecharCartao();
     });
     document.querySelectorAll('.aba').forEach((a) => a.addEventListener('click', () => {
+      if (a.dataset.aba === 'trofeus') { fecharGaveta(); window.GUIA.abrir('trofeus'); return; }
       trocarAba(a.dataset.aba);
       $('#gaveta').classList.add('aberta');
       $('#alca').setAttribute('aria-expanded', 'true');
