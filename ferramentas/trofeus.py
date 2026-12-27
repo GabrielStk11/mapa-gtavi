@@ -32,8 +32,8 @@ T={0:('Vice City cobra caro!','Vice Got a Price!','platina','Conquiste todos os 
 49:('A verdade está lá fora','The Truth Is Out There',B,'Encontrar o OVNI.'),50:('Strike','Ten Pin',B,'Derrubar 10 pessoas com golpes passando de moto ou bicicleta.'),
 51:('Lavou, tá novo','Dime on the Dollar',B,'Ganhar $250.000 lavando cédulas marcadas.'),52:('Eu mereço','Treat Yo Self',B,'Gastar $100.000 em lojas.'),
 53:('Tudo reservado','Little Boxes',B,'Comprar todas as garagens.'),54:('Tá na mão','On the Spot',B,'Registrar 10 veículos no Scooter Bros.')}
-JA=[*range(1,13),21,23,25,26,32,34,36,38,39,40,46,48,51,52,54]
-assert len(JA)==27 and len(T)==55
+JA=[*range(1,13),18,21,23,25,26,32,34,36,38,39,40,46,48,51,52,53,54]
+assert len(JA)==29 and len(T)==55
 R,M,L='rapido','medio','longo'
 # dicas do que falta: ritmo, progresso visto em 27/12, passos, botões (id do ponto, 'so:categoria' ou 'rota:id')
 D={
@@ -64,9 +64,10 @@ D={
 14:(L,'2%',['Faça 250 das 397. Pros 100% são 300.','**Embaixo da ponte** é o mais rápido: 202 delas, de helicóptero ou avião.'],[('Rota das pontes','rota:c29060'),('Voo de faca','rota:c29059'),('Saltos','rota:c29019')]),
 31:(L,'48%: 24 de 50',['Faltam 26. Muitos saem sozinhos com os outros troféus: deixe pro fim.','Veja a lista na aba Desafios e escolha os mais rápidos.'],[],'Pros 100% são 70 dos 80.'),
 13:(L,'72%',['Veja o que falta em Progresso > Estatísticas > 100%.','A aba **100%** do guia mostra quanto precisa de cada coisa.'],[]),
-0:(L,'27 de 55',['Sai sozinho quando você pegar os outros 54.'],[]),
+0:(L,'29 de 55',['Sai sozinho quando você pegar os outros 54.'],[]),
 }
 D[15]=D[15][:3]+([('Sinuca','so:29061'),('Pesca','so:29099'),('Basquete','so:29011'),('Paraquedas','so:29057')],)
+for n in JA: D.pop(n,None)  # conquistado não precisa de dica
 assert set(D)==set(T)-set(JA), set(T)-set(JA)^set(D)
 x=json.load(open(P+'extras.json'));d=json.load(open(P+'dados.json'))
 ids={l['id'] for l in d['locais']+x['locais']};cs={str(c['id']) for c in d['categorias']+x['categorias']};rs={r['id'] for r in json.load(open(P+'rotas.json'))['rotas']}
@@ -85,5 +86,5 @@ t={'id':'trofeus','aba':'Troféus','titulo':'Troféus','resumo':'Os que faltam v
  'blocos':[{'tipo':'trofeus','id':'trofeus','itens':itens},{'tipo':'dicas','itens':[{'t':'Trapaça','txt':'Códigos de trapaça desligam os troféus e o save.'},{'t':'Salve antes','txt':'Use um slot novo antes do tanque, das joalherias e do Foco: se der errado, é só voltar.'}]}]}
 g['topicos']=[t]+[a for a in g['topicos'] if a['id']!='trofeus']
 json.dump(g,open(P+'guia.json','w'),ensure_ascii=False,indent=2)
-pr.pop('so',None);pr.update(versao=9,mostrar=[],marcados=[f'trofeus:{n}' for n in JA])
+pr.pop('so',None);pr.update(versao=10,mostrar=[],marcados=[f'trofeus:{n}' for n in JA])
 json.dump(pr,open(P+'progresso.json','w'))

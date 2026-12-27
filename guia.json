@@ -108,25 +108,6 @@
               ]
             },
             {
-              "n": 53,
-              "t": "Tudo reservado",
-              "en": "Little Boxes",
-              "g": "bronze",
-              "req": "Comprar todas as garagens.",
-              "r": "rapido",
-              "p": "87%: falta 1 garagem",
-              "passos": [
-                "Abra o **Vice City Real Estate** no celular.",
-                "Compre a garagem que ainda aparece à venda. São 8 no total."
-              ],
-              "b": [
-                [
-                  "Ver garagens",
-                  "so:29062"
-                ]
-              ]
-            },
-            {
               "n": 49,
               "t": "A verdade está lá fora",
               "en": "The Truth Is Out There",
@@ -310,37 +291,6 @@
                 "Pra acelerar, atropele pedestres e polícia. Cuidado: perfil muito ruim deixa a polícia mais agressiva."
               ],
               "b": []
-            },
-            {
-              "n": 18,
-              "t": "Sempre no corre",
-              "en": "Earn Cash, Not Kudos",
-              "g": "bronze",
-              "req": "Vencer 20 corridas diferentes.",
-              "r": "medio",
-              "p": "40%: 8 de 20",
-              "passos": [
-                "Faltam **12 corridas diferentes**. Repetir a mesma não conta.",
-                "Escolha entre os circuitos e os clubes. Se perder, tente com um carro melhor."
-              ],
-              "b": [
-                [
-                  "Hit ’n’ Run VC",
-                  "rota:c29088"
-                ],
-                [
-                  "Gellhorn Raceway",
-                  "rota:c29091"
-                ],
-                [
-                  "Mud Club",
-                  "rota:c29086"
-                ],
-                [
-                  "Animal Crackers",
-                  "rota:c29087"
-                ]
-              ]
             },
             {
               "n": 27,
@@ -546,7 +496,7 @@
               "g": "platina",
               "req": "Conquiste todos os outros troféus.",
               "r": "longo",
-              "p": "27 de 55",
+              "p": "29 de 55",
               "passos": [
                 "Sai sozinho quando você pegar os outros 54."
               ],
@@ -635,6 +585,13 @@
               "en": "Snow Storm",
               "g": "bronze",
               "req": "Missão \"Operação glória brutal\"."
+            },
+            {
+              "n": 18,
+              "t": "Sempre no corre",
+              "en": "Earn Cash, Not Kudos",
+              "g": "bronze",
+              "req": "Vencer 20 corridas diferentes."
             },
             {
               "n": 21,
@@ -733,6 +690,13 @@
               "en": "Treat Yo Self",
               "g": "bronze",
               "req": "Gastar $100.000 em lojas."
+            },
+            {
+              "n": 53,
+              "t": "Tudo reservado",
+              "en": "Little Boxes",
+              "g": "bronze",
+              "req": "Comprar todas as garagens."
             },
             {
               "n": 54,
