@@ -741,7 +741,6 @@
                   "p": 30,
                   "t": 40,
                   "c": [
-                    29084,
                     29086,
                     29087,
                     29088,
@@ -749,7 +748,7 @@
                     29090,
                     29091
                   ],
-                  "nota": "Repetir a mesma não conta."
+                  "nota": "Repetir a mesma não conta, nem a introdução com o Beau."
                 },
                 {
                   "k": "ouro-corrida",

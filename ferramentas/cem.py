@@ -2,7 +2,7 @@
 import json,os
 P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','')
 g=json.load(open(P+'guia.json'));x=json.load(open(P+'extras.json'));d=json.load(open(P+'dados.json'));pr=json.load(open(P+'progresso.json'))
-COR=[29084,29086,29087,29088,29089,29090,29091];CARTAS=[29112,29113,29114,*range(91101,91116)]
+COR=[29086,29087,29088,29089,29090,29091];CARTAS=[29112,29113,29114,*range(91101,91116)]
 GANG=[*range(29133,29142)];WA=[29065,29066,29067,91148,91149];ACR=[29019,29057,29059,29060]
 # chave, nome, precisa, total, cats do mapa que contam sozinhas, nota
 A=[('historia','História',1,1,[],'Feita! É metade dos 100%.'),
@@ -17,7 +17,7 @@ A=[('historia','História',1,1,[],'Feita! É metade dos 100%.'),
 ('joias','Joias vendidas',100000,0,[],''),
 ('notas','Notas marcadas vendidas',250000,0,[],'É o mesmo do troféu Lavou, tá novo.'),
 ('carros','Carros vendidos',200000,0,[],'O Randy paga mais.')]
-B=[('corridas','Corridas únicas',30,40,COR,'Repetir a mesma não conta.'),
+B=[('corridas','Corridas únicas',30,40,COR,'Repetir a mesma não conta, nem a introdução com o Beau.'),
 ('ouro-corrida','Ouro nos desafios de corrida',10,13,[29085],'Dá pra pular 3. O da Gellhorn Raceway é o mais difícil.'),
 ('drones','Corridas de drone',42,42,[29142],'Todas. Também dão o troféu Top Fun.'),
 ('acrobacias','Acrobacias',300,397,ACR,'O troféu sai com 250.'),
