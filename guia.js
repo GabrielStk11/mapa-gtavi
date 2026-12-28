@@ -133,7 +133,7 @@
       const corpo = b.grupos.map(([nome, itens]) => {
         const ls = itens.map((i) => { const v = valorCem(i), f = v >= i.p; tot++; if (f) ok++; return { i, v, f }; }).sort((x, y) => x.f - y.f);
         return `<h3 class="g-secao">${esc(nome)}</h3><div class="g-cem">${ls.map(({ i, v, f }) => `
-          <div class="g-cem-l${f ? ' ok' : ''}"><div class="g-cem-t"><strong>${esc(i.n)}</strong><small>${f ? 'Pronto pros 100%' : `Faltam ${fmtN(i.p - v, i.u)}`}${i.t > i.p ? ` · pode pular ${i.t - i.p}` : ''}</small></div>
+          <div class="g-cem-l${f ? ' ok' : ''}"><div class="g-cem-t"><strong>${esc(i.n)}</strong><small>${f ? 'Pronto pros 100%! Não precisa fazer mais.' : `${i.t > i.p ? `São ${i.t}, mas <b>faça só ${i.p}</b>` : i.t > 1 ? `<b>Precisa de todos os ${i.t}</b>` : `Precisa de ${fmtN(i.p, i.u)}`}. Faltam ${fmtN(i.p - v, i.u)}.`}</small></div>
             <div class="g-cem-c"><button data-cem="${i.k}" data-d="-1" aria-label="Tirar de ${esc(i.n)}">−</button><button class="g-cem-v" data-cem="${i.k}" data-d="0" aria-label="Digitar ${esc(i.n)}"><b>${fmtN(v, i.u)}</b><span>de ${fmtN(i.p, i.u)}</span></button><button data-cem="${i.k}" data-d="1" aria-label="Somar em ${esc(i.n)}">+</button></div>
             <span class="g-trilho" aria-hidden="true"><span style="width:${Math.min(100, v / i.p * 100)}%"></span></span>
             ${i.nota && !f ? `<p>${fmtB(i.nota)}</p>` : ''}</div>`).join('')}</div>`;
@@ -141,7 +141,7 @@
       return `<div class="g-tro-placar"><p><b>${ok}</b> de ${tot} exigências prontas</p><div class="g-trilho"><span style="width:${ok / tot * 100}%"></span></div><div class="g-mel-acoes"><button class="btn btn-2" data-cem-mapa>Ver no mapa só o que conta</button></div></div>${corpo}`;
     },
 
-    soma: (b) => { const n = contaPre(b.pre); return `<div class="g-tro-placar" data-soma><p><b>${n}</b> de ${b.total} marcados</p><div class="g-trilho"><span style="width:${n / b.total * 100}%"></span></div><p class="g-sub">${b.metas.map(([m, t]) => (n >= m ? `${t}: pronto` : `Faltam ${m - n} pro ${t}`)).join(' · ')}</p></div>`; },
+    soma: (b) => { const n = contaPre(b.pre); return `<div class="g-tro-placar" data-soma><p><b>${n}</b> de ${b.total} marcados</p><div class="g-trilho"><span style="width:${n / b.total * 100}%"></span></div><p class="g-so">São ${b.total}, mas faça só ${b.metas[b.metas.length - 1][0]}: já conta pros 100%.</p><p class="g-sub">${b.metas.map(([m, t]) => (n >= m ? `${t}: pronto` : `Faltam ${m - n} pro ${t}`)).join(' · ')}</p></div>`; },
 
     trofeus: (b) => {
       const tem = (i) => marcados.has(`${b.id}:${i.n}`), f = b.itens.filter(tem).length;

@@ -1080,11 +1080,11 @@
               [
                 {
                   "k": "modelos",
-                  "n": "Modelos de carro escaneados",
+                  "n": "Veículos descobertos",
                   "p": 200,
                   "t": 277,
                   "c": [],
-                  "nota": "Pelo WAiNK. Os “de destaque” não contam."
+                  "nota": "Barcos, motos e aeronaves contam; a aba Distintos não. O que mais falta pra você: barcos (14), carros potentes (8), caminhões (8), militares (6) e motos (6)."
                 },
                 {
                   "k": "armas",
@@ -2586,7 +2586,7 @@
       "aba": "Desafios",
       "titulo": "Desafios (80)",
       "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
-      "resumo": "São 80: 50 dão o troféu e **70 fecham os 100%**, então dá pra pular 10. Marque aqui o que já fez.",
+      "resumo": "Nomes iguais aos do seu jogo. O que está riscado você já fez.",
       "blocos": [
         {
           "tipo": "soma",
@@ -2609,15 +2609,15 @@
           "titulo": "Combate",
           "itens": [
             {
-              "t": "Matança rápida",
+              "t": "Eliminações rápidas",
               "txt": "3 mortes em menos de 30 s."
             },
             {
-              "t": "Corpo a corpo",
-              "txt": "5 nocautes seguidos sem morrer."
+              "t": "Combate corpo a corpo",
+              "txt": "5 mortes ou nocautes seguidos com arma branca, sem morrer."
             },
             {
-              "t": "Explosivo",
+              "t": "Combate explosivo",
               "txt": "3 mortes ou feridos com um explosivo só."
             },
             {
@@ -2625,27 +2625,27 @@
               "txt": "4 mortes com tiro na cabeça num uso do Foco de combate."
             },
             {
-              "t": "Tiro do carro",
+              "t": "Tiros de veículo",
               "txt": "5 mortes atirando do carro em menos de 1 min, sem sair."
             },
             {
-              "t": "Atirador furtivo",
+              "t": "Tiros de precisão furtivos",
               "txt": "7 mortes sem alertar ninguém com sniper de luneta, sem morrer nem ser preso."
             },
             {
-              "t": "Incendiário",
+              "t": "Piromania",
               "txt": "5 mortos ou feridos por fogo em menos de 15 s."
             },
             {
-              "t": "Revólver na cabeça",
+              "t": "Tiros na cabeça com revólver",
               "txt": "6 tiros na cabeça com revólver, sem recarregar nem trocar de arma."
             },
             {
-              "t": "Sniper de longe",
-              "txt": "3 mortes em menos de 10 s a 300 pés (uns 90 m) de luneta."
+              "t": "Tiros de precisão distantes",
+              "txt": "3 mortes em menos de 10 s a 91,5 metros de luneta."
             },
             {
-              "t": "Alto explosivo",
+              "t": "Alta explosividade",
               "txt": "8 mortos ou feridos por explosivo em menos de 20 s, sem levar dano."
             }
           ]
@@ -2653,46 +2653,46 @@
         {
           "tipo": "checks",
           "id": "des-crime",
-          "titulo": "Crime",
+          "titulo": "Criminalidade",
           "itens": [
             {
-              "t": "Assalto a pedestre",
+              "t": "Assaltos de rua",
               "txt": "Roubar 5 pedestres."
             },
             {
-              "t": "Assalto a loja",
+              "t": "Assaltos",
               "txt": "Roubar 3 lojas num dia, sem morrer nem ser preso."
             },
             {
-              "t": "Roubo de carro",
+              "t": "Roubo de carros",
               "txt": "Roubar 3 carros e levar ao Pay ’n’ Spray num dia, sem morrer nem ser preso."
             },
             {
-              "t": "Farra de assaltos",
+              "t": "Onda de assaltos de rua",
               "txt": "Tirar $500 de pedestres num dia."
             },
             {
-              "t": "Viatura roubada",
+              "t": "Roubo de viaturas",
               "txt": "Ficar 5 min procurado dentro de uma viatura roubada."
             },
             {
-              "t": "Armas da polícia",
+              "t": "Roubo de armas policiais",
               "txt": "Pegar arma no porta-malas de 5 viaturas diferentes."
             },
             {
-              "t": "Farra nas lojas",
+              "t": "Onda de assaltos",
               "txt": "Roubar 2 lojas em cada um dos 5 condados em menos de 20 min."
             },
             {
-              "t": "Guincho na viatura",
-              "txt": "Rebocar uma viatura com gente dentro por 1 milha sem parar."
+              "t": "Reboque policial",
+              "txt": "Guinchar uma viatura com gente dentro por 1,6 km sem parar."
             },
             {
-              "t": "Farra de carros",
+              "t": "Onda de roubo de carros",
               "txt": "Registrar ou pintar carros roubados de 10 marcas em menos de 30 min."
             },
             {
-              "t": "Ladrão de carro profissional",
+              "t": "Profissional do roubo de carros",
               "txt": "Ganhar $100.000 vendendo carros roubados num dia."
             }
           ]
@@ -2703,7 +2703,7 @@
           "titulo": "Exploração",
           "itens": [
             {
-              "t": "WAiNK",
+              "t": "Locais de WAiNK",
               "txt": "Escanear 4 pontos turísticos, curiosidades ou esculturas."
             },
             {
@@ -2711,7 +2711,7 @@
               "txt": "Chegar ao topo dos 5 prédios mais altos do Condado de Vice-Dale."
             },
             {
-              "t": "Cartas",
+              "t": "Cartas colecionáveis",
               "txt": "Achar 3 cartas em cada um dos 5 condados."
             },
             {
@@ -2719,19 +2719,19 @@
               "txt": "Descobrir 100 entre animais, carros e armas."
             },
             {
-              "t": "Mergulho",
+              "t": "Descobertas subaquáticas",
               "txt": "Explorar 25 pontos subaquáticos."
             },
             {
-              "t": "Passeio de trem",
-              "txt": "1 milha de trem em cada um dos 5 condados num dia."
+              "t": "Tour ferroviário",
+              "txt": "1,6 km de trem em cada um dos 5 distritos num dia, sem pular a viagem."
             },
             {
-              "t": "Tesouros do fundo",
+              "t": "Tesouros subaquáticos",
               "txt": "Achar 85 tesouros subaquáticos."
             },
             {
-              "t": "Naufrágios Black Hole",
+              "t": "Destroços de redemoinhos no oceano",
               "txt": "Achar os 11."
             },
             {
@@ -2739,7 +2739,7 @@
               "txt": "Passar por todas as cidades de Leonida num dia, saindo do carro só para abastecer."
             },
             {
-              "t": "Helipontos",
+              "t": "Sobrevoos de heliponto",
               "txt": "Passar a até 100 pés (uns 30 m) sobre os 41 helipontos de Vice City e Vice Beach em menos de 10 min."
             }
           ]
@@ -2747,46 +2747,46 @@
         {
           "tipo": "checks",
           "id": "des-fisico",
-          "titulo": "Físico",
+          "titulo": "Exercícios",
           "itens": [
             {
-              "t": "Academia",
+              "t": "Inscrição em academia",
               "txt": "Entrar em qualquer academia."
             },
             {
-              "t": "A pé",
-              "txt": "5 milhas a pé num dia."
+              "t": "Caminhada",
+              "txt": "8 km a pé num dia."
             },
             {
-              "t": "Ciclista",
-              "txt": "15 milhas de bicicleta num dia."
+              "t": "Pedalada",
+              "txt": "24 km de bicicleta num dia."
             },
             {
-              "t": "Nadador",
-              "txt": "3 milhas nadando num dia."
+              "t": "Profissional da natação",
+              "txt": "4,9 km nadando num dia."
             },
             {
-              "t": "Treino completo",
+              "t": "Treino equilibrado",
               "txt": "Usar todo tipo de aparelho da academia num dia."
             },
             {
-              "t": "Força",
+              "t": "Regime de força",
               "txt": "Força nível 4 com Jason e Lucia juntos por 5 dias seguidos."
             },
             {
-              "t": "Cardio",
+              "t": "Regime de cárdio",
               "txt": "Cardio nível 4 com os dois por 5 dias seguidos."
             },
             {
-              "t": "Corrida em Waning Sands",
+              "t": "Corrida de Areias Poentes",
               "txt": "Do portão do píer Tip até Waning Sands a pé em menos de 13 min, sem levar dano."
             },
             {
-              "t": "Nado em Tequesta",
+              "t": "Natação de Tequesta",
               "txt": "De Tequesta Retreat até Starfish Island em menos de 15 min."
             },
             {
-              "t": "Pedal em Southwind",
+              "t": "Ciclismo de Southwind",
               "txt": "Da Williams Guest House (Graysn) ao Chicky’s Tiki Bar (Southwind) em menos de 22 min sem cair."
             }
           ]
@@ -2797,11 +2797,11 @@
           "titulo": "Compras",
           "itens": [
             {
-              "t": "Oficina",
+              "t": "Modificador de veículos",
               "txt": "5 modificações numa oficina de tunagem."
             },
             {
-              "t": "Mercado",
+              "t": "Boas compras",
               "txt": "Gastar mais de $250 em conveniência ou adega num dia."
             },
             {
@@ -2809,11 +2809,11 @@
               "txt": "Comprar 3 pistolas e 3 armas longas na Ammu-Nation."
             },
             {
-              "t": "Bem cuidado",
+              "t": "Bem arrumado",
               "txt": "Gastar mais de $1.000 em barbearia ou salão."
             },
             {
-              "t": "Armas estilosas",
+              "t": "Armamento estiloso",
               "txt": "Melhorias visuais em 5 pistolas e 5 armas longas."
             },
             {
@@ -2821,15 +2821,15 @@
               "txt": "Gastar mais de $5.000 em roupa."
             },
             {
-              "t": "Carro sob medida",
+              "t": "Nave personalizada",
               "txt": "Gastar mais de $20.000 numa visita só à oficina."
             },
             {
-              "t": "Arsenal",
+              "t": "Fortemente armado",
               "txt": "Gastar mais de $50.000 na Ammu-Nation."
             },
             {
-              "t": "Tunador sério",
+              "t": "Modificador dedicado",
               "txt": "Gastar mais de $125.000 em oficinas."
             },
             {
@@ -2844,43 +2844,43 @@
           "titulo": "Esportes",
           "itens": [
             {
-              "t": "Basquete iniciante",
+              "t": "Novato do basquete",
               "txt": "Acertar em 3 cestas diferentes num dia."
             },
             {
-              "t": "Golfe iniciante",
+              "t": "Novato do golfe",
               "txt": "18 buracos no King Gator ou Frontier em menos de 30 min, 3 abaixo do par ou melhor."
             },
             {
-              "t": "Sequência no basquete",
+              "t": "Sequência de basquete",
               "txt": "10 cestas seguidas em menos de 2 min."
             },
             {
-              "t": "Sequência na sinuca",
+              "t": "Sequência de sinuca",
               "txt": "Ganhar sinuca em 3 lugares diferentes num dia sem perder nem desistir."
             },
             {
-              "t": "Basquete pelo mapa",
+              "t": "Tour de basquete",
               "txt": "Fazer cesta em todos os condados."
             },
             {
-              "t": "Golfe profissional",
+              "t": "Profissional do golfe",
               "txt": "18 buracos no King Gator e no Frontier no mesmo dia, no par ou melhor."
             },
             {
-              "t": "Tabela tripla",
+              "t": "Ricochete triplo",
               "txt": "Bater a branca em 3 tabelas antes de encaçapar."
             },
             {
-              "t": "Basquete profissional",
+              "t": "Profissional do basquete",
               "txt": "Acertar nas 100 cestas de Leonida."
             },
             {
-              "t": "Bola 8 na saída",
+              "t": "Largada de bola 8",
               "txt": "Ganhar encaçapando a bola 8 na tacada de saída."
             },
             {
-              "t": "Dois hole in one",
+              "t": "Hole in one duplo",
               "txt": "Dois hole in one seguidos na mesma partida no King Gator ou Frontier."
             }
           ]
@@ -2891,15 +2891,15 @@
           "titulo": "Sobrevivência",
           "itens": [
             {
-              "t": "Jacarés",
+              "t": "Abates de jacarés",
               "txt": "Matar 3 jacarés selvagens."
             },
             {
-              "t": "Peixe grande",
-              "txt": "Pescar um peixe de 20 libras (uns 9 kg) ou mais."
+              "t": "História de pescador",
+              "txt": "Pescar um peixe de 9,1 kg ou mais."
             },
             {
-              "t": "Atirador",
+              "t": "Atirador de precisão",
               "txt": "Ganhar medalha nos dois estandes de tiro no mesmo dia."
             },
             {
@@ -2907,23 +2907,23 @@
               "txt": "Pescar 3 peixes com cada tipo de isca num dia."
             },
             {
-              "t": "Zoólogo",
+              "t": "Zoologista",
               "txt": "Estudar 20 espécies."
             },
             {
-              "t": "Pescador",
+              "t": "Fisgando bastante",
               "txt": "Pescar 4 espécies em menos de 6 min."
             },
             {
-              "t": "Atirador profissional",
+              "t": "Atirador de precisão profissional",
               "txt": "Ouro no desafio Mestre em 3 provas seguidas do estande, sem falhar nem desistir."
             },
             {
-              "t": "Caçada",
+              "t": "Onda de caçadas",
               "txt": "Matar javali, cascavel e pantera em menos de 15 min sem levar dano."
             },
             {
-              "t": "Pescador profissional",
+              "t": "Fisgando tudo",
               "txt": "Pescar todas as espécies."
             },
             {
@@ -2938,12 +2938,12 @@
           "titulo": "Veículos",
           "itens": [
             {
-              "t": "Descoberta",
+              "t": "Descoberta de veículos",
               "txt": "Examinar ou descobrir 6 veículos."
             },
             {
               "t": "Empinada",
-              "txt": "Empinar a moto por 0,25 milha."
+              "txt": "Empinar por 400 metros."
             },
             {
               "t": "Sequência de vitórias",
@@ -2951,31 +2951,31 @@
             },
             {
               "t": "Acelerado",
-              "txt": "Ficar acima de 100 mph (160 km/h) por 2 milhas (uns 3 km)."
+              "txt": "Ficar acima de 161 km/h por 3,2 km."
             },
             {
-              "t": "Salto na ponte",
-              "txt": "Pular mais de 100 pés sobre uma ponte levadiça 3 vezes sem sair do carro."
+              "t": "Salto de ponte levadiça",
+              "txt": "Pular mais de 31 metros sobre uma ponte levadiça 3 vezes sem sair do veículo."
             },
             {
               "t": "Velocidade máxima",
-              "txt": "175 mph (280 km/h) em carro, caminhão ou moto."
+              "txt": "Chegar a 282 km/h em carro, caminhão ou moto."
             },
             {
               "t": "Pouso no trem",
               "txt": "Pousar um avião num trem andando sem destruir."
             },
             {
-              "t": "Salto no Oceanário",
-              "txt": "Saltar de 0,5 milha ou mais e cair de paraquedas no tanque da orca ou dos golfinhos sem morrer."
+              "t": "Salto do aquário",
+              "txt": "Saltar de uma aeronave a 800 metros ou mais e cair de paraquedas no tanque das orcas ou dos golfinhos do Aquário de Vice City sem morrer."
             },
             {
-              "t": "Rali",
+              "t": "Vencedor de Rali",
               "txt": "**Corrida.** 3 vitórias seguidas no mesmo dia do jogo, uma em cada: Thrillbilly Mud Club, Gellhorn Raceway e Boone Speedway. Sem desistir nem reiniciar."
             },
             {
-              "t": "Salto no trem",
-              "txt": "Pular 75 pés ou mais de moto em cima de um trem andando, 2 vezes em 20 min."
+              "t": "Salto do trem",
+              "txt": "Saltar de moto a mais de 23 metros e pousar num trem andando, 2 vezes em 20 min."
             }
           ]
         },

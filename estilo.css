@@ -525,3 +525,5 @@ body:has(#visual:not([hidden])) .instalar{display:none}
 .g-cem-l.ok .g-cem-t small,.g-cem-l.ok .g-cem-v b{color:var(--verde)}
 .g-cem-l.ok .g-trilho span{background:var(--verde)}
 .g-tro-placar .g-sub{margin:10px 0 0;font-size:14px}
+.g-cem-t small b{color:var(--texto);font-weight:600}
+.g-so{margin:12px 0 0;font-size:16px;font-weight:600;color:var(--texto)}

@@ -37,7 +37,7 @@ B=[('corridas','Corridas únicas',30,40,COR,'Repetir a mesma não conta, nem a i
 ('flamingos','Flamingos de cocaína',100,125,[91119],'Só os de bico preto e branco.'),
 ('playlists','Playlists únicas',2,2,[],''),
 ('estilos','Estilos descobertos',70,79,[],'')]
-C=[('modelos','Modelos de carro escaneados',200,277,[],'Pelo WAiNK. Os “de destaque” não contam.'),
+C=[('modelos','Veículos descobertos',200,277,[],'Barcos, motos e aeronaves contam; a aba Distintos não. O que mais falta pra você: barcos (14), carros potentes (8), caminhões (8), militares (6) e motos (6).'),
 ('armas','Armas padrão achadas',50,66,[],''),('animais','Animais estudados',100,255,[],'Basta olhar com o binóculo.')]
 assert len(A+B+C)==35
 def lin(q): return [dict(k=k,n=n,p=p,t=t,c=c,nota=o,**({'u':'$'} if p>=100000 else {}),**({'conj':CARTAS} if k=='cartas' else {})) for k,n,p,t,c,o in q]
@@ -48,20 +48,13 @@ t.update(titulo='O que falta pros 100%',resumo='O necessário pra cada coisa, j�
  blocos=[{'tipo':'cem','grupos':[['Exploração e atividades',lin(B)],['História e tarefas',lin(A)],['Descobertas',lin(C)]]},dicas])
 g['topicos']=[a for a in g['topicos'] if a['id'] in('trofeus',)]+[t]+[a for a in g['topicos'] if a['id'] not in('trofeus','cem')]
 de=next(a for a in g['topicos'] if a['id']=='desafios')
-de['resumo']='São 80: 50 dão o troféu e **70 fecham os 100%**, então dá pra pular 10. Marque aqui o que já fez.'
 de['blocos']=[{'tipo':'soma','pre':'des-','total':80,'metas':[[50,'troféu'],[70,'100%']]}]+[b for b in de['blocos'] if b['tipo']!='soma']
-for b in de['blocos']:
-    if b.get('id')=='des-veiculos':
-        b['itens'][2].update(txt='**Corrida.** 1º lugar em 3 corridas: uma com muscle, uma com esportivo e uma com superesportivo.')
-        b['itens'][3].update(txt='Ficar acima de 100 mph (160 km/h) por 2 milhas (uns 3 km).')
-        b['itens'][8].update(txt='**Corrida.** 3 vitórias seguidas no mesmo dia do jogo, uma em cada: Thrillbilly Mud Club, Gellhorn Raceway e Boone Speedway. Sem desistir nem reiniciar.')
 # avisos no mapa: por grupo (g) e por categoria (c)
-x['metas']={'g':{'27136':'30 das 40 corridas, 10 ouros dos 13 desafios e os 42 drones','27127':'300 das 397','27134':'100 de 110','27138':'15 das 18 coleções inteiras','27140':'as 39'},
- 'c':{'29011':'90','91119':'100','29085':'10 ouros','29142':'as 42','91146':'as 33','29015':'2','29061':'vencer 5 adversários','29017':'ouro em tudo','29028':'só jogar','91126':'15 (troféu: 18)','29022':'todos','29023':'todos','29024':'todas'}}
+x['metas']={'g': {'27136': 'faça só 30 das 40 corridas e 10 ouros dos 13 desafios. Drones, os 42', '27127': 'são 397, faça só 300', '27134': 'são 110, faça só 100', '27138': 'são 18 coleções, complete só 15', '27140': 'precisa das 39'}, 'c': {'29011': 'são 100, faça só 90', '91119': 'são 125, faça só 100', '29085': 'são 13, faça só 10 (de ouro)', '29142': 'precisa das 42', '91146': 'precisa das 33', '29015': 'são 3, faça só 2', '29061': 'são 7 adversários, vença só 5', '29017': 'precisa de ouro em tudo', '29028': 'basta jogar', '91126': 'são 18, faça só 15 (mas o troféu pede as 18)', '29022': 'precisa de todos', '29023': 'precisa de todos', '29024': 'precisa de todas'}}
 x['cem']=sorted({*COR,29085,29142,*ACR,29011,29017,29061,29015,29028,91132,*CARTAS,*WA,91146,91117,29093,29120,91124,91125,91126,91119,29143,29183,*GANG,29022,29023,29024,29025,29026,29027})
 ids={c['id'] for c in d['categorias']+x['categorias']};assert set(x['cem'])<=ids
 # mínimos que os troféus já provam
-pr.update(versao=pr['versao']+1,cem={'historia':1,'corridas':20,'notas':250000,'waink':2,'meditacao':5,'desafios':24,'cofres':5,'modelos':100})
+pr.update(versao=pr['versao']+1,cem={'historia':1,'corridas':20,'notas':250000,'waink':2,'meditacao':5,'desafios':24,'cofres':5,'modelos':194})
 json.dump(g,open(P+'guia.json','w'),ensure_ascii=False,indent=2)
 json.dump(x,open(P+'extras.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(pr,open(P+'progresso.json','w'))
