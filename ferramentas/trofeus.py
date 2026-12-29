@@ -32,7 +32,7 @@ T={0:('Vice City cobra caro!','Vice Got a Price!','platina','Conquiste todos os 
 49:('A verdade está lá fora','The Truth Is Out There',B,'Encontrar o OVNI.'),50:('Strike','Ten Pin',B,'Derrubar 10 pessoas com golpes passando de moto ou bicicleta.'),
 51:('Lavou, tá novo','Dime on the Dollar',B,'Ganhar $250.000 lavando cédulas marcadas.'),52:('Eu mereço','Treat Yo Self',B,'Gastar $100.000 em lojas.'),
 53:('Tudo reservado','Little Boxes',B,'Comprar todas as garagens.'),54:('Tá na mão','On the Spot',B,'Registrar 10 veículos no Scooter Bros.')}
-JA=[*range(1,13),18,21,23,25,26,32,34,36,38,39,40,46,48,51,52,53,54]
+JA=[*range(1,13),18,21,23,25,26,32,34,36,38,39,40,41,46,48,51,52,53,54]
 assert len(JA)==29 and len(T)==55
 R,M,L='rapido','medio','longo'
 # dicas do que falta: ritmo, progresso visto em 27/12, passos, botões (id do ponto, 'so:categoria' ou 'rota:id')
@@ -86,5 +86,5 @@ t={'id':'trofeus','aba':'Troféus','titulo':'Troféus','resumo':'Os que faltam v
  'blocos':[{'tipo':'trofeus','id':'trofeus','itens':itens},{'tipo':'dicas','itens':[{'t':'Trapaça','txt':'Códigos de trapaça desligam os troféus e o save.'},{'t':'Salve antes','txt':'Use um slot novo antes do tanque, das joalherias e do Foco: se der errado, é só voltar.'}]}]}
 g['topicos']=[t]+[a for a in g['topicos'] if a['id']!='trofeus']
 json.dump(g,open(P+'guia.json','w'),ensure_ascii=False,indent=2)
-pr.pop('so',None);pr.update(versao=pr['versao']+1,mostrar=[],marcados=[f'trofeus:{n}' for n in JA])
+pr.pop('so',None);pr.update(versao=pr['versao']+1,mostrar=[],marcados=[f'trofeus:{n}' for n in JA]+[k for k in pr['marcados'] if not k.startswith('trofeus:')])
 json.dump(pr,open(P+'progresso.json','w'))

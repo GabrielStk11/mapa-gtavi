@@ -1,7 +1,7 @@
 // Guarda o app para abrir sem internet; os pedaços do mapa vão ficando guardados conforme você navega.
 // o nome do cache leva o endereço do mapa
 const BASE = new URL('./', self.location).pathname;
-const VERSAO = 'leonida-v65' + BASE;
+const VERSAO = 'leonida-v66' + BASE;
 const APP = ['./', 'index.html', 'estilo.css', 'botoes.js', 'app.js', 'guia.js', 'guia.json', 'dados.json', 'extras.json', 'progresso.json', 'rotas.json', 'visual.js', 'visual.json', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-180.png', 'icones/lista.png', 'icones/mapa.png'];
 // ícones do jogo usados no guia
@@ -38,6 +38,15 @@ self.addEventListener('fetch', (e) => {
       if (resp.ok || resp.type === 'opaque') e.waitUntil(guardarTile(req, resp.clone()));
       return resp;
     })));
+    return;
+  }
+
+  // capas dos troféus: ficam guardadas depois da primeira vez
+  if (url.pathname.startsWith('/assets/trophies/')) {
+    e.respondWith(caches.open(FOTOS).then((c) => c.match(req).then((achou) => achou || fetch(req).then((resp) => {
+      if (resp.ok || resp.type === 'opaque') c.put(req, resp.clone());
+      return resp;
+    }))));
     return;
   }
 

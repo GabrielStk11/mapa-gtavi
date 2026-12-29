@@ -476,37 +476,76 @@ body:has(#visual:not([hidden])) .instalar{display:none}
 @media(min-width:800px){.g-mels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .g-mel .spoiler:not(.visto)::before{content:"SPOILER"}
 
-/* guia: troféus */
+/* guia: placar usado em 100% e desafios */
 .g-tro-placar{margin:0 0 6px;padding:14px;border-radius:16px;background:var(--superficie)}
 .g-tro-placar p{margin:0 0 8px;font-size:16px}
 .g-tro-placar p b{font-family:var(--titulo);font-size:30px;line-height:1;color:var(--ambar,#FFB03B)}
-.g-tro-filtro{display:flex;gap:6px;margin-top:12px}
-.g-tro-filtro button{flex:1;min-height:44px;border:1px solid var(--linha);border-radius:12px;background:transparent;color:var(--texto);font:inherit;font-size:14px;font-weight:600}
-.g-tro-filtro button[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:#fff}
-.g-tros{display:grid;gap:14px}
-.g-tros .g-secao{margin:12px 0 0}
-.g-tro{--c:#D08A5B;padding:16px;border-radius:16px;background:#0A0E24;border:1px solid var(--linha)}
-.g-tro.prata{--c:#C9D3E6}.g-tro.ouro{--c:#FFC94D}.g-tro.platina{--c:#8FD3FF}
-.g-tro-cab{display:flex;gap:12px;align-items:center}
-.g-tro-cab svg{width:34px;height:34px;flex:none;fill:var(--c)}
-.g-tro-cab h4{margin:0;font-family:var(--titulo);font-weight:800;font-size:25px;line-height:1.05}
-.g-tro-cab p{margin:3px 0 0;font-size:13px;color:var(--c)}
-.g-tro-req{margin:10px 0 0;color:var(--texto-2)}
-.g-tro-prog{margin:8px 0 0;font-size:14.5px}
-.g-tro-prog b{color:var(--c)}
-.g-tro ol{list-style:none;margin:10px 0 0;padding:2px 12px;border-radius:12px;background:var(--superficie);counter-reset:m}
-.g-tro ol li{counter-increment:m;display:flex;gap:10px;padding:9px 0;font-size:14.5px;line-height:1.4}
-.g-tro ol li+li{border-top:1px solid var(--linha)}
-.g-tro ol li>span{min-width:0}
-.g-tro ol li::before{content:counter(m);flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#0A0E24;font-weight:800;font-size:13px}
-.g-tro.feito{border-color:var(--verde)}
-.g-tro .g-nota{margin-top:10px}
 .abas{overflow-x:auto;scrollbar-width:none}
 .aba{flex:1 0 auto;padding:0 8px}
 .abas{flex:none}
-.g-tro .g-mel-feito[aria-pressed=false]{flex:1 1 100%;background:transparent;border:1px solid var(--verde);color:var(--verde)}
-.g-tro-req{line-height:1.4}
 @media(max-width:480px){.abas{gap:3px;padding:0 10px 8px}.aba{padding:0 5px;font-size:12.5px}}
+
+/* guia: troféus */
+.tacas-def{position:absolute;width:0;height:0}
+.taca{display:block;width:100%;height:100%}
+.tro-placar{margin-top:16px;padding:16px;border-radius:18px;background:var(--superficie)}
+.tro-total{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.tro-total b{font-family:var(--titulo);font-size:34px;line-height:1;color:var(--sol)}
+.tro-total strong{font-size:18px}
+.tro-placar ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.tro-placar li{display:grid;justify-items:center;gap:2px}
+.tro-placar li .taca{width:44px;height:44px}
+.tro-placar li b{font-size:18px;line-height:1.2}
+.tro-placar li small{font-size:14px;font-weight:500;color:var(--texto-2)}
+.tro-placar li span{font-size:12.5px;color:var(--texto-2)}
+.tro-filtro{display:flex;gap:6px;margin:12px 0 0}
+.tro-filtro button{flex:1;min-height:44px;border:1px solid var(--linha);border-radius:12px;background:transparent;color:var(--texto);font-size:14px;font-weight:600}
+.tro-filtro button[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.tros{display:grid;gap:8px;margin-top:14px}
+.tros .g-secao{margin:14px 0 2px}
+.tro{border-radius:16px;background:#0A0E24;border:1px solid var(--linha);--c:#D08A5B}
+.tro.prata{--c:#C9D3E6}.tro.ouro{--c:#FFC94D}.tro.platina{--c:#A9D4FF}
+.tro.feito{border-color:var(--verde)}
+.tro summary{list-style:none;display:grid;grid-template-columns:68px minmax(0,1fr) 46px;gap:12px;align-items:center;padding:10px;cursor:pointer}
+.tro summary::-webkit-details-marker{display:none}
+.tro-capa{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:10px;background:var(--superficie)}
+.tro-capa .taca{width:60%;height:60%}
+.tro-capa img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.tro-ok{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--verde);color:#0A0E24;border:2px solid #0A0E24;font-style:normal;font-weight:800;font-size:13px}
+.tro-txt{display:grid;gap:3px;line-height:1.3}
+.tro-txt strong{font-size:16px}
+.tro-txt>span{font-size:13.5px;color:var(--texto-2)}
+.tro-txt em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--verde)}
+.tro-barra{display:flex;align-items:center;gap:8px}
+.tro-barra .g-trilho{flex:1}
+.tro-barra b{font-size:12.5px;color:var(--texto)}
+.tro-grau{display:grid;justify-items:center;gap:2px}
+.tro-grau .taca{width:36px;height:36px}
+.tro-grau small{font-size:11.5px;color:var(--c)}
+.tro-mais{padding:2px 12px 12px}
+.tro-en{font-size:13px;color:var(--texto-2)}
+.tro-onde{font-size:14.5px}
+.tro-onde b{color:var(--c)}
+.tro ol{list-style:none;margin:10px 0 0;padding:2px 12px;border-radius:12px;background:var(--superficie);counter-reset:m}
+.tro ol li{counter-increment:m;display:flex;gap:10px;padding:9px 0;font-size:14.5px;line-height:1.4}
+.tro ol li+li{border-top:1px solid var(--linha)}
+.tro ol li>span{min-width:0}
+.tro ol li::before{content:counter(m);flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--c);color:#0A0E24;font-weight:800;font-size:13px}
+.tro .g-nota{margin-top:10px}
+.tro .tro-marcar{flex:1 1 100%;background:transparent;border:1px solid var(--verde);color:var(--verde)}
+.tro.feito .tro-marcar{border-color:var(--linha);color:var(--texto-2)}
+#tro-conf{width:min(340px,calc(100% - 40px));padding:22px 18px 18px;border:1px solid var(--linha);border-radius:20px;background:var(--noite);color:var(--texto);text-align:center;box-shadow:var(--sombra)}
+#tro-conf::backdrop{background:rgba(5,8,22,.75)}
+#tro-conf .tro-capa{width:120px;height:120px;margin:0 auto;border-radius:14px}
+#tro-conf h3{margin:14px 0 4px;font-size:20px;line-height:1.2}
+#tro-conf p{margin:0;color:var(--texto-2)}
+#tro-conf div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+#tro-conf .btn{padding:0 8px;font-size:15px}
+#tro-aviso{position:fixed;left:50%;bottom:calc(20px + var(--base-segura));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 24px);padding:6px 6px 6px 16px;border-radius:16px;background:var(--texto);color:var(--noite);font-size:14px;font-weight:600;line-height:1.25;box-shadow:var(--sombra)}
+#tro-aviso button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--noite);color:#fff;font-weight:600}
+#btn-trofeus{color:var(--sol)}
+#btn-dia{color:var(--texto)}
+@media(max-width:480px){.topo{gap:6px}.topo .btn-flut{width:44px;height:44px}.topo .busca{height:44px;padding-left:12px;gap:6px}}
 
 /* contador dos 100% */
 .meta{display:block;font-style:normal;font-weight:500;font-size:12px;line-height:1.3;color:var(--verde);margin-top:1px}

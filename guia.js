@@ -49,6 +49,40 @@
   }
   let verTrofeus = 'faltam';
   const GRAU = { platina: 'Platina', ouro: 'Ouro', prata: 'Prata', bronze: 'Bronze' };
+  // capas oficiais, vindas do site Gamer Guides (na ordem da lista do PS5)
+  const CAPA = (n) => `https://www.gamerguides.com/assets/trophies/467/${49860 + n}.jpeg`;
+  const METAL = { platina: ['#F4FBFF', '#A9C8E6', '#5F7FA6'], ouro: ['#FFF3B8', '#F2BE3A', '#A86A0C'], prata: ['#FFFFFF', '#BCC5D3', '#6F7A8C'], bronze: ['#FFD9B8', '#CB7B43', '#7A3D17'] };
+  const TACAS = `<svg class="tacas-def" aria-hidden="true">${Object.entries(METAL).map(([g, c]) => `<linearGradient id="mt-${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient><linearGradient id="mb-${g}" x1="0" x2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset=".35" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>`).join('')}</svg>`;
+  const taca = (g) => `<svg class="taca" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 10H6.500c-.5 8 3 13.500 10 15M35 10h6.500c.5 8-3 13.500-10 15" fill="none" stroke="url(#mb-${g})" stroke-width="3.400" stroke-linecap="round"/><path d="M12 5h24c.6 12-2.600 21.500-9.200 24.500V35h-5.600v-5.500C14.600 26.500 11.400 17 12 5z" fill="url(#mt-${g})"/><path d="M15.500 8c0 8 1.700 13.500 4.700 16.500" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M17.500 35h13l2 4h-17z" fill="url(#mb-${g})"/><rect x="12.500" y="39" width="23" height="5" rx="1.600" fill="url(#mb-${g})"/>${g === 'platina' ? '<path d="m24.500 9.500 1.900 4 4.400.6-3.200 3 .8 4.400-3.900-2.100-3.900 2.100.8-4.400-3.200-3 4.400-.6z" fill="#fff" stroke="#5F7FA6" stroke-width=".8"/>' : ''}</svg>`;
+  const abertos = new Set(), recemMexidos = new Set();
+  let tDesfazer;
+  function trocarTrofeu(k, sim) {
+    if (sim) marcados.add(k); else marcados.delete(k);
+    recemMexidos.add(k); salvarMarcados(); repintar();
+  }
+  function avisoDesfazer(txt, desfaz) {
+    let a = $('#tro-aviso');
+    if (!a) { a = document.createElement('div'); a.id = 'tro-aviso'; a.setAttribute('role', 'status'); $('#guia').append(a); }
+    a.innerHTML = `<span>${esc(txt)}</span><button>Desfazer</button>`; a.hidden = false;
+    a.querySelector('button').onclick = () => { desfaz(); a.hidden = true; };
+    clearTimeout(tDesfazer); tDesfazer = setTimeout(() => { a.hidden = true; }, 8000);
+  }
+  function confirmarTrofeu(k) {
+    const i = dados.topicos.find((t) => t.id === 'trofeus').blocos.find((b) => b.tipo === 'trofeus').itens.find((x) => `trofeus:${x.n}` === k), ja = marcados.has(k);
+    const d = document.createElement('dialog');
+    d.id = 'tro-conf'; d.setAttribute('aria-labelledby', 'tro-conf-t');
+    d.innerHTML = `<span class="tro-capa">${taca(i.g)}<img src="${CAPA(i.n)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+      <h3 id="tro-conf-t">${fmtB(i.t)}</h3><p>${ja ? 'Tirar este troféu dos conquistados?' : 'Você já ganhou este troféu no PS5?'}</p>
+      <div><button class="btn btn-2" value="nao">${ja ? 'Deixar marcado' : 'Ainda não'}</button><button class="btn" value="sim">${ja ? 'Sim, desmarcar' : 'Sim, já ganhei'}</button></div>`;
+    d.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b && e.target !== d) return;
+      d.close();
+      if (b && b.value === 'sim') { trocarTrofeu(k, !ja); avisoDesfazer(`${i.t}: ${ja ? 'desmarcado' : 'marcado'}`, () => trocarTrofeu(k, ja)); }
+    });
+    d.addEventListener('close', () => d.remove());
+    $('#guia').append(d); d.showModal();
+  }
   const RITMO = { rapido: 'Rápidos', medio: 'Médios', longo: 'Longos', solto: 'Outros' };
   const lerMarcados = () => { try { marcados = new Set(JSON.parse(localStorage.getItem(CHAVE_CHECK) || '[]')); } catch { /* sem armazenamento */ } };
   const BLOCOS_SOMA = () => R.soma(dados.topicos.find((t) => t.id === 'desafios').blocos.find((b) => b.tipo === 'soma'));
@@ -144,25 +178,31 @@
     soma: (b) => { const n = contaPre(b.pre); return `<div class="g-tro-placar" data-soma><p><b>${n}</b> de ${b.total} marcados</p><div class="g-trilho"><span style="width:${n / b.total * 100}%"></span></div><p class="g-so">São ${b.total}, mas faça só ${b.metas[b.metas.length - 1][0]}: já conta pros 100%.</p><p class="g-sub">${b.metas.map(([m, t]) => (n >= m ? `${t}: pronto` : `Faltam ${m - n} pro ${t}`)).join(' · ')}</p></div>`; },
 
     trofeus: (b) => {
-      const tem = (i) => marcados.has(`${b.id}:${i.n}`), f = b.itens.filter(tem).length;
-      const lista = b.itens.filter((i) => (verTrofeus === 'todos' ? true : verTrofeus === 'feitos' ? tem(i) : !tem(i)));
+      const tem = (i) => marcados.has(`${b.id}:${i.n}`), f = b.itens.filter(tem).length, tot = b.itens.length, pct = Math.floor(f / tot * 100);
+      const recem = (i) => recemMexidos.has(`${b.id}:${i.n}`); // o que ele acabou de marcar fica na tela, não some
+      const lista = b.itens.filter((i) => verTrofeus === 'todos' || recem(i) || (verTrofeus === 'feitos') === tem(i));
       let ritmo = '';
-      const cartao = (i) => {
-        const ok = tem(i), k = `${b.id}:${i.n}`;
+      const linha = (i) => {
+        const ok = tem(i), k = `${b.id}:${i.n}`, p = i.g === 'platina' ? `${pct}%: ${f} de ${tot}` : i.p, m = !ok && p && /^(\d+)%(?:: (.+))?/.exec(p);
         let cab = '';
         if (verTrofeus === 'faltam' && (i.r || 'solto') !== ritmo) { ritmo = i.r || 'solto'; cab = `<h3 class="g-secao">${RITMO[ritmo]}</h3>`; }
-        return `${cab}<article class="g-tro ${i.g}${ok ? ' feito' : ''}">
-          <div class="g-tro-cab">${ATR.trofeu}<div><h4>${fmtB(i.t)}</h4><p>${GRAU[i.g]} · ${esc(i.en)}</p></div></div>
-          <p class="g-tro-req">${fmtB(i.req)}</p>
-          ${!ok && i.p ? `<p class="g-tro-prog">Você está em <b>${fmtB(i.p)}</b></p>` : ''}
-          ${i.passos && !ok ? `<ol>${i.passos.map((p) => `<li><span>${fmtB(p)}</span></li>`).join('')}</ol>${nota(i.nota)}` : ''}
-          <div class="g-mel-acoes">${ok ? '' : (i.b || []).map(([t, v]) => `<button class="btn btn-2" data-tro-ir="${esc(v)}">${esc(t)}</button>`).join('')}
-            <button class="btn g-mel-feito" data-tro="${esc(k)}" aria-pressed="${ok}">${ok ? 'Conquistado ✓' : 'Já peguei'}</button></div>
-        </article>`;
+        return `${cab}<details class="tro ${i.g}${ok ? ' feito' : ''}" data-tro-k="${esc(k)}"${abertos.has(k) ? ' open' : ''}>
+          <summary><span class="tro-capa">${taca(i.g)}<img src="${CAPA(i.n)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="68" height="68" onerror="this.remove()">${ok ? '<i class="tro-ok" aria-hidden="true">✓</i>' : ''}</span>
+            <span class="tro-txt"><strong>${fmtB(i.t)}</strong><span>${fmtB(i.req)}</span>${ok ? '<em>Conquistado</em>' : ''}
+            ${m ? `<span class="tro-barra"><span class="g-trilho"><span style="width:${m[1]}%"></span></span><b>${m[1]}%</b></span>` : ''}</span>
+            <span class="tro-grau">${taca(i.g)}<small>${GRAU[i.g]}</small></span></summary>
+          <div class="tro-mais"><p class="tro-en">Em inglês: ${esc(i.en)}</p>
+            ${m && m[2] ? `<p class="tro-onde">Você está em <b>${fmtB(m[2])}</b></p>` : ''}
+            ${i.passos && !ok ? `<ol>${i.passos.map((x) => `<li><span>${fmtB(x)}</span></li>`).join('')}</ol>${nota(i.nota)}` : ''}
+            <div class="g-mel-acoes">${ok ? '' : (i.b || []).map(([t, v]) => `<button class="btn btn-2" data-tro-ir="${esc(v)}">${esc(t)}</button>`).join('')}
+              <button class="btn tro-marcar" data-tro="${esc(k)}">${ok ? 'Desmarcar' : 'Já ganhei este troféu'}</button></div></div>
+        </details>`;
       };
-      return `<div class="g-tro-placar"><p><b>${f}</b> de ${b.itens.length} troféus</p><div class="g-trilho"><span style="width:${f / b.itens.length * 100}%"></span></div>
-        <div class="g-tro-filtro" role="group" aria-label="Mostrar">${[['faltam', `Faltam ${b.itens.length - f}`], ['feitos', `Já tenho ${f}`], ['todos', 'Todos']].map(([v, t]) => `<button data-tro-ver="${v}" aria-pressed="${verTrofeus === v}">${t}</button>`).join('')}</div></div>
-      <div class="g-tros">${lista.map(cartao).join('') || '<p class="g-resumo">Nada por aqui.</p>'}</div>`;
+      const conta = ['platina', 'ouro', 'prata', 'bronze'].map((g) => { const x = b.itens.filter((i) => i.g === g); return `<li>${taca(g)}<b>${x.filter(tem).length}<small>/${x.length}</small></b><span>${GRAU[g]}</span></li>`; }).join('');
+      return `<div class="tro-placar"><div class="tro-total"><p><b>${f}</b> de ${tot} troféus</p><strong>${pct}%</strong></div>
+        <div class="g-trilho"><span style="width:${f / tot * 100}%"></span></div><ul>${conta}</ul></div>
+        <div class="tro-filtro" role="group" aria-label="Mostrar">${[['faltam', `Faltam ${tot - f}`], ['feitos', `Já tenho ${f}`], ['todos', 'Todos']].map(([v, t]) => `<button data-tro-ver="${v}" aria-pressed="${verTrofeus === v}">${t}</button>`).join('')}</div>
+      <div class="tros">${lista.map(linha).join('') || '<p class="g-resumo">Nada por aqui.</p>'}</div>`;
     },
 
     passos: (b) => `<ol class="g-passos">${b.itens.map((i) => `
@@ -228,7 +268,7 @@
   async function abrir() {
     const g = $('#guia');
     voltarFoco = document.activeElement;
-    g.hidden = false;
+    g.hidden = false; recemMexidos.clear();
     $('#guia-botoes').innerHTML = window.BOTOES.seletor();
     document.body.classList.add('guia-aberto');
     try {
@@ -250,6 +290,8 @@
 
   function ligar() {
     $('#btn-guia').addEventListener('click', abrir);
+    $('#guia').insertAdjacentHTML('beforeend', TACAS);
+    $('#btn-trofeus').addEventListener('click', () => { atual = 'trofeus'; abrir(); });
     $('#guia-fechar').addEventListener('click', fechar);
     $('#guia-abas').addEventListener('click', (e) => {
       const b = e.target.closest('.g-aba');
@@ -260,7 +302,7 @@
       if (cem) { mudarCem(cem.dataset.cem, +cem.dataset.d); return; }
       if (e.target.closest('[data-cem-mapa]') && window.MAPA_PRONTO) { fechar(); window.MAPA.soCem(); return; }
       const ver = e.target.closest('[data-tro-ver]');
-      if (ver) { verTrofeus = ver.dataset.troVer; repintar(); return; }
+      if (ver) { verTrofeus = ver.dataset.troVer; recemMexidos.clear(); repintar(); return; }
       const vai = e.target.closest('[data-tro-ir]');
       if (vai && window.MAPA_PRONTO) {
         const v = vai.dataset.troIr; fechar();
@@ -268,11 +310,7 @@
         return;
       }
       const tro = e.target.closest('[data-tro]');
-      if (tro) {
-        const k = tro.dataset.tro, nome = tro.closest('.g-tro').querySelector('h4').textContent;
-        if (marcados.has(k)) { if (!confirm(`Desmarcar o troféu "${nome}"?`)) return; marcados.delete(k); } else marcados.add(k);
-        salvarMarcados(); repintar(); return;
-      }
+      if (tro) { confirmarTrofeu(tro.dataset.tro); return; }
       const ir = e.target.closest('[data-ir]');
       if (ir) { fechar(); window.MAPA.abrir(+ir.dataset.ir); return; }
       const m = e.target.closest('[data-mel]');
@@ -282,6 +320,10 @@
       m.textContent = sim ? 'Feito' : 'Marcar feito';
       m.closest('.g-mel').classList.toggle('feito', sim);
     });
+    $('#guia-corpo').addEventListener('toggle', (e) => {
+      const k = e.target.dataset && e.target.dataset.troK;
+      if (k && e.target.isConnected) { if (e.target.open) abertos.add(k); else abertos.delete(k); }
+    }, true);
     $('#guia-corpo').addEventListener('change', (e) => {
       const k = e.target.dataset && e.target.dataset.k;
       if (!k) return;
@@ -308,7 +350,7 @@
     });
     // Escape fecha o guia antes de qualquer outra coisa do mapa
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !$('#guia').hidden) { e.stopImmediatePropagation(); fechar(); }
+      if (e.key === 'Escape' && !$('#guia').hidden && !$('#tro-conf')) { e.stopImmediatePropagation(); fechar(); }
     }, true);
     if (/^#(trofeus|cem|desafios)$/.test(location.hash)) { atual = location.hash.slice(1); abrir(); } else if (location.hash === '#guia') abrir();
   }

@@ -5,8 +5,8 @@
       "id": "trofeus",
       "aba": "Troféus",
       "titulo": "Troféus",
-      "resumo": "Os que faltam vêm primeiro, dos mais rápidos pros mais longos. Nenhum é perdível.",
-      "credito": "Dicas do PowerPyx e de outros guias, conferidas em 27/12/2026. O progresso mostrado é o do seu vídeo desse dia.",
+      "resumo": "Toque num troféu pra ver as dicas. Nenhum é perdível.",
+      "credito": "Capas do Gamer Guides. Dicas do PowerPyx e de outros guias, conferidas em 27/12/2026. O progresso mostrado é o do seu vídeo desse dia.",
       "blocos": [
         {
           "tipo": "trofeus",
@@ -218,20 +218,6 @@
                 ]
               ],
               "nota": "Pros 100% são 5 dos 7 conjuntos dele."
-            },
-            {
-              "n": 41,
-              "t": "O Estado da Curtição",
-              "en": "The Goodtime State",
-              "g": "bronze",
-              "req": "Explorar toda Leonida.",
-              "r": "medio",
-              "p": "59%",
-              "passos": [
-                "Pegue um avião.",
-                "Sobrevoe tudo que ainda está preto no mapa, inclusive as bordas e o mar."
-              ],
-              "b": []
             },
             {
               "n": 42,
@@ -704,6 +690,18 @@
               "en": "On the Spot",
               "g": "bronze",
               "req": "Registrar 10 veículos no Scooter Bros."
+            },
+            {
+              "n": 41,
+              "t": "O Estado da Curtição",
+              "en": "The Goodtime State",
+              "g": "bronze",
+              "req": "Explorar toda Leonida.",
+              "r": null,
+              "p": null,
+              "passos": null,
+              "b": null,
+              "nota": null
             }
           ]
         },

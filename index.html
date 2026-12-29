@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=65">
+<link rel="stylesheet" href="estilo.css?v=66">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa de Leonida"></div>
@@ -25,9 +25,12 @@
 <header class="topo">
   <div class="busca">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
-    <input id="busca" type="search" placeholder="Buscar local, categoria ou bairro" autocomplete="off" aria-label="Buscar">
+    <input id="busca" type="search" placeholder="Buscar" autocomplete="off" aria-label="Buscar">
     <button id="limpar-busca" class="btn-ic" hidden aria-label="Limpar busca"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
+  <button id="btn-trofeus" class="btn-flut" aria-label="Ver os troféus" title="Troféus">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0ZM7 5H4v1.500A3.500 3.500 0 0 0 7.500 10M17 5h3v1.500a3.500 3.500 0 0 1-3.500 3.500M12 14v3M8 20h8M9.500 17h5v3h-5Z"/></svg>
+  </button>
   <button id="btn-guia" class="btn-flut btn-guia" aria-label="Abrir o guia do jogo" title="Guia">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5Z"/></svg>
   </button>
@@ -215,9 +218,9 @@
 
 <script src="vendor/leaflet.js"></script>
 <button id="instalar" class="instalar" hidden>Instalar no celular</button>
-<script src="botoes.js?v=65"></script>
-<script src="app.js?v=65"></script>
-<script src="guia.js?v=65"></script>
-<script src="visual.js?v=65"></script>
+<script src="botoes.js?v=66"></script>
+<script src="app.js?v=66"></script>
+<script src="guia.js?v=66"></script>
+<script src="visual.js?v=66"></script>
 </body>
 </html>

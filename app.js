@@ -126,6 +126,8 @@
         // contador dos 100%: nunca abaixa o que já estava
         if (pr.cem) { const c = ler(P + 'cem', {}); Object.entries(pr.cem).forEach(([k, v]) => { c[k] = Math.max(c[k] || 0, v); }); gravar(P + 'cem', c); }
         // itens marcados do guia (troféus): mesma chave que o guia.js usa
+        // apaga marcações erradas do guia uma vez só: { ate: versão, pre: 'trofeus:' }
+        if (pr.zerar && ler(P + 'progresso-versao', 0) < pr.zerar.ate) gravar(P + 'guia-feitos', ler(P + 'guia-feitos', []).filter((k) => !k.startsWith(pr.zerar.pre)));
         if (pr.marcados && pr.marcados.length) gravar(P + 'guia-feitos', [...new Set([...ler(P + 'guia-feitos', []), ...pr.marcados])]);
         if (pr.so && catPorId.has(pr.so)) soPendente = pr.so; // abre mostrando só esta categoria
         gravar(CHAVE_FEITOS, [...feitos]);
