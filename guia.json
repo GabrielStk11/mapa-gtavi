@@ -123,6 +123,14 @@
                 [
                   "Local do OVNI",
                   "9001199"
+                ],
+                [
+                  "Laboratório",
+                  "9002629"
+                ],
+                [
+                  "Ver a sequência",
+                  "seq:alien"
                 ]
               ],
               "nota": "Aproveite: é o começo da missão que dá Vida, Fôlego e Foco permanentes. Veja na aba Melhorias."
@@ -1146,6 +1154,452 @@
             {
               "t": "Perdeu algo de gangue ou banco?",
               "txt": "Operações e bancos voltam depois de um tempo, então dá para pegar o que faltou."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "segredos",
+      "aba": "Segredos",
+      "titulo": "Segredos passo a passo",
+      "resumo": "Os easter eggs que têm ordem certa. Toque num pra abrir e vá marcando.",
+      "credito": "Dados de GTABase, Fextralife, Shacknews, VGC e TheClick.",
+      "blocos": [
+        {
+          "tipo": "seqs",
+          "itens": [
+            {
+              "id": "alien",
+              "nome": "O alienígena",
+              "icone": "👽",
+              "premio": "Vida, fôlego e foco pra sempre (Jason e Lucia)",
+              "quando": "De madrugada, do Capítulo 2 em diante",
+              "passos": [
+                {
+                  "txt": "**Abdução:** vá **sozinho**, por volta das 2h. Ache o carro vazio piscando a noroeste do Starlet Motel e siga a trilha.",
+                  "ir": "9001199",
+                  "rot": "Local do OVNI"
+                },
+                {
+                  "txt": "**Sonho:** durma com o mesmo personagem até o sonho vir. Pode levar algumas noites."
+                },
+                {
+                  "txt": "**Código:** no sonho, conte os tracinhos de luz. São 4 números, de 1 a 4, e **mudam em cada save**. Confira nas notas do celular."
+                },
+                {
+                  "txt": "**Laboratório:** salve, encha a vida e leve o Jason e a Lucia. É o prédio cercado ao sul de Hamlet, do lado do aeródromo de South Point. O portão é trancado: pule a cerca.",
+                  "ir": "9002629",
+                  "rot": "Laboratório"
+                },
+                {
+                  "txt": "**Porta:** digite o código do sonho e desça no elevador. Não entre na porta do meio, tem radiação."
+                },
+                {
+                  "txt": "**Painel de luzes:** conte os botões da esquerda pra direita e aperte **4, 3, 4, 3, 1**. Depois puxe a alavanca."
+                },
+                {
+                  "txt": "**Leite:** ponha o leite na máquina, igual no sonho, e pegue o alien na cápsula. Solta um gás venenoso: saia rápido pelo mesmo caminho."
+                },
+                {
+                  "txt": "||Lá fora começa o tiroteio e o OVNI busca o alien.|| A melhoria cai pros dois."
+                }
+              ]
+            },
+            {
+              "id": "flush",
+              "nome": "#NoFlushers: The Final Flush",
+              "icone": "🚽",
+              "premio": "Fôlego a mais pra sempre. Conta pro troféu Estranhos e doidos",
+              "quando": "Qualquer capítulo, sozinho",
+              "passos": [
+                {
+                  "txt": "**Cartaz:** escaneie o QR \"Stop! Don't Flush\" com o WAiNK no banheiro de Corsair Key. Responda **TRUTH** na mensagem.",
+                  "ir": "9000680",
+                  "rot": "Cartaz"
+                },
+                {
+                  "txt": "**Frank's Waffles, em Tequesta:** vá à noite, fale com o Dr. Merle e responda **00-00-02**.",
+                  "ir": "9001257",
+                  "rot": "Frank's Waffles"
+                },
+                {
+                  "txt": "Dirija a van dele até a estação de esgoto em Gloriana Key.",
+                  "ir": "9003711",
+                  "rot": "Estação de esgoto"
+                },
+                {
+                  "txt": "Entre com ele. Se perguntarem se vocês são eletricistas, **minta**."
+                },
+                {
+                  "txt": "**Painel:** deixe as 3 luzes verdes (a de cima já começa verde: aperte a do meio e a de baixo) e puxe a alavanca."
+                },
+                {
+                  "txt": "||Aperte o botão vermelho pra dar descarga no Merle e entre você também na câmara antes da segurança chegar.||"
+                },
+                {
+                  "txt": "**Bunker no norte do mapa:** código **3612**. ||Veja quem está lá embaixo.||",
+                  "ir": "9002674",
+                  "rot": "Bunker"
+                }
+              ]
+            },
+            {
+              "id": "russo",
+              "nome": "Bunkers do Presidente Russo",
+              "icone": "🏛️",
+              "premio": "Foco a mais pra sempre, tanque, 2 pistolas, fuzil Cold War 556 e tatuagem",
+              "quando": "A última parte abre no Capítulo 3",
+              "passos": [
+                {
+                  "txt": "**José Bermudez:** fale com o bêbado no memorial Friends of Freedom, em Downtown, e pergunte o que aconteceu de verdade.",
+                  "ir": "1091669",
+                  "rot": "Memorial"
+                },
+                {
+                  "txt": "**Apartamento dele:** NW 4th Ave, em Little Cuba. Escute a gravação."
+                },
+                {
+                  "txt": "**Bunker 1, Sharktooth Island:** código **010317**. Ligue a energia e mexa na mesa, na gaveta e no telefone.",
+                  "ir": "9001949",
+                  "rot": "Bunker 1"
+                },
+                {
+                  "txt": "**Cofre:** **2975**. Tem a pistola do Russo e a foto com o próximo código."
+                },
+                {
+                  "txt": "**Bunker 2, Grassrivers:** código **085355**. Aperte o botão da sala de controle pra abrir as portas e pegue o fuzil e o tanque.",
+                  "ir": "9000768",
+                  "rot": "Bunker 2"
+                },
+                {
+                  "txt": "**Lavagem cerebral:** aperte o botão vermelho do painel, entre na sala da TV e sente na cadeira."
+                },
+                {
+                  "txt": "Dê a volta no corredor e atenda o telefone. Pule o balcão e olhe o **relógio da recepção**."
+                },
+                {
+                  "txt": "Dê outra volta, pule a janela quebrada e atenda o telefone. Use o Foco no quarto das camas e olhe o relógio de novo."
+                },
+                {
+                  "txt": "No teclado, digite **090607** e atenda o telefone. No computador: **President / Russo / 0612** e escolha **Find the Source**."
+                },
+                {
+                  "txt": "Vá ao laboratório, atenda o telefone e olhe o relógio. Volte ao laboratório, veja a foto na parede, pegue a arma e olhe o relógio outra vez."
+                },
+                {
+                  "txt": "No computador, escolha **Break the Cycle**. ||Passe pela porta vermelha e atire no presidente.||"
+                }
+              ]
+            },
+            {
+              "id": "inferno",
+              "nome": "Satanás e o inferno",
+              "icone": "😈",
+              "premio": "Escopeta Hellspawn Comshot 12, vida a mais pra sempre, tatuagens e camiseta",
+              "quando": "Da meia-noite às 4h, sozinho, sem RydeMe",
+              "passos": [
+                {
+                  "txt": "**Casa do norte de Port Gellhorn:** fale com os dois caras na garagem e aceite ficar.",
+                  "ir": "9000586",
+                  "rot": "Casa"
+                },
+                {
+                  "txt": "Entre na van quando chamarem pra festa."
+                },
+                {
+                  "txt": "Na fogueira, segure [LT] e olhe o fogo."
+                },
+                {
+                  "txt": "||Mate os demônios. A escopeta tem munição infinita lá.||"
+                },
+                {
+                  "txt": "||Na última sala, mate as ondas. Quando a barra do Satanás ficar cinza, atire nele e repita.||"
+                }
+              ]
+            },
+            {
+              "id": "skunk",
+              "nome": "Skunk Ape (Kirk)",
+              "icone": "🦍",
+              "premio": "Dinheiro e o rifle Mister Mangrove Laird 350. Conta pro troféu Estranhos e doidos",
+              "quando": "Com o mesmo personagem nas 3 missões",
+              "passos": [
+                {
+                  "txt": "**Panfleto:** leia num bar do pântano e ligue pro Kirk.",
+                  "ir": "9002657",
+                  "rot": "Panfleto"
+                },
+                {
+                  "txt": "**1ª missão:** ache o Skunk Ape com ele, à noite."
+                },
+                {
+                  "txt": "**2ª missão:** ache as 3 efígies.",
+                  "ir": "9001192",
+                  "rot": "Efígies"
+                },
+                {
+                  "txt": "**3ª missão:** chega uns dias depois, à noite, perto do Cottonmouth Lake. ||Não atire dardo no Kirk nem fique parado, senão não ganha nada.||"
+                },
+                {
+                  "txt": "**Extra:** o celular com o vídeo do ataque, na cabana.",
+                  "ir": "9000585",
+                  "rot": "Cabana"
+                }
+              ]
+            },
+            {
+              "id": "turistas",
+              "nome": "Turistas desaparecidos (Alvan)",
+              "icone": "📷",
+              "premio": "Sobe o relacionamento. Conta pro troféu Estranhos e doidos",
+              "quando": "Do Capítulo 2 em diante",
+              "passos": [
+                {
+                  "txt": "**Cartaz:** leia o de Pessoa Desaparecida no escritório do Starlet Motel.",
+                  "ir": "993002",
+                  "rot": "Cartaz"
+                },
+                {
+                  "txt": "Ache os corpos e denuncie todos no disque-denúncia.",
+                  "ir": "9001180",
+                  "rot": "Um deles"
+                },
+                {
+                  "txt": "Ache de onde são as fotos: o galpão pichado em frente à garagem do Moses. Entre pelo buraco do lado.",
+                  "ir": "9001164",
+                  "rot": "Galpão das fotos"
+                },
+                {
+                  "txt": "Volte lá **sozinho**. Se for com os dois, a parte da mina não acontece."
+                },
+                {
+                  "txt": "||Troque de personagem e salve o parceiro na mina abandonada, perto do Kalaga Reservoir.||",
+                  "ir": "9001391",
+                  "rot": "Mina"
+                }
+              ]
+            },
+            {
+              "id": "navio",
+              "nome": "Farol e navio fantasma",
+              "icone": "👻",
+              "premio": "Faca Amaldiçoada",
+              "quando": "Das 22h às 4h",
+              "passos": [
+                {
+                  "txt": "**Farol de St. Lucia:** chegue depois das 22h, de preferência sozinho, e veja a briga dos fantasmas.",
+                  "ir": "9002683",
+                  "rot": "Farol"
+                },
+                {
+                  "txt": "**Diário:** vá até a casa em ruínas na ilhota a noroeste do farol. Está perto da lareira.",
+                  "ir": "9002684",
+                  "rot": "Casa do diário"
+                },
+                {
+                  "txt": "**Faca:** vá num barco com equipamento de mergulho pro leste do farol. O tempo fecha e o motor para: mergulhe e ache o barco afundado. O detector de metal ajuda.",
+                  "ir": "9002685",
+                  "rot": "Onde mergulhar"
+                },
+                {
+                  "txt": "**Navio fantasma:** volte ao topo do farol depois da 1h e olhe pro nordeste com o binóculo.",
+                  "ir": "9002683",
+                  "rot": "Farol"
+                }
+              ]
+            },
+            {
+              "id": "portal",
+              "nome": "Portal pra Vice City antiga",
+              "icone": "🌀",
+              "premio": "Camisa do Tommy Vercetti e a moto Malibu Zombie Bobber",
+              "quando": "Só com o Jason, em até 24 horas do jogo",
+              "nota": "**Zera tudo** se usar viagem rápida ou RydeMe, trocar de personagem, morrer ou ser preso. Vá de helicóptero.",
+              "passos": [
+                {
+                  "txt": "**Torre Badger R&D, em Key Lento:** suba, puxe a alavanca do lado da porta e aperte o botão da TV velha.",
+                  "ir": "9002691",
+                  "rot": "Torre"
+                },
+                {
+                  "txt": "**L** – Downtown, perto da academia Zenith: botão **D**",
+                  "ir": "9002692",
+                  "rot": "Subestação 1"
+                },
+                {
+                  "txt": "**IF** – oeste de Balsero, a noroeste da loja do Randy: botão **D**"
+                },
+                {
+                  "txt": "**EI** – Key Lento, a noroeste da loja do Kenton: botão **ponto**",
+                  "ir": "9002693",
+                  "rot": "Subestação 3"
+                },
+                {
+                  "txt": "**S** – norte de Penmarch Isle, Vice Beach: botão **A**"
+                },
+                {
+                  "txt": "**P** – oeste de Bayside, a noroeste do apartamento: alavanca **ponto**"
+                },
+                {
+                  "txt": "**A** – Port Gellhorn, ao norte da loja do Moses: alavanca **A**"
+                },
+                {
+                  "txt": "**SS** – Hamlet, a leste do Ammu-Nation: botão **A**"
+                },
+                {
+                  "txt": "**IN** – noroeste de Gloriana Key: botão **A**"
+                },
+                {
+                  "txt": "**G** – leste de Hamlet, a nordeste do Boone Speedway: alavanca **ponto**"
+                },
+                {
+                  "txt": "**ME** – Gellhorn, a nordeste do autódromo: alavanca **W**"
+                },
+                {
+                  "txt": "**B** – sul de Hamlet, a sudeste do Boone Speedway: alavanca **D**"
+                },
+                {
+                  "txt": "**Y** – norte de Mariana County, ao sul da Breakwater Quarry: alavanca **W**"
+                },
+                {
+                  "txt": "**Reator 2:** depois da mensagem \"U-235 REACTOR2 19-06\", entre no portal **entre 19h e 6h**.",
+                  "ir": "9002695",
+                  "rot": "Reator 2"
+                }
+              ]
+            },
+            {
+              "id": "caranguejo",
+              "nome": "Laboratório do caranguejo",
+              "icone": "🦀",
+              "premio": "SMG Crabshack VF5 e uns $10.000",
+              "passos": [
+                {
+                  "txt": "**Posto de pesquisa no Gullet Marsh:** vá de barco (tem jacaré) e religue a energia.",
+                  "ir": "9000784",
+                  "rot": "Posto de pesquisa"
+                },
+                {
+                  "txt": "**Computador:** senha **CLEAVES**. Leia o diário e saia. ||O caranguejo cai em cima de você: escape.||"
+                },
+                {
+                  "txt": "**Cofre:** **0072**."
+                },
+                {
+                  "txt": "**Casa de barcos:** **0212**. Tem um jet ski pra ir embora."
+                },
+                {
+                  "txt": "**Karkinos:** cace o caranguejo gigante na ilha de Wetman Bay. Tiro perfeito rende mais.",
+                  "ir": "9002802",
+                  "rot": "Ilha do Karkinos"
+                }
+              ]
+            },
+            {
+              "id": "gato",
+              "nome": "Gomez, o gato fantasma",
+              "icone": "🐈",
+              "premio": "Tatuagem Zombie Deer do Jason e foco por um tempo",
+              "quando": "À noite, de preferência com o Jason",
+              "passos": [
+                {
+                  "txt": "**Grayson:** ache o gato preto **duas vezes** pela cidade. Ele some quando você chega perto.",
+                  "ir": "9002711",
+                  "rot": "Onde o gato aparece"
+                },
+                {
+                  "txt": "**Benson Real Estate:** com o gato visto duas vezes, a porta abre à noite. Escaneie com o WAiNK a revista embaixo da mesa: é a tatuagem.",
+                  "ir": "9002680",
+                  "rot": "Benson"
+                },
+                {
+                  "txt": "Siga o gato pra dentro da mata, ao sul, até o cemitério de bichos. Escaneie o altar com o WAiNK.",
+                  "ir": "1091684",
+                  "rot": "Cemitério"
+                },
+                {
+                  "txt": "Acenda a **única vela apagada**. ||O gato volta a viver e dá pra fazer carinho nele.||"
+                }
+              ]
+            },
+            {
+              "id": "cavaleiros",
+              "nome": "Sala dos Quatro Cavaleiros",
+              "icone": "🐎",
+              "premio": "Faca Tallaloko e $67.200",
+              "passos": [
+                {
+                  "txt": "**Cabana na margem oeste do Lake Tallaloko:** suba e digite **7304** na porta trancada.",
+                  "ir": "9001927",
+                  "rot": "Cabana"
+                },
+                {
+                  "txt": "Pegue a faca e o dinheiro da caixa."
+                }
+              ]
+            },
+            {
+              "id": "possuida",
+              "nome": "Lucia possuída",
+              "icone": "🕯️",
+              "premio": "Só a cena mesmo",
+              "passos": [
+                {
+                  "txt": "**Galpão abandonado no norte de Capri:** ache o pentagrama no chão.",
+                  "ir": "9001210",
+                  "rot": "Galpão"
+                },
+                {
+                  "txt": "Desmaie alguém **sem matar**, carregue pra dentro e deite no desenho."
+                },
+                {
+                  "txt": "O telefone toca: suba até o quarto com tábuas na porta."
+                },
+                {
+                  "txt": "||Volte pra sala do ritual. Tiro não pega no demônio: pegue os molotovs no canto direito do fundo e queime ele.||"
+                }
+              ]
+            },
+            {
+              "id": "cachorro",
+              "nome": "O cachorro do jet ski",
+              "icone": "🐕",
+              "premio": "Uns $1.200 e óculos de sol",
+              "quando": "À noite",
+              "passos": [
+                {
+                  "txt": "Nade pra longe da costa até ouvir um latido.",
+                  "ir": "9002682",
+                  "rot": "Onde nadar"
+                },
+                {
+                  "txt": "Siga o cachorro até a praia escondida e brinque com eles.",
+                  "ir": "9002706",
+                  "rot": "Praia dos cachorros"
+                }
+              ]
+            },
+            {
+              "id": "bueiros",
+              "nome": "#NoFlushers: marcas nos bueiros",
+              "icone": "🕳️",
+              "premio": "Fecha a trilha das pichações",
+              "passos": [
+                {
+                  "txt": "Escaneie com o WAiNK as 15 pichações No Flusher nas calçadas de Vice Beach.",
+                  "ir": "so:91148",
+                  "rot": "Ver as 15"
+                },
+                {
+                  "txt": "**QG:** a senha é **8554013** (fica no verso do bilhete ao lado do teclado).",
+                  "ir": "9002093",
+                  "rot": "QG"
+                },
+                {
+                  "txt": "Fotografe o endereço no computador e examine tudo."
+                }
+              ]
             }
           ]
         }

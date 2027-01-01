@@ -566,3 +566,43 @@ body:has(#visual:not([hidden])) .instalar{display:none}
 .g-tro-placar .g-sub{margin:10px 0 0;font-size:14px}
 .g-cem-t small b{color:var(--texto);font-weight:600}
 .g-so{margin:12px 0 0;font-size:16px;font-weight:600;color:var(--texto)}
+
+/* busca: linha inteira no celular, com atalhos */
+.res-sep{padding:10px 10px 4px;font-size:13px;color:var(--texto-2)}
+.res-emo{width:28px;text-align:center;font-size:20px;flex:none}
+.res-sug{display:flex;flex-wrap:wrap;gap:8px;padding:8px}
+.res-sug p{flex:1 0 100%;margin:0;font-size:14px;color:var(--texto-2)}
+.resultados .res-sug button{width:auto;min-height:44px;padding:0 14px;border-radius:22px;background:var(--superficie);font-weight:600}
+@media(max-width:480px){
+  .topo{justify-content:flex-end}
+  .topo .busca{flex:1 0 100%;height:48px;padding-left:14px}
+  .topo .resultados{order:0}
+  .progresso-mini{top:calc(68px + var(--topo-seguro))}
+  .so-barra{top:calc(118px + var(--topo-seguro));max-width:calc(100vw - 24px)}
+}
+
+/* segredos passo a passo */
+.seqs{display:grid;gap:10px;margin-top:14px}
+.seq{border-radius:16px;background:#0A0E24;border:1px solid var(--linha);scroll-margin-top:8px}
+.seq summary{list-style:none;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;cursor:pointer}
+.seq summary::-webkit-details-marker{display:none}
+.seq-ic{font-size:28px;text-align:center;line-height:1}
+.seq-txt strong{display:block;font-size:17px}
+.seq-txt span{display:block;font-size:14px;color:var(--texto-2)}
+.seq-n{font-family:var(--titulo);font-size:20px;color:var(--sol)}
+.seq.feito .seq-n{color:var(--verde)}
+.guia-corpo p.seq-quando{margin:0 12px 8px;font-size:14.5px;color:var(--sol)}
+.seq ol{list-style:none;margin:0;padding:0 12px 6px}
+.seq li{padding:10px 0;border-top:1px solid var(--linha)}
+.seq label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:32px;font-size:15px;line-height:1.45}
+.seq input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--verde)}
+.seq-passo{min-width:0}
+.seq-passo i{font-style:normal;color:var(--texto-2);font-weight:700;margin-right:7px}
+.seq li.prox .seq-passo i{color:var(--sol)}
+.seq li.ok .seq-passo{opacity:.55}
+.seq-ir{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:8px 0 0 34px;padding:0 16px;border-radius:22px;border:1px solid var(--linha);background:var(--superficie);color:var(--texto);font-weight:600}
+.seq-ir .ic{width:18px;height:18px;color:var(--sol)}
+.guia-corpo .seq p.g-nota{margin:4px 12px 12px}
+#btn-seq{margin:14px 0 12px}
+#btn-seq[hidden]{display:none}
+@media(max-width:899px){.cartao{max-height:58dvh}}

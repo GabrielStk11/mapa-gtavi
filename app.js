@@ -41,6 +41,7 @@
   let esconderFeitos = ler(CHAVE_ESC_FEITOS, false);
   let modo = ler(CHAVE_MODO, 'Day');
   let so = ler(CHAVE_SO, null), soPendente = 0;
+  let destaque = 0; // ponto aberto pelo guia, pela busca ou por link: aparece no mapa mesmo com outro filtro ligado
   let vista = ler(CHAVE_VISTA, 'tipo');
   // coisas só suas: notas {id: texto}, favoritos [ids], marcadores [{id, lat, lng, t, n}], filtros salvos [{n, o, f}]
   const CHAVE_NOTAS = P + 'notas', CHAVE_FAVS = P + 'favoritos', CHAVE_PINOS = P + 'marcadores', CHAVE_FILTROS = P + 'filtros-salvos', CHAVE_VER_PINOS = P + 'ver-marcadores';
@@ -62,6 +63,7 @@
       if (o.fav) estrela(ctx, p.x - r * .7, p.y - r * .7, Math.max(4.5, r * .5));
       if (o.nota) { ctx.beginPath(); ctx.arc(p.x + r * .72, p.y - r * .72, Math.max(3, r * .3), 0, Math.PI * 2); ctx.fillStyle = '#5AB8FF'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#0E1430'; ctx.stroke(); }
       if (o.novo && !o.feito) { ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.45, 0, Math.PI * 2); ctx.lineWidth = 2.5; ctx.strokeStyle = '#FF3E8A'; ctx.stroke(); }
+      if (o.alvo) { ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.3, 0, Math.PI * 2); ctx.lineWidth = 3; ctx.strokeStyle = '#FFC83D'; ctx.stroke(); }
       if (o.feito) {
         const br = Math.max(4, r * .48), bx = p.x + r * .62, by = p.y + r * .62;
         ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
@@ -93,19 +95,19 @@
   }
 
   function estilo(l) {
-    return { radius: raio(), ic: catPorId.get(l.c).ic, cor: l.cor, feito: marcavel(l) && feitos.has(l.id), fav: favs.has(l.id), nota: !!notas[l.id], novo: novos.has(l.id), weight: 0, bubblingMouseEvents: false };
+    return { radius: raio() * (l.id === destaque ? 1.35 : 1), alvo: l.id === destaque, ic: l.ic || catPorId.get(l.c).ic, cor: l.cor, feito: marcavel(l) && feitos.has(l.id), fav: favs.has(l.id), nota: !!notas[l.id], novo: novos.has(l.id), weight: 0, bubblingMouseEvents: false };
   }
 
   // ícone da lista (folha icones/lista.png)
-  function ico(c) {
-    const n = D.icones.colunas;
-    return `<span class="ico" aria-hidden="true" style="--ix:${c.ic % n};--iy:${Math.floor(c.ic / n)}"></span>`;
+  function ico(c, l) {
+    const n = D.icones.colunas, k = (l && l.ic) || c.ic;
+    return `<span class="ico" aria-hidden="true" style="--ix:${k % n};--iy:${Math.floor(k / n)}"></span>`;
   }
 
   // ---------- dados ----------
   async function iniciar() {
     const r = await fetch('dados.json');
-    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); D.metas = x.metas; D.cem = x.cem || []; if (x.remover) { const rm = new Set(x.remover); D.locais = D.locais.filter((l) => !rm.has(l.id)); } if (x.grupos) D.grupos.push(...x.grupos); D.categorias.push(...x.categorias); D.locais.push(...x.locais); if (x.grupoDe) D.categorias.forEach((c) => { if (x.grupoDe[c.id]) c.g = x.grupoDe[c.id]; }); if (x.editar) D.locais.forEach((l) => { if (x.editar[l.id]) Object.assign(l, x.editar[l.id]); }); if (x.fuDe) D.locais.forEach((l) => { if (x.fuDe[l.id] && !l.f) l.fu = x.fuDe[l.id]; }); if (x.corDe) { D.locais.forEach((l) => { if (x.corDe[l.id]) l.cor = x.corDe[l.id]; }); D.locais.sort((a, b) => (a.cor ? 1 : 0) - (b.cor ? 1 : 0)); } } catch (e) { /* sem extras */ }
+    D = await r.json(); try { const x = await (await fetch('extras.json', { cache: 'no-cache' })).json(); D.metas = x.metas; D.cem = x.cem || []; if (x.remover) { const rm = new Set(x.remover); D.locais = D.locais.filter((l) => !rm.has(l.id)); } if (x.grupos) D.grupos.push(...x.grupos); D.categorias.push(...x.categorias); D.locais.push(...x.locais); if (x.grupoDe) D.categorias.forEach((c) => { if (x.grupoDe[c.id]) c.g = x.grupoDe[c.id]; }); if (x.editar) D.locais.forEach((l) => { if (x.editar[l.id]) Object.assign(l, x.editar[l.id]); }); if (x.fuDe) D.locais.forEach((l) => { if (x.fuDe[l.id] && !l.f) l.fu = x.fuDe[l.id]; }); if (x.seqDe) D.locais.forEach((l) => { const q = x.seqDe[l.id]; if (q) { l.seq = q; if (l.c === 91128 || l.c === 92302) l.ic = 108; } }); if (x.corDe) { D.locais.forEach((l) => { if (x.corDe[l.id]) l.cor = x.corDe[l.id]; }); D.locais.sort((a, b) => (a.cor ? 1 : 0) - (b.cor ? 1 : 0)); } } catch (e) { /* sem extras */ }
     D.secoes.forEach((s) => secaoPorId.set(s.id, s));
     D.grupos.forEach((g) => grupoPorId.set(g.id, g));
     document.documentElement.style.setProperty('--ic-cols', D.icones.colunas);
@@ -138,7 +140,7 @@
     conferirNovidades();
     montarMapa();
     if (verBairros) desenharBairros();
-    if (so && !so.cem && !catPorId.has(so.c)) so = null;
+    if (so && !so.cem && !so.cats && !catPorId.has(so.c)) so = null;
     montarFiltros();
     pintarSo();
     atualizarProgresso();
@@ -317,7 +319,7 @@
     SPRITE.addEventListener('load', desenharPontos);
     mapa.on('zoomend', () => {
       const r = raio();
-      D.locais.forEach((l) => l._m.setRadius(r));
+      D.locais.forEach((l) => l._m.setRadius(l.id === destaque ? r * 1.35 : r));
       selecao.setRadius(r + 6);
     });
   }
@@ -345,7 +347,7 @@
   }
 
   function visivel(l) {
-    return !ocultas.has(l.c) && !(esconderFeitos && feitos.has(l.id));
+    return l.id === destaque || (!ocultas.has(l.c) && !(esconderFeitos && feitos.has(l.id)));
   }
 
   function desenharPontos() {
@@ -403,6 +405,7 @@
   }
 
   function mudouFiltro() {
+    destaque = 0;
     gravar(CHAVE_OCULTAS, [...ocultas]);
     pintarFiltros();
     desenharPontos();
@@ -670,7 +673,7 @@
     salvarMeus(); l._m.setStyle(estilo(l)); pintarNota(); pintarMeus();
   }
   function salvarFiltro() {
-    const n = prompt('Nome deste filtro:', so ? (so.cem ? 'Pros 100%' : catPorId.get(so.c).nome) : 'Meu filtro ' + (filtrosSalvos.length + 1));
+    const n = prompt('Nome deste filtro:', so ? (so.cem ? 'Pros 100%' : so.cats ? so.nome : catPorId.get(so.c).nome) : 'Meu filtro ' + (filtrosSalvos.length + 1));
     if (n === null) return;
     filtrosSalvos.push({ n: n.trim().slice(0, 40) || 'Filtro', o: [...ocultas], f: esconderFeitos });
     salvarMeus(); pintarMeus(); aviso('Filtro salvo.');
@@ -898,6 +901,19 @@
     gravar(CHAVE_SO, so); mudouFiltro(); pintarSo(); fecharGaveta();
   }
 
+  // várias categorias de uma vez (busca: "cartas", "acrobacias")
+  function verCats(cats, nome) {
+    if (cats.length === 1) { verSo(cats[0]); return; }
+    if (rota) sairDaRota();
+    if (atual) fecharCartao();
+    const antes = so ? so.antes : [...ocultas];
+    so = { cats, nome, antes };
+    ocultas = new Set(D.categorias.filter((c) => !cats.includes(c.id)).map((c) => c.id));
+    gravar(CHAVE_SO, so); mudouFiltro(); pintarSo();
+    const ls = D.locais.filter((l) => cats.includes(l.c) && visivel(l));
+    if (ls.length) mostrarArea(ls); else { fecharGaveta(); aviso('Você já fez tudo daqui.'); }
+  }
+
   function sairDoSo() {
     if (!so) return;
     ocultas = new Set(so.antes);
@@ -917,7 +933,7 @@
 
   function pintarSo() {
     $('#so-barra').hidden = !so;
-    if (so) $('#so-nome').textContent = so.cem ? 'Só o que conta pros 100%' : 'Só: ' + catPorId.get(so.c).nome;
+    if (so) $('#so-nome').textContent = so.cem ? 'Só o que conta pros 100%' : 'Só: ' + (so.cats ? so.nome : catPorId.get(so.c).nome);
     if (atual) pintarBotaoSo();
   }
 
@@ -972,14 +988,24 @@
     return out.join('');
   }
 
+  function destacar(l) {
+    if (destaque === l.id) return;
+    const antes = porId.get(destaque);
+    destaque = l.id;
+    if (antes) { if (!visivel(antes)) grupoPontos.removeLayer(antes._m); else antes._m.setStyle(estilo(antes)); }
+    if (!grupoPontos.hasLayer(l._m)) grupoPontos.addLayer(l._m);
+    l._m.setStyle(estilo(l)); l._m.bringToFront();
+  }
+
   function abrir(id, centralizar = true) {
     const l = porId.get(id);
     if (!l) return;
+    if (centralizar) destacar(l);
     atual = l; pinoAtual = null;
     const c = catPorId.get(l.c), g = grupoPorId.get(c.g);
     const cartao = $('#cartao');
     cartao.classList.remove('e-pino');
-    $('#cartao-cor').outerHTML = ico(c).replace('class="ico"', 'class="ico" id="cartao-cor"');
+    $('#cartao-cor').outerHTML = ico(c, l).replace('class="ico"', 'class="ico" id="cartao-cor"');
     $('#cartao-cat').textContent = `${c.nome} · ${g.nome}`;
     $('#cartao-titulo').textContent = l.t;
     const reg = [l.r ? D.regioes[l.r] : '', l.tg ? 'Especialidade: ' + l.tg : ''].filter(Boolean).join(' · ');
@@ -992,6 +1018,7 @@
     pintarAbas(l);
     pintarRotaCartao(l);
     $('#btn-visual').hidden = !l.vis; $('#btn-visual').textContent = l.vis === 'salao' ? 'Ver cortes e preços deste salão' : 'Ver roupas desta loja';
+    $('#btn-seq').hidden = !l.seq; if (l.seq) $('#btn-seq').textContent = `Ver o passo a passo: ${l.seq[1]}`;
     pintarNota();
     $('#btn-feito').hidden = !marcavel(l);
     pintarBotaoSo();
@@ -1057,15 +1084,21 @@
   }
 
   // no celular, sobe o mapa para o ponto não ficar embaixo do cartão
+  function topoOcupado() {
+    const bs = ['.topo .busca', '#btn-trofeus', '#so-barra'].map((q) => $(q)).filter((e) => e && !e.hidden).map((e) => e.getBoundingClientRect().bottom);
+    return Math.max(0, ...bs);
+  }
   function afastarDoCartao(l) {
     if (window.innerWidth >= 900) return;
-    const h = $('#cartao').offsetHeight;
+    const fim = window.innerHeight - $('#cartao').offsetHeight, ini = topoOcupado();
     const p = mapa.latLngToContainerPoint([l.lat, l.lng]);
-    const alvoY = (window.innerHeight - h) / 2;
-    if (p.y > window.innerHeight - h - 30 || p.y < 80) mapa.panBy([0, p.y - alvoY], { animate: true });
+    const alvoY = (ini + fim) / 2;
+    if (p.y > fim - 30 || p.y < ini + 24) mapa.panBy([0, p.y - alvoY], { animate: true });
   }
 
   function fecharCartao() {
+    // fechou o ponto que veio do guia ou da busca: traz ele pro meio da tela
+    if (atual && atual.id === destaque && window.innerWidth < 900) mapa.panTo([atual.lat, atual.lng], { animate: false });
     $('#cartao').hidden = true;
     atual = null; pinoAtual = null;
     selecao.remove();
@@ -1096,11 +1129,53 @@
   }
 
   // ---------- busca ----------
+  // outros nomes que dá para digitar; "g" = grupo, número = categoria
+  const APELIDOS = {
+    g27138: 'cartas cartao baralho cards colecionaveis', g27127: 'acrobacias manobras stunts', g27136: 'corridas rachas', g27134: 'waink scan escanear', g92200: 'cortes cabelo',
+    g27131: 'roupas lojas de roupa', g27140: 'operacoes gangues', g27129: 'roubos assaltos',
+    29019: 'saltos rampas pulos', 29057: 'paraquedas', 29059: 'voo faca aviao', 29060: 'pontes', 29142: 'drones', 29028: 'fliperama videogame arcade jogos', 29083: 'cofres dinheiro', 29021: 'caixas eletronicos atm',
+    29022: 'bancos', 29026: 'joalherias', 29025: 'joalherias', 29041: 'loja de armas municao colete', 29048: 'cabeleireiro barbeiro salao cabelo', 29049: 'tatuagens tattoo', 29032: 'oficina tunar mod', 29029: 'pintar carro limpar estrelas',
+    29095: 'carros especiais raros', 29096: 'carros randy', 29097: 'carros moses', 91145: 'carros veiculos', 29099: 'pesca peixes', 29061: 'sinuca bilhar', 29017: 'tiro alvo', 29011: 'basquete', 29013: 'golfe', 29120: 'revistas', 29093: 'livros', 29144: 'murais',
+    91116: 'pacotes drogas estoque', 91117: 'tesouros', 91118: 'caixas amarelas', 91119: 'flamingos cocaina', 91120: 'meteoros meteoritos', 91121: 'grafites pichacoes', 91122: 'conteineres scoop', 91123: 'relogios', 91125: 'quadrinhos gibis hq', 91126: 'meditacoes yoga foco', 91127: 'garrafas mensagens',
+    91128: 'easter eggs ovos segredos', 91129: 'armas unicas raras', 91130: 'armas chao', 91131: 'eventos aleatorios encontros', 91132: 'caca animais', 91146: 'mergulho debaixo agua', 91147: 'naufragios barcos afundados', 91148: 'pichacoes noflushers bueiros', 91150: 'pecas wyman', 91151: 'laboratorios kitty drogas',
+    92301: 'estranhos malucos secundarias', 92401: 'melhorias permanentes vida folego foco', 91139: 'esconderijos casas', 91138: 'hospital', 91136: 'policia delegacia', 29146: 'dobroes moedas ouro', 29055: 'bares bebida', 29056: 'comida', 29053: 'cafe comida', 29033: 'gasolina posto' };
+  const SUGESTOES = ['Cartas', 'Acrobacias', 'Easter eggs', 'Corridas', 'Cofres', 'Meteoritos', 'Carros', 'Pontes'];
+  const raiz = (t) => (t.length > 3 ? t.replace(/oes$/, 'ao').replace(/s$/, '') : t); // plural e singular dão na mesma
+  let atalhos = null, guiaAtalhos = [];
+  function montarAtalhos() {
+    const pal = (x) => norm(x).split(/[^a-z0-9]+/).filter(Boolean).map(raiz);
+    atalhos = [];
+    D.grupos.forEach((g) => {
+      const cats = D.categorias.filter((c) => c.g === g.id && locaisPorCat.get(c.id).length);
+      if (cats.length > 1) atalhos.push({ cats: cats.map((c) => c.id), nome: g.nome, ic: cats[0], tot: cats.reduce((n, c) => n + locaisPorCat.get(c.id).length, 0), p: pal(g.nome), a: pal(APELIDOS['g' + g.id] || ''), peso: 0 });
+    });
+    D.categorias.forEach((c) => { const t = locaisPorCat.get(c.id).length; if (t) atalhos.push({ cats: [c.id], nome: c.nome, ic: c, tot: t, p: pal(c.nome + ' ' + c.en), a: pal(APELIDOS[c.id] || ''), peso: 1 }); });
+    if (window.GUIA) window.GUIA.indice().then((xs) => { guiaAtalhos = xs.map((x) => ({ ...x, p: pal(x.nome), a: [], peso: 2 })); }).catch(() => { /* sem guia */ });
+  }
+  function acharAtalhos(termos) {
+    return atalhos.concat(guiaAtalhos).map((x) => {
+      const tem = (ps, t) => ps.some((w) => w.startsWith(t));
+      if (!termos.every((t) => tem(x.p, t) || tem(x.a, t))) return null;
+      const exato = termos.every((t) => x.p.includes(t) || x.a.includes(t));
+      return { x, n: (exato ? 0 : 10) + x.peso };
+    }).filter(Boolean).sort((a, b) => a.n - b.n).slice(0, 6).map((r) => r.x);
+  }
+  function sugerir() {
+    const lista = $('#resultados');
+    lista.innerHTML = `<li class="res-sug"><p>Busque uma coleção ou um lugar</p>${SUGESTOES.map((t) => `<button data-sug="${t}">${t}</button>`).join('')}</li>`;
+    lista.hidden = false;
+  }
+
   function buscar(q) {
     const lista = $('#resultados');
     $('#limpar-busca').hidden = !q;
-    if (!q.trim()) { lista.hidden = true; lista.innerHTML = ''; return; }
-    const termos = norm(q).split(/\s+/).filter(Boolean);
+    if (!q.trim()) { if (document.activeElement === $('#busca')) sugerir(); else { lista.hidden = true; lista.innerHTML = ''; } return; }
+    if (!atalhos) montarAtalhos();
+    const termos = norm(q).split(/\s+/).filter(Boolean).filter((t, _, a) => a.length === 1 || !/^(de|do|da|dos|das|o|a|os|as)$/.test(t)).map(raiz);
+    const ats = acharAtalhos(termos);
+    const hAt = ats.map((x) => (x.guia
+      ? `<li><button data-guia="${x.guia}" data-sub="${x.sub || ''}"><span class="res-emo" aria-hidden="true">${x.icone || '📖'}</span><span class="res-txt"><span class="res-t">${esc(x.nome)}</span><span class="res-s">${x.sub ? 'Passo a passo' : 'Abrir no guia'}</span></span></button></li>`
+      : `<li><button data-cats="${x.cats.join()}" data-nome="${esc(x.nome)}">${ico(x.ic)}<span class="res-txt"><span class="res-t">${esc(x.nome)}</span><span class="res-s">Mostrar só isso no mapa · ${x.tot}</span></span></button></li>`)).join('');
     const achados = [];
     for (const l of D.locais) {
       const c = catPorId.get(l.c);
@@ -1113,14 +1188,14 @@
     achados.sort((a, b) => a.peso - b.peso || a.l.t.localeCompare(b.l.t, 'pt-BR'));
     const meus = pinos.filter((p) => { const t = norm(p.t + ' ' + p.n + ' meu marcador'); return termos.every((x) => t.includes(x)); });
     const hPinos = meus.map((p) => `<li><button data-pino="${p.id}"><span class="ico ico-pino" aria-hidden="true"></span><span class="res-txt"><span class="res-t">${esc(p.t)}</span><span class="res-s">Meu marcador${p.n ? ' · ' + esc(p.n) : ''}</span></span></button></li>`).join('');
-    if (!achados.length && meus.length) lista.innerHTML = hPinos;
+    if (!achados.length && (meus.length || ats.length)) lista.innerHTML = hAt + hPinos;
     else if (!achados.length) {
       lista.innerHTML = '<li class="res-vazio">Nada encontrado. Tente o nome do lugar, a categoria ou o bairro.</li>';
     } else {
-      lista.innerHTML = hPinos + achados.slice(0, 40).map(({ l }) => {
+      lista.innerHTML = hAt + (ats.length ? '<li class="res-sep">Lugares</li>' : '') + hPinos + achados.slice(0, 40).map(({ l }) => {
         const c = catPorId.get(l.c);
         const reg = (l.tg ? ' · ' + esc(l.tg) : '') + (l.r ? ' · ' + esc(D.regioes[l.r]) : '');
-        return `<li><button data-ir="${l.id}">${ico(c)}
+        return `<li><button data-ir="${l.id}">${ico(c, l)}
           <span class="res-txt"><span class="res-t">${esc(l.t)}</span><span class="res-s">${esc(c.nome)}${reg}</span></span>
           ${favs.has(l.id) ? '<span class="res-fav" aria-label="favorito">★</span>' : ''}${marcavel(l) && feitos.has(l.id) ? '<span class="res-feito">feito</span>' : ''}</button></li>`;
       }).join('') + (achados.length > 40 ? `<li class="res-vazio">Mostrando 40 de ${achados.length > 400 ? 'mais de 400' : achados.length}. Escreva mais para filtrar.</li>` : '');
@@ -1377,6 +1452,7 @@
     $('#cartao-fotos').addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) abrirVisor(+b.dataset.foto); });
     $('#cartao-abas').addEventListener('click', (e) => { const b = e.target.closest('[data-aba]'); if (b && atual) { aba = +b.dataset.aba; pintarAbas(atual); } });
     $('#btn-visual').addEventListener('click', () => { if (atual) window.VISUAL.abrir({ ponto: atual.id, quem: atual.abas ? (aba ? 'J' : 'L') : null }); });
+    $('#btn-seq').addEventListener('click', () => { if (atual && atual.seq) window.GUIA.abrir('segredos', atual.seq[0]); });
     window.MAPA = { feito: (id) => feitos.has(id), alternar: (id) => { const l = porId.get(id); if (l) { alternarFeito(l); if (atual === l) pintarBotaoFeito(); } return feitos.has(id); }, contar: (cats) => D.locais.filter((l) => cats.includes(l.c) && feitos.has(l.id)).length, conjuntos: (cats) => cats.filter((c) => { const ls = locaisPorCat.get(c); return ls.length && ls.every((l) => feitos.has(l.id)); }).length, so: verSo, soCem: verCem, rota: async (id) => { const r = (await carregarRotas()).find((x) => x.id === id); if (r) iniciarRota(r); }, mini, local: (id) => { const l = porId.get(id); return l ? { t: l.t, bairro: l.r ? D.regioes[l.r] : '' } : null; }, abrir: (id, w) => { abrir(id); if (atual && atual.abas && w === 'J') { aba = 1; pintarAbas(atual); } } };
     $('#visor-fechar').addEventListener('click', fecharVisor);
     $('#visor-fotos').addEventListener('click', (e) => { if (e.target === e.currentTarget) fecharVisor(); });
@@ -1463,11 +1539,20 @@
     const busca = $('#busca');
     let tBusca;
     busca.addEventListener('input', () => { clearTimeout(tBusca); tBusca = setTimeout(() => buscar(busca.value), 120); });
-    busca.addEventListener('focus', () => { if (busca.value) buscar(busca.value); fecharGaveta(); });
+    busca.addEventListener('focus', () => { buscar(busca.value); fecharGaveta(); });
+    busca.addEventListener('blur', () => setTimeout(() => { if (!busca.value && document.activeElement !== busca) { $('#resultados').hidden = true; } }, 200));
     $('#limpar-busca').addEventListener('click', () => { busca.value = ''; buscar(''); busca.focus(); });
     $('#resultados').addEventListener('click', (e) => {
       const m = e.target.closest('[data-pino]');
       if (m) { $('#resultados').hidden = true; busca.blur(); abrirPino(m.dataset.pino); return; }
+      const sug = e.target.closest('[data-sug]');
+      if (sug) { busca.value = sug.dataset.sug; buscar(busca.value); return; }
+      const cat = e.target.closest('[data-cats]'), gui = e.target.closest('[data-guia]');
+      if (cat || gui) {
+        busca.value = ''; busca.blur(); $('#limpar-busca').hidden = true; $('#resultados').hidden = true;
+        if (cat) verCats(cat.dataset.cats.split(',').map(Number), cat.dataset.nome); else window.GUIA.abrir(gui.dataset.guia, gui.dataset.sub);
+        return;
+      }
       const b = e.target.closest('[data-ir]');
       if (!b) return;
       $('#resultados').hidden = true;

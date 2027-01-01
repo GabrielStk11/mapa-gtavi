@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="estilo.css?v=67">
+<link rel="stylesheet" href="estilo.css?v=68">
 </head>
 <body>
 <div id="mapa" aria-label="Mapa de Leonida"></div>
@@ -25,7 +25,7 @@
 <header class="topo">
   <div class="busca">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
-    <input id="busca" type="search" placeholder="Buscar" autocomplete="off" aria-label="Buscar">
+    <input id="busca" type="search" placeholder="Buscar cartas, acrobacias, lugares…" autocomplete="off" enterkeyhint="search" aria-label="Buscar no mapa">
     <button id="limpar-busca" class="btn-ic" hidden aria-label="Limpar busca"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <button id="btn-trofeus" class="btn-flut" aria-label="Ver os troféus" title="Troféus">
@@ -176,7 +176,8 @@
   <textarea id="cartao-nota" class="cartao-nota" rows="2" maxlength="600" placeholder="Sua nota (só você vê)" hidden></textarea>
   <div id="cartao-abas" class="cartao-abas" hidden></div>
   <div id="cartao-fotos" class="cartao-fotos" hidden></div>
-  <button id="btn-visual" class="btn btn-2 btn-ver-visual" hidden></button>
+  <button id="btn-seq" class="btn btn-2" hidden></button>
+      <button id="btn-visual" class="btn btn-2 btn-ver-visual" hidden></button>
   <div id="cartao-desc" class="cartao-desc"></div>
   <button id="btn-feito" class="btn btn-feito">Marcar como feito</button>
   <button id="btn-so" class="btn btn-2 btn-so"></button>
@@ -218,9 +219,9 @@
 
 <script src="vendor/leaflet.js"></script>
 <button id="instalar" class="instalar" hidden>Instalar no celular</button>
-<script src="botoes.js?v=67"></script>
-<script src="app.js?v=67"></script>
-<script src="guia.js?v=67"></script>
-<script src="visual.js?v=67"></script>
+<script src="botoes.js?v=68"></script>
+<script src="app.js?v=68"></script>
+<script src="guia.js?v=68"></script>
+<script src="visual.js?v=68"></script>
 </body>
 </html>

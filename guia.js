@@ -47,7 +47,8 @@
     try { localStorage.setItem(CHAVE_CEM, JSON.stringify(c)); } catch { /* sem armazenamento */ }
     repintar();
   }
-  let verTrofeus = 'faltam';
+  let verTrofeus = 'faltam', seqAberta = '';
+  const PINO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg>';
   const GRAU = { platina: 'Platina', ouro: 'Ouro', prata: 'Prata', bronze: 'Bronze' };
   // capas oficiais, vindas do site Gamer Guides (na ordem da lista do PS5)
   const CAPA = (n) => `https://www.gamerguides.com/assets/trophies/467/${49860 + n}.jpeg`;
@@ -205,6 +206,16 @@
       <div class="tros">${lista.map(linha).join('') || '<p class="g-resumo">Nada por aqui.</p>'}</div>`;
     },
 
+    // easter eggs com ordem certa: cada passo tem caixinha e, quando dá, botão do mapa
+    seqs: (b) => `<div class="seqs">${b.itens.map((s) => {
+      const k = (n) => `seq-${s.id}:${n}`, f = s.passos.filter((_, n) => marcados.has(k(n))).length, t = s.passos.length, prox = s.passos.findIndex((_, n) => !marcados.has(k(n)));
+      return `<details class="seq${f === t ? ' feito' : ''}" data-seq="${s.id}"${seqAberta === s.id ? ' open' : ''}>
+        <summary><span class="seq-ic" aria-hidden="true">${s.icone}</span><span class="seq-txt"><strong>${esc(s.nome)}</strong><span>${fmtB(s.premio)}</span></span><b class="seq-n">${f === t ? '✓' : `${f}/${t}`}</b></summary>
+        ${s.quando ? `<p class="seq-quando">${fmtB(s.quando)}</p>` : ''}
+        <ol>${s.passos.map((p, n) => `<li class="${marcados.has(k(n)) ? 'ok' : n === prox ? 'prox' : ''}"><label><input type="checkbox" data-seq-k="${k(n)}"${marcados.has(k(n)) ? ' checked' : ''} aria-label="Passo ${n + 1} feito"><span class="seq-passo"><i>${n + 1}</i>${fmtB(p.txt)}</span></label>${p.ir ? `<button class="seq-ir" data-tro-ir="${esc(p.ir)}">${PINO}${esc(p.rot)}</button>` : ''}</li>`).join('')}</ol>
+        ${nota(s.nota)}</details>`;
+    }).join('')}</div>`,
+
     passos: (b) => `<ol class="g-passos">${b.itens.map((i) => `
       <li>
         ${cab(i, i.nome)}
@@ -282,6 +293,8 @@
     }
   }
 
+  function irSeq() { const d = document.querySelector('.seq[open]'); if (d) d.scrollIntoView({ block: 'start' }); }
+
   function fechar() {
     $('#guia').hidden = true;
     document.body.classList.remove('guia-aberto');
@@ -305,7 +318,9 @@
       if (ver) { verTrofeus = ver.dataset.troVer; recemMexidos.clear(); repintar(); return; }
       const vai = e.target.closest('[data-tro-ir]');
       if (vai && window.MAPA_PRONTO) {
-        const v = vai.dataset.troIr; fechar();
+        const v = vai.dataset.troIr;
+        if (v.startsWith('seq:')) { seqAberta = v.slice(4); mostrar('segredos'); irSeq(); return; }
+        fechar();
         if (v.startsWith('so:')) window.MAPA.so(+v.slice(3)); else if (v.startsWith('rota:')) window.MAPA.rota(v.slice(5)); else window.MAPA.abrir(+v);
         return;
       }
@@ -321,10 +336,13 @@
       m.closest('.g-mel').classList.toggle('feito', sim);
     });
     $('#guia-corpo').addEventListener('toggle', (e) => {
+      if (e.target.dataset && e.target.dataset.seq && e.target.isConnected) { if (e.target.open) { seqAberta = e.target.dataset.seq; document.querySelectorAll('.seq[open]').forEach((d) => { if (d !== e.target) d.open = false; }); } else if (seqAberta === e.target.dataset.seq) seqAberta = ''; return; }
       const k = e.target.dataset && e.target.dataset.troK;
       if (k && e.target.isConnected) { if (e.target.open) abertos.add(k); else abertos.delete(k); }
     }, true);
     $('#guia-corpo').addEventListener('change', (e) => {
+      const sk = e.target.dataset && e.target.dataset.seqK;
+      if (sk) { if (e.target.checked) marcados.add(sk); else marcados.delete(sk); salvarMarcados(); repintar(); return; }
       const k = e.target.dataset && e.target.dataset.k;
       if (!k) return;
       if (e.target.checked) marcados.add(k); else marcados.delete(k);
@@ -352,14 +370,18 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !$('#guia').hidden && !$('#tro-conf')) { e.stopImmediatePropagation(); fechar(); }
     }, true);
-    if (/^#(trofeus|cem|desafios)$/.test(location.hash)) { atual = location.hash.slice(1); abrir(); } else if (location.hash === '#guia') abrir();
+    if (/^#(trofeus|cem|desafios|segredos)$/.test(location.hash)) { atual = location.hash.slice(1); abrir(); } else if (location.hash === '#guia') abrir();
   }
 
   window.addEventListener('botoes', () => { if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
   // guia aberto antes de o mapa carregar: refaz para entrar minimapa e o que já foi feito
   window.addEventListener('mapa-pronto', () => { lerMarcados(); if (dados && atual && !$('#guia').hidden) { const y = $('#guia-corpo').scrollTop; mostrar(atual); $('#guia-corpo').scrollTop = y; } });
 
-  window.GUIA = { abrir: async (id) => { atual = id || atual; await abrir(); } };
+  window.GUIA = {
+    abrir: async (id, sub) => { atual = id || atual; if (sub) seqAberta = sub; await abrir(); if (sub) irSeq(); },
+    // o que a busca do mapa acha no guia (troféus têm botão próprio)
+    indice: async () => { const d = await carregar(); return d.topicos.filter((t) => t.id !== 'trofeus').map((t) => ({ guia: t.id, nome: t.aba })).concat(d.topicos.find((t) => t.id === 'segredos').blocos[0].itens.map((s) => ({ guia: 'segredos', sub: s.id, nome: s.nome, icone: s.icone }))); },
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar);
   else ligar();
